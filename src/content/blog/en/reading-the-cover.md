@@ -1,4 +1,5 @@
 ---
+featured: true
 title: Why did we make that piece yellow?
 description: Two hands, one piece and a few carefully chosen colours. Let’s take a closer look at our cover.
 date: 2026-11-23

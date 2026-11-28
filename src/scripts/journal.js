@@ -6,10 +6,11 @@ export function initJournal(signal){
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let category='all',paused=reduced.matches,frame=0;
   root.dataset.jjEnhanced='';root.querySelector('[data-jj-controls]').hidden=false;root.querySelector('[data-jj-pairs]').hidden=false;motion.hidden=false;
-  function normalize(value){return value.normalize('NFKC').toLocaleLowerCase().replace(/[\u064b-\u065f\u0670]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200d]/g,' ').trim()}
+  function normalize(value){return value.normalize('NFKC').toLocaleLowerCase().replace(/[\u064b-\u065f\u0670]/g,'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\s\u200c\u200d]+/g,'').trim()}
   function update(){
     const q=normalize(query.value);
     let n=0;
+    root.toggleAttribute('data-jj-filtered',category!=='all'||q!=='');
     for(const card of cards){const show=(category==='all'||category===card.dataset.category)&&normalize(card.dataset.search).includes(q);card.hidden=!show;if(show)n++}
     filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jjCategory===category)));
     count.textContent=displayNumber(n,lang)+' '+root.dataset.countLabel;empty.hidden=n!==0;
@@ -25,6 +26,8 @@ export function initJournal(signal){
   const feature=root.querySelector('.jj-feature');
   const tick=()=>{frame=0;const r=root.getBoundingClientRect(),span=Math.max(1,root.offsetHeight-innerHeight);root.style.setProperty('--jj-progress',String(Math.max(0,Math.min(1,-r.top/span))));if(feature&&!paused){const y=feature.getBoundingClientRect().top;root.style.setProperty('--jj-cover-shift',Math.max(-15,Math.min(15,y*.035))+'px')}};
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(tick)};window.addEventListener('scroll',schedule,{passive:true,signal});window.addEventListener('resize',schedule,{passive:true,signal});schedule();
-  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('jj-arrive');observer.unobserve(e.target)}},{threshold:.12});cards.forEach((c,i)=>{c.style.setProperty('--jj-delay',Math.min(i%3,2)*65+'ms');observer.observe(c)});signal.addEventListener('abort',()=>observer.disconnect(),{once:true})}
+  if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('jj-arrive');observer.unobserve(e.target)}},{threshold:.12});cards.forEach((c,i)=>{c.style.setProperty('--jj-delay',Math.min(i%3,2)*65+'ms');observer.observe(c)});signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
+    const artObserver=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle('jj-offscreen',!e.isIntersecting)},{rootMargin:'80px'});
+    root.querySelectorAll('.jj-art,.jj-ribbon,.jj-emblem').forEach(e=>artObserver.observe(e));signal.addEventListener('abort',()=>artObserver.disconnect(),{once:true});}
   signal.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true});
 }
