@@ -1,0 +1,47 @@
+name: Journal design QA
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'scripts/journal-smoke.mjs'
+      - '.github/workflows/journal-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  journal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - name: Build actual Astro site
+        run: npm run build
+      - name: Install browser tools
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Run six Journal quality checks
+        env:
+          SITE_URL: http://127.0.0.1:4173
+          BROWSER_ENGINE: ${{ matrix.browser }}
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/jigsaw-preview.log 2>&1 &
+          for attempt in $(seq 1 25); do
+            if curl -fsS http://127.0.0.1:4173/fa/blog/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/journal-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journal-review-${{ matrix.browser }}
+          path: journal-screenshots/
+          if-no-files-found: warn

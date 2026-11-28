@@ -1,0 +1,25 @@
+---
+interface Props { kind: string; image?: string; alt?: string; eager?: boolean }
+const { kind, image, alt = '', eager = false } = Astro.props;
+import { assetHref } from '../i18n';
+---
+<div class:list={['jj-art', 'jj-art--'+kind]} aria-hidden={image ? undefined : 'true'}>
+  {image ? <img src={assetHref(image)} alt={alt} width="600" height="800" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" /> :
+    <svg viewBox="0 0 420 280" focusable="false" aria-hidden="true">
+      {kind==='ai' ? <>
+        <g class="jj-orbit"><circle cx="210" cy="140" r="92" fill="none" stroke="#f5bd13" stroke-width="1.5" stroke-dasharray="4 9"/><ellipse cx="210" cy="140" rx="145" ry="55" fill="none" stroke="#f5bd13" stroke-width="2" transform="rotate(-28 210 140)"/><circle cx="210" cy="48" r="9" fill="#f5bd13"/><circle cx="308" cy="164" r="6" fill="#fff"/></g>
+        <g class="jj-art-float"><path d="M172 101h31v-12a15 15 0 0 1 30 0v12h31v31h12a15 15 0 0 1 0 30h-12v31h-92v-32h-12a15 15 0 0 1 0-30h12Z" fill="#f5bd13"/><circle cx="200" cy="137" r="5" fill="#22221f"/><circle cx="237" cy="137" r="5" fill="#22221f"/><path d="M201 157q17 18 35 0" fill="none" stroke="#22221f" stroke-width="4"/></g>
+      </> : kind==='branding' ? <>
+        <rect x="59" y="42" width="180" height="180" fill="#22221f" transform="rotate(-9 149 132)"/>
+        <g class="jj-art-float"><rect x="153" y="55" width="200" height="174" fill="#fff" stroke="#22221f" stroke-width="3" transform="rotate(8 253 142)"/><path d="M192 94h40v-13a14 14 0 0 1 28 0v13h40v39h-14a14 14 0 0 0 0 28h14v39H192Z" fill="#ae373a"/><circle cx="246" cy="148" r="18" fill="#f5bd13"/></g>
+      </> : kind==='social' ? <>
+        <g transform="rotate(-8 175 145)"><rect x="115" y="36" width="126" height="218" rx="15" fill="#22221f"/><rect x="125" y="48" width="106" height="186" rx="7" fill="#fff"/><rect x="135" y="70" width="86" height="98" fill="#f5bd13"/><path d="m166 95 35 24-35 24Z" fill="#22221f"/><path d="M136 183h71m-71 12h49" stroke="#22221f" stroke-width="5"/></g>
+        <g class="jj-art-float"><path d="M229 80h117v67h-41l-18 20v-20h-58Z" fill="#ae373a"/><circle cx="256" cy="113" r="5" fill="#fff"/><circle cx="287" cy="113" r="5" fill="#fff"/><circle cx="318" cy="113" r="5" fill="#fff"/></g>
+      </> : <>
+        <path d="M30 223H390M70 247V35" stroke="#fff" opacity=".32" stroke-width="1.5"/>
+        <g class="jj-bars" fill="#f5bd13"><rect x="100" y="173" width="40" height="50"/><rect x="155" y="133" width="40" height="90"/><rect x="210" y="92" width="40" height="131"/><rect x="265" y="58" width="40" height="165"/></g>
+        <path class="jj-draw" d="M88 193 155 156 211 166 270 95 341 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle class="jj-art-float" cx="341" cy="52" r="10" fill="#f5bd13"/>
+      </>}
+    </svg>}
+  <span class="jj-art-index" aria-hidden="true">J / ✳</span>
+</div>

@@ -1,31 +1,71 @@
 ---
-import { EditorialText } from "./EditorialText";
 import { getCollection } from 'astro:content';
-import { assetHref, pageHref, translator, displayDate, blogCategories, languages, type Locale } from '../i18n';
+import { pageHref, translator, displayDate, displayNumber, blogCategories, languages, type Locale } from '../i18n';
+import JournalArt from './JournalArt.astro';
+import '../styles/journal.css';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const tr = translator(lang);
 const i = languages[lang].index;
-const categories = Object.keys(blogCategories) as (keyof typeof blogCategories)[];
-const posts = (await getCollection('blog', post => post.id.startsWith(lang + '/')))
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const num = (v: string|number) => displayNumber(v,lang);
+const posts = (await getCollection('blog', post => post.id.startsWith(lang + '/'))).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime() || a.id.localeCompare(b.id));
+const featured = posts.find(p=>p.data.featured) ?? posts[0];
+const categories = (Object.keys(blogCategories) as (keyof typeof blogCategories)[]).filter(c=>posts.some(p=>p.data.category===c));
+const href = (id:string) => pageHref(lang,'blog') + id.split('/')[1] + '/';
+const read = tr('بریم بخونیم','Read the story','اقرؤوا المقال');
+const countLabel = tr('مطلب','stories','مقالات');
+const readTime = (body: string | undefined) => Math.max(1,Math.ceil((body??'').trim().split(/\s+/).length/180));
+const minuteLabel = (n: number) => tr(num(n)+' دقیقه مطالعه',num(n)+' min read',num(n)+' دقيقة قراءة');
+const pairs = [{bg:'#f5bd13',fg:'#22221f',label:tr('زرد و زغالی','Yellow & charcoal','أصفر وفحمي')},{bg:'#22221f',fg:'#ffffff',label:tr('زغالی و سفید','Charcoal & white','فحمي وأبيض')},{bg:'#ffffff',fg:'#ae373a',label:tr('سفید و قرمز','White & red','أبيض وأحمر')}];
+function luminance(hex:string){const rgb=hex.slice(1).match(/../g)!.map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
+function contrast(bg:string,fg:string){const a=luminance(bg),b=luminance(fg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
+const initialContrast=contrast(pairs[0].bg,pairs[0].fg);
+const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'٫')+' : '+num(1);
 ---
-<div class="wrap inner">
-  <div class="intro"><h1>{tr('وبلاگ جیگزا', 'JIGSAW blog', 'مدوّنة جيغسو')}</h1>
-    <p><EditorialText language={lang} text={tr('اینجا از تصمیم‌های پشت طراحی‌ها، تجربه‌های تولید و چیزهایی که وسط کار یاد می‌گیریم می‌نویسیم.', 'A little insight into our design decisions, production and the things we learn along the way.', 'هنا نشارككم كواليس التصميم والإنتاج والأشياء اللي نتعلّمها وإحنا نشتغل.')}/></p>
-  </div>
-  <nav class="section-links" aria-label={tr('دسته‌بندی مطالب', 'Article categories', 'تصنيفات المقالات')}>
-    {categories.filter(category => posts.some(post => post.data.category === category)).map(category => <a href={'#' + category}>{blogCategories[category][i]}</a>)}
-  </nav>
-  {categories.filter(category => posts.some(post => post.data.category === category)).map(category => <section id={category} class="journal-category">
-    <h2>{blogCategories[category][i]}</h2>
-    {posts.filter(post => post.data.category === category).map(({ id, data }) => <article class="journal-entry">
-    <a href={pageHref(lang, 'blog') + id.split('/')[1] + '/'}>
-      {data.image && <div class="journal-art"><img src={assetHref(data.image)} alt={data.imageAlt ?? ''} width="600" height="800" loading="lazy" /></div>}
-      <div class="journal-summary"><time datetime={data.date.toISOString().slice(0,10)}>{displayDate(data.date, lang)}</time>
-        <h2>{data.title}</h2><p><EditorialText language={lang} text={data.description}/></p>
-        <span class="textlink">{tr('خوندن یادداشت', 'Read the note', 'اقرؤوا المقال')}</span></div>
+<div class="jj" data-journal data-count-label={countLabel}>
+  <div class="jj-scroll" aria-hidden="true"><span data-jj-progress></span></div>
+  <section class="jj-masthead wrap" aria-labelledby="jj-heading">
+    <div class="jj-edition"><span><i></i>{tr('از دل استودیو','FROM THE STUDIO','من قلب الاستوديو')}</span><button type="button" hidden data-jj-motion aria-pressed="false" data-pause={tr('توقف حرکت','Pause motion','إيقاف الحركة')} data-play={tr('پخش حرکت','Play motion','تشغيل الحركة')}>{tr('توقف حرکت','Pause motion','إيقاف الحركة')}</button></div>
+    <div class="jj-title-row">
+      <div><div class="jj-wordmark" lang="en" dir="ltr" aria-hidden="true">JIGSAW<span>✳</span><br/>JOURNAL<span class="jj-dot">.</span></div><h1 id="jj-heading">{tr('ژورنال جیگزا','JIGSAW Journal','مجلة جيغسو')}</h1></div>
+      <svg class="jj-emblem" viewBox="0 0 160 160" aria-hidden="true"><g class="jj-emblem-spin"><circle cx="80" cy="80" r="65" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="2 6"/><path d="M80 7v20m0 106v20M7 80h20m106 0h20M28 28l14 14m76 76 14 14M28 132l14-14m76-76 14-14" stroke="currentColor" stroke-width="2"/></g><path d="M48 50h24v-8a9 9 0 0 1 18 0v8h24v24h8a9 9 0 0 1 0 18h-8v24H48Z" fill="#f5bd13" stroke="#22221f" stroke-width="3"/></svg>
+    </div>
+    <div class="jj-intro"><p>{tr('ایده‌ها از یه جایی شروع می‌شن. اینجا از چیزهایی می‌نویسیم که یاد می‌گیریم، می‌سازیم و بهشون فکر می‌کنیم.','Ideas start somewhere. Here’s what we’re learning, making and thinking about along the way.','كل فكرة لها بداية. هنا نشارككم اللي نتعلّمه ونصنعه والأفكار اللي تشغلنا.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
+  </section>
+  {featured && <section class="jj-feature wrap" aria-label={tr('مطلب ویژه','Featured story','المقال المختار')}>
+    <div class="jj-section-line"><span><i></i>{tr('انتخاب استودیو','THE STUDIO PICK','اختيار الاستوديو')}</span><span dir="ltr">{num('01')} / {num(String(posts.length).padStart(2,'0'))}</span></div>
+    <a class="jj-feature-link" href={href(featured.id)}>
+      <JournalArt kind={featured.data.category} image={featured.data.image} alt={featured.data.imageAlt} eager={true}/>
+      <div class="jj-feature-copy"><span class="jj-tag">{blogCategories[featured.data.category][i]}</span><h2>{featured.data.title}</h2><p>{featured.data.description}</p><time datetime={featured.data.date.toISOString().slice(0,10)}>{displayDate(featured.data.date,lang)}</time><small>{minuteLabel(readTime(featured.body))}</small><span class="jj-read">{read}<span aria-hidden="true">↗</span></span></div>
     </a>
-    </article>)}
-  </section>)}
+  </section>}
+  <div class="jj-ribbon" aria-hidden="true"><div class="jj-ribbon-track" dir="ltr">{[0,1,2].map(()=> <span><b>✳</b> {tr("ایده‌ها در حرکت","IDEAS IN MOTION","أفكار في حركة")} <b>✳</b> {tr("ژورنال جیگزا","JIGSAW JOURNAL","مجلة جيغسو")} </span>)}</div></div>
+  <section id="jj-archive" class="jj-archive wrap" aria-labelledby="jj-archive-heading">
+    <div class="jj-archive-head"><div><div class="jj-overline">{tr('قطعه‌های تازه','THE LATEST PIECES','أحدث القطع')}</div><h2 id="jj-archive-heading">{tr('چی توی ذهنمونه؟','What’s on our minds?','إيش في بالنا؟')}</h2></div><span class="jj-tally" data-jj-count role="status" aria-live="polite">{num(posts.length)} {countLabel}</span></div>
+    <div class="jj-controls" data-jj-controls hidden>
+      <div class="jj-filter" role="group" aria-label={tr('دسته‌بندی مطالب','Filter stories','تصنيفات المقالات')}>
+        <button type="button" data-jj-category="all" aria-pressed="true">{tr('همه مطالب','All stories','كل المقالات')}</button>
+        {categories.map(c=><button type="button" data-jj-category={c} aria-pressed="false">{blogCategories[c][i]}</button>)}
+      </div>
+      <div class="jj-search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg><input data-jj-query type="search" aria-label={tr('جست‌وجوی مطالب','Search stories','ابحثوا في المقالات')} placeholder={tr('دنبال چی می‌گردید؟','Find something…','إيش تدورون عليه؟')}/></div>
+    </div>
+    <div class="jj-grid" data-jj-grid>
+      {posts.map((post,n)=><article class="jj-card" data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
+        <a href={href(post.id)}><JournalArt kind={post.data.category} image={post.data.image} alt={post.data.imageAlt}/>
+          <div class="jj-card-meta"><span>{blogCategories[post.data.category][i]}</span><span dir="ltr">{num(String(n+1).padStart(2,'0'))}</span></div>
+          <h3>{post.data.title}</h3><p>{post.data.description}</p>
+          <div class="jj-card-foot"><time datetime={post.data.date.toISOString().slice(0,10)}>{displayDate(post.data.date,lang)}</time><span class="jj-read-time">{minuteLabel(readTime(post.body))}</span><span class="jj-arrow" aria-hidden="true">↗</span></div>
+        </a>
+      </article>)}
+    </div>
+    <div data-jj-empty class="jj-empty" hidden><h3>{tr('این قطعه رو پیدا نکردیم!','That piece is missing!','ما لقينا هالقطعة!')}</h3><p>{tr('یه کلمه دیگه رو امتحان کنید یا همه مطالب رو ببینید.','Try another word or browse all stories.','جرّبوا كلمة ثانية أو شوفوا كل المقالات.')}</p><button type="button" data-jj-reset>{tr('همه مطالب','All stories','كل المقالات')}</button></div>
+  </section>
+  <section class="jj-lab wrap" aria-labelledby="jj-lab-heading">
+    <div class="jj-lab-copy"><span class="jj-overline">{tr("آزمایشگاه جیگزا","JIGSAW / LAB","مختبر جيغسو")}</span><h2 id="jj-lab-heading">{tr('با رنگ بازی کنیم.','Let’s play with colour.','خلّونا نلعب بالألوان.')}</h2><p>{tr('یه آزمایش کوچیک از دنیای طراحی: ترکیب رنگ رو عوض کنید و ببینید نسبت کنتراست چطور تغییر می‌کنه. عددها از رنگ‌های واقعی جیگزا محاسبه می‌شن.','A little design experiment. Switch the palette and see how the contrast ratio changes. The numbers come from JIGSAW’s actual colours.','تجربة تصميم بسيطة: غيّروا الألوان وشوفوا كيف تتغيّر نسبة التباين. الأرقام محسوبة من ألوان جيغسو الفعلية.')}</p>
+      <div class="jj-pairs" data-jj-pairs hidden role="group" aria-label={tr('ترکیب رنگ','Colour combinations','تركيبات الألوان')}>{pairs.map((p,n)=><button type="button" aria-pressed={n===0?'true':'false'} data-jj-pair data-bg={p.bg} data-fg={p.fg} data-ratio={contrast(p.bg,p.fg)}><span class="jj-swatches" aria-hidden="true"><i style={'background:'+p.bg}></i><i style={'background:'+p.fg}></i></span>{p.label}</button>)}</div>
+      <div class="jj-ratio"><span>{tr('نسبت کنتراست','Contrast ratio','نسبة التباين')}</span><strong data-jj-ratio dir="ltr" aria-live="polite">{contrastLabel(initialContrast)}</strong></div><div class="jj-meter" role="meter" aria-label={tr('نسبت کنتراست','Contrast ratio','نسبة التباين')} aria-valuemin="1" aria-valuemax="21" aria-valuenow={initialContrast.toFixed(2)}><span data-jj-meter style={'width:'+((initialContrast-1)/20*100)+'%'}></span></div><small>{tr('مقیاس از ۱ تا ۲۱؛ صرفاً نمونه کنتراست رنگ، نه ارزیابی کامل دسترسی‌پذیری.','Scale: 1–21. Colour contrast only, not a complete accessibility audit.','المقياس من ١ إلى ٢١. تباين الألوان فقط، وليس تقييماً شاملاً لإمكانية الوصول.')}</small>
+    </div>
+    <div class="jj-lab-art" data-jj-sample style={'--sample-bg:'+pairs[0].bg+';--sample-fg:'+pairs[0].fg} aria-hidden="true"><span lang="en" dir="ltr">Aa<span>.</span></span><svg viewBox="0 0 120 120"><path d="M15 20h30v-8a15 15 0 0 1 30 0v8h30v30h-8a15 15 0 0 0 0 30h8v30H15Z" fill="currentColor"/></svg></div>
+  </section>
+  <section class="jj-outro wrap"><span class="jj-overline">{tr("پشت قطعه‌ها","BEHIND THE PIECES.","خلف القطع")}</span><h2>{tr('هر ایده، یه داستان داره.','Every idea has a story.','وراء كل فكرة قصة.')}</h2><a href={pageHref(lang,'work')}>{tr('بریم پشت صحنه جیگزا','Explore our work','شوفوا أعمالنا')} <span aria-hidden="true">↗</span></a></section>
 </div>

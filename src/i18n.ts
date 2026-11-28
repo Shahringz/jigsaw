@@ -41,6 +41,9 @@ export const networkSections = {
 };
 
 export const blogCategories = {
+  ai: ['هوش مصنوعی', 'AI & creativity', 'الذكاء الاصطناعي'],
+  branding: ['برندینگ و طراحی', 'Brand & design', 'الهوية والتصميم'],
+  social: ['سوشال‌مدیا', 'Social media', 'السوشال ميديا'],
   studio: ['تجربه‌های جیگزا', 'Studio experiences', 'تجارب جيغسو'],
   campaigns: ['تحلیل کمپین‌ها', 'Campaign analysis', 'تحليل الحملات'],
   research: ['پژوهش و آموزش', 'Research and education', 'البحث والتعليم'],

@@ -1,0 +1,93 @@
+import {chromium,firefox,webkit} from 'playwright';
+import {mkdir} from 'node:fs/promises';
+const base=(process.env.SITE_URL||'http://127.0.0.1:4173').replace(/\/$/,'');
+const revision=process.env.EXPECTED_RELEASE;
+const engines=Object.entries({chromium,firefox,webkit}).filter(([n])=>!process.env.BROWSER_ENGINE||process.env.BROWSER_ENGINE===n);
+const sizes=[[320,568],[390,844],[768,1024],[1024,768],[1440,900]];
+const langs=['fa','en','ar'];
+const slugs=['reading-the-cover','ai-with-a-brief','brand-beyond-logo','first-seconds','campaign-one-goal'];
+const check=(v,m)=>{if(!v)throw Error(m)};
+await mkdir('journal-screenshots',{recursive:true});
+for(const [engine,launcher] of engines){
+  const browser=await launcher.launch();
+  try{
+    for(const lang of langs){
+      const url=base+'/'+lang+'/blog/'+(revision?'?rev='+revision:'');
+      for(const [width,height] of sizes){
+        const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<1100});
+        const errors=[];page.on('pageerror',e=>errors.push(e.message));
+        const response=await page.goto(url,{waitUntil:'domcontentloaded'});
+        check(response.ok(),'HTTP '+response.status());
+        const root=page.locator('[data-journal]');await root.waitFor();
+        await page.locator('[data-jj-query]').waitFor({state:'visible'});
+        if(revision)check(await page.locator('meta[name="jigsaw-release"]').getAttribute('content')===revision,'wrong revision');
+        check(await page.locator('html').getAttribute('lang')===lang,'language');
+        check(await page.locator('html').getAttribute('dir')===(lang==='en'?'ltr':'rtl'),'direction');
+        check(await page.locator('main h1').count()===1,'heading hierarchy');
+        const cards=page.locator('[data-jj-card]');
+        const total=await cards.count();
+        check(total>=slugs.length,'missing editorial articles');
+        const raw=await page.locator('[data-jj-count]').textContent();
+        const digits=lang==='fa'?'۰۱۲۳۴۵۶۷۸۹':lang==='ar'?'٠١٢٣٤٥٦٧٨٩':'0123456789';
+        const expectedCount=String(total).replace(/[0-9]/g,n=>digits[Number(n)]);
+        check(raw.trim().startsWith(expectedCount+' '),'localized count '+raw);
+        await page.evaluate(()=>document.fonts.ready);
+        const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+        check(overflow<=3,'page overflow '+overflow);
+        const layout=await root.evaluate(el=>{const w=document.documentElement.clientWidth;return [...el.querySelectorAll('.jj-wordmark,.jj-title-row,.jj-feature-link,.jj-card,.jj-lab,.jj-search')].map(e=>({name:e.className,box:e.getBoundingClientRect(),scroll:e.scrollWidth,client:e.clientWidth})).filter(v=>v.box.left<-2||v.box.right>w+2||(v.client>0&&v.scroll-v.client>5)).map(v=>v.name)});
+        check(layout.length===0,'element overflow '+layout.join(','));
+        console.log('PASS 1 layout, locale and content',engine,lang,width);
+        const cover=page.locator('.jj-feature .jj-art img');await cover.evaluate(img=>img.decode());
+        check(await cover.evaluate(img=>img.naturalWidth>0),'cover image failed');
+        const motion=page.locator('[data-jj-motion]');check(await motion.getAttribute('aria-pressed')==='true','reduced-motion preference');
+        check(await page.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName==='none'),'reduced motion CSS');
+        if(width===390||width===1440||width===768)await page.screenshot({path:'journal-screenshots/'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'});
+        console.log('PASS 2 image, reduced motion and screenshot',engine,lang,width);
+        const aiCount=await page.locator('[data-jj-card][data-category="ai"]').count();
+        check(aiCount>0,'AI articles missing');
+        await page.locator('[data-jj-category="ai"]').click();
+        check(await page.locator('[data-jj-card]:visible').count()===aiCount&&await page.locator('[data-jj-card][data-category="ai"]:visible').count()===aiCount,'category filter');
+        check(await page.locator('[data-jj-category="ai"]').getAttribute('aria-pressed')==='true','category pressed state');
+        await page.locator('[data-jj-category="all"]').click();
+        const title=await cards.first().locator('h3').innerText();
+        await page.locator('[data-jj-query]').fill(title);
+        check(await cards.first().isVisible()&&await page.locator('[data-jj-card]:visible').count()>=1,'search exact title');
+        await page.locator('[data-jj-query]').fill('zz-no-journal-match-zz');
+        check(await page.locator('[data-jj-card]:visible').count()===0,'empty result');
+        await page.locator('[data-jj-reset]').click();
+        check(await page.locator('[data-jj-card]:visible').count()===total,'reset');
+        check(await page.locator('[data-jj-query]').evaluate(e=>document.activeElement===e),'keyboard focus after reset');
+        console.log('PASS 3 filters, search, empty state and focus',engine,lang,width);
+        const pairs=page.locator('[data-jj-pair]');const meter=page.locator('.jj-meter');
+        const old=await meter.getAttribute('aria-valuenow');
+        await pairs.nth(1).click();
+        const expected=Number(await pairs.nth(1).getAttribute('data-ratio')).toFixed(2);
+        check(await meter.getAttribute('aria-valuenow')===expected && expected!==old,'contrast meter');
+        check(await pairs.nth(1).getAttribute('aria-pressed')==='true','selected palette');
+        check((await page.locator('[data-jj-sample]').evaluate(e=>getComputedStyle(e).backgroundColor))==='rgb(34, 34, 31)','palette render');
+        console.log('PASS 4 contrast lab',engine,lang,width);
+        check(!errors.length,'JS '+errors.join(';'));
+        if(width===1440){
+          const links=await cards.locator('a').evaluateAll(as=>as.map(a=>a.href));
+          check(links.length===total&&new Set(links).size===total&&slugs.every(s=>links.some(a=>a.endsWith('/'+s+'/'))),'article links');
+          for(const link of links){const r=await page.goto(link,{waitUntil:'domcontentloaded'});check(r.ok(),'broken article '+link);check(await page.locator('main h1').count()===1,'article heading')}
+          console.log('PASS 5 all article destinations',engine,lang);
+        }
+        await page.close();
+      }
+      const normal=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+      await normal.goto(url);await normal.locator('[data-jj-motion]').waitFor({state:'visible'});
+      check(await normal.locator('[data-jj-motion]').getAttribute('aria-pressed')==='false','motion initial state');
+      check(await normal.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName!=='none'),'motion absent');
+      await normal.locator('[data-jj-motion]').click();
+      check(await normal.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName==='none'),'pause failed');
+      await normal.close();
+      const staticPage=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+      await staticPage.goto(url);
+      check(await staticPage.locator('[data-jj-card]:visible').count()>=slugs.length,'no JS content');
+      check(await staticPage.locator('[data-jj-controls]').isHidden(),'inert filters without JS');
+      await staticPage.close();
+      console.log('PASS 6 motion control and progressive enhancement',engine,lang);
+    }
+  } finally {await browser.close()}
+}

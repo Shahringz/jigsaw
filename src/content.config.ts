@@ -6,10 +6,11 @@ const blog = defineCollection({
   loader: glob({ pattern: '{fa,en,ar}/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
+    featured: z.boolean().default(false),
     description: z.string(),
     date: z.coerce.date(),
     author: z.string(),
-    category: z.enum(['studio', 'campaigns', 'research']).default('studio'),
+    category: z.enum(['studio', 'campaigns', 'research', 'ai', 'branding', 'social']).default('studio'),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     relatedWork: z.enum(['cover', 'print', 'motion']).optional(),
