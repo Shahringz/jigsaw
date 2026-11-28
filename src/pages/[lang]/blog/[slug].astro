@@ -19,8 +19,10 @@ const { post, lang, alternates } = Astro.props;
 const { Content } = await render(post);
 const { title, description, image, imageAlt, date, author, relatedWork } = post.data;
 const tr = translator(lang);
+const related = (await getCollection('blog',p=>p.id.startsWith(lang+'/')&&p.id!==post.id)).sort((a,b)=>Number(b.data.category===post.data.category)-Number(a.data.category===post.data.category)||b.data.date.getTime()-a.data.date.getTime()).slice(0,3);
+const category=blogCategories[post.data.category][languages[lang].index];
 ---
-<Layout lang={lang} page="blog" metadata={[title + ' | JIGSAW', description]} alternates={alternates}>
+<Layout lang={lang} page="blog" metadata={[title + ' | JIGSAW', description]} alternates={alternates} article={{title,description,date,modified:post.data.modified,author,image,imageAlt,category}}>
   <article class="wrap inner post">
     <a class="textlink" href={pageHref(lang, 'blog')}>{tr('وبلاگ جیگزا', 'JIGSAW blog', 'مدوّنة جيغسو')}</a>
     <div class="intro"><h1>{title}</h1><p>{description}</p><small>{blogCategories[post.data.category][languages[lang].index]} · {author} · <time datetime={date.toISOString().slice(0, 10)}>{displayDate(date, lang)}</time></small></div>
@@ -28,5 +30,10 @@ const tr = translator(lang);
     <div class="article-text"><Content />
       {relatedWork && <a class="textlink" href={pageHref(lang, 'work') + '#' + relatedWork}>{tr('دیدن اثر توی گالری', 'See the work in the gallery', 'شاهد العمل في المعرض')}</a>}
     </div>
+    <aside class="article-text" aria-label={tr('مطالب مرتبط','Related reading','مقالات ذات صلة')} style="margin-block:2rem;border-top:1px solid var(--ink);padding-top:1.5rem">
+      <h2>{tr('قطعه بعدی رو بخونیم','Find your next piece','اقرؤوا القطعة التالية')}</h2>
+      {related.map(p=><a class="textlink" href={pageHref(lang,'blog')+p.id.split('/')[1]+'/'}>{p.data.title}</a>)}
+      <a class="textlink" href={pageHref(lang,'services')}>{tr('خدمات دیجیتال مارکتینگ و طراحی جیگزا','Explore our creative and digital marketing services','تعرّفوا على خدمات التصميم والتسويق الرقمي')}</a>
+    </aside>
   </article>
 </Layout>
