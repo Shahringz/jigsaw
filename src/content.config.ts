@@ -9,6 +9,7 @@ const blog = defineCollection({
     featured: z.boolean().default(false),
     description: z.string(),
     date: z.coerce.date(),
+    modified: z.coerce.date().optional(),
     author: z.string(),
     category: z.enum(['studio', 'campaigns', 'research', 'ai', 'branding', 'social']).default('studio'),
     image: z.string().optional(),

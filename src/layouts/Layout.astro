@@ -12,10 +12,32 @@ interface Props {
   page: PageKey;
   metadata?: [string, string];
   alternates?: Partial<Record<Locale, string>>;
+  article?: { title:string; description:string; date:Date; modified?:Date; author:string; image?:string; imageAlt?:string; category:string }
 }
-const { lang, page, metadata, alternates } = Astro.props;
+const { lang, page, metadata, alternates, article } = Astro.props;
 const [title, description] = metadata ?? data.metadata[page][languages[lang].index];
 const absolutePage = (locale: Locale) => new URL(alternates?.[locale] ?? pageHref(locale, page), Astro.site ?? Astro.url);
+const canonical = absolutePage(lang).href;
+const home = new URL(pageHref(lang), Astro.site ?? Astro.url).href;
+const siteRoot = new URL('/', Astro.site ?? Astro.url).href;
+const orgId = siteRoot + '#organization';
+const siteId = siteRoot + '#website';
+const imageUrl = new URL(assetHref(article?.image ?? 'media/jigsaw-900.webp'), Astro.site ?? Astro.url).href;
+const socialLocale = {fa:'fa_IR',en:'en_US',ar:'ar_OM'}[lang];
+const name = ['جیگزا','JIGSAW Studio','جيغسو'][languages[lang].index];
+const blogName = ['ژورنال جیگزا','JIGSAW Journal','مجلة جيغسو'][languages[lang].index];
+const crumbs = [{ '@type':'ListItem',position:1,name:['خانه','Home','الرئيسية'][languages[lang].index],item:home }];
+if(page==='network/sbc')crumbs.push({'@type':'ListItem',position:2,name:['شبکه جیگزا','JIGSAW Network','شبكة جيغسو'][languages[lang].index],item:new URL(pageHref(lang,'network'),siteRoot).href});
+if(article)crumbs.push({'@type':'ListItem',position:2,name:blogName,item:new URL(pageHref(lang,'blog'),siteRoot).href});
+if(page!=='home')crumbs.push({'@type':'ListItem',position:crumbs.length+1,name:article?.title??title.split('|')[0].trim(),item:canonical});
+const graph: Record<string,unknown>[] = [
+  {'@type':'Organization','@id':orgId,name:'JIGSAW Studio',url:siteRoot,logo:{'@type':'ImageObject',url:new URL(assetHref('icons/jigsaw-a/android-chrome-512x512.png'),siteRoot).href},description:data.metadata.home[1][1],areaServed:['Iran','Oman','United Arab Emirates']},
+  {'@type':'WebSite','@id':siteId,name:'JIGSAW Studio',url:siteRoot,inLanguage:['fa','en','ar'],publisher:{'@id':orgId}},
+  {'@type':article?'WebPage':page==='blog'?'CollectionPage':page==='about'?'AboutPage':page==='contact'?'ContactPage':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description,inLanguage:lang,isPartOf:{'@id':siteId},...(page==='home'?{}:{breadcrumb:{'@id':canonical+'#breadcrumb'}})}
+];
+if(page!=='home')graph.push({'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',itemListElement:crumbs});
+if(article)graph.push({'@type':'BlogPosting','@id':canonical+'#article',headline:article.title,description:article.description,datePublished:article.date.toISOString(),dateModified:(article.modified??article.date).toISOString(),inLanguage:lang,articleSection:article.category,mainEntityOfPage:{'@id':canonical+'#webpage'},author:{'@type':'Organization','@id':orgId,name:article.author},publisher:{'@id':orgId},...(article.image?{image:[imageUrl]}:{})});
+const structuredData=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
 const estedad = assetHref('type/estedad-fa.woff2');
 const sora = assetHref('type/sora-bold.woff2');
 const manrope = assetHref('type/manrope.woff2');
@@ -31,7 +53,24 @@ const release = process.env.GITHUB_SHA || 'local';
     <meta name="jigsaw-release" content={release} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={absolutePage(lang)} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content={article?'article':'website'} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={socialLocale} />
+    {locales.filter(l=>l!==lang&&(!alternates||alternates[l])).map(l=><meta property="og:locale:alternate" content={{fa:'fa_IR',en:'en_US',ar:'ar_OM'}[l]} />)}
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={article?.imageAlt??name} />
+    {article&&<meta property="article:published_time" content={article.date.toISOString()} />}
+    {article&&<meta property="article:modified_time" content={(article.modified??article.date).toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <script type="application/ld+json" set:html={structuredData} is:inline />
     {locales.filter(locale => !alternates || alternates[locale]).map((locale) => <link rel="alternate" hreflang={locale} href={absolutePage(locale)} />)}
     <link rel="alternate" hreflang="x-default" href={absolutePage(alternates && !alternates[defaultLocale] ? lang : defaultLocale)} />
     <SiteIcons />
