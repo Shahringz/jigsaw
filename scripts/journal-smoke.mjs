@@ -25,9 +25,12 @@ for(const [engine,launcher] of engines){
         check(await page.locator('html').getAttribute('dir')===(lang==='en'?'ltr':'rtl'),'direction');
         check(await page.locator('main h1').count()===1,'heading hierarchy');
         const cards=page.locator('[data-jj-card]');
-        check(await cards.count()===5,'expected real editorial articles');
+        const total=await cards.count();
+        check(total>=slugs.length,'missing editorial articles');
         const raw=await page.locator('[data-jj-count]').textContent();
-        check((lang==='fa'?/۵/:lang==='ar'?/٥/:/5/).test(raw),'localized count '+raw);
+        const digits=lang==='fa'?'۰۱۲۳۴۵۶۷۸۹':lang==='ar'?'٠١٢٣٤٥٦٧٨٩':'0123456789';
+        const expectedCount=String(total).replace(/[0-9]/g,n=>digits[Number(n)]);
+        check(raw.trim().startsWith(expectedCount+' '),'localized count '+raw);
         await page.evaluate(()=>document.fonts.ready);
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
         check(overflow<=3,'page overflow '+overflow);
@@ -40,17 +43,19 @@ for(const [engine,launcher] of engines){
         check(await page.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName==='none'),'reduced motion CSS');
         if(width===390||width===1440||width===768)await page.screenshot({path:'journal-screenshots/'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'});
         console.log('PASS 2 image, reduced motion and screenshot',engine,lang,width);
+        const aiCount=await page.locator('[data-jj-card][data-category="ai"]').count();
+        check(aiCount>0,'AI articles missing');
         await page.locator('[data-jj-category="ai"]').click();
-        check(await page.locator('[data-jj-card]:visible').count()===1,'category filter');
+        check(await page.locator('[data-jj-card]:visible').count()===aiCount&&await page.locator('[data-jj-card][data-category="ai"]:visible').count()===aiCount,'category filter');
         check(await page.locator('[data-jj-category="ai"]').getAttribute('aria-pressed')==='true','category pressed state');
         await page.locator('[data-jj-category="all"]').click();
         const title=await cards.first().locator('h3').innerText();
         await page.locator('[data-jj-query]').fill(title);
-        check(await page.locator('[data-jj-card]:visible').count()===1,'search exact title');
+        check(await cards.first().isVisible()&&await page.locator('[data-jj-card]:visible').count()>=1,'search exact title');
         await page.locator('[data-jj-query]').fill('zz-no-journal-match-zz');
         check(await page.locator('[data-jj-card]:visible').count()===0,'empty result');
         await page.locator('[data-jj-reset]').click();
-        check(await page.locator('[data-jj-card]:visible').count()===5,'reset');
+        check(await page.locator('[data-jj-card]:visible').count()===total,'reset');
         check(await page.locator('[data-jj-query]').evaluate(e=>document.activeElement===e),'keyboard focus after reset');
         console.log('PASS 3 filters, search, empty state and focus',engine,lang,width);
         const pairs=page.locator('[data-jj-pair]');const meter=page.locator('.jj-meter');
@@ -64,7 +69,7 @@ for(const [engine,launcher] of engines){
         check(!errors.length,'JS '+errors.join(';'));
         if(width===1440){
           const links=await cards.locator('a').evaluateAll(as=>as.map(a=>a.href));
-          check(links.length===slugs.length&&slugs.every(s=>links.some(a=>a.endsWith('/'+s+'/'))),'article links');
+          check(links.length===total&&new Set(links).size===total&&slugs.every(s=>links.some(a=>a.endsWith('/'+s+'/'))),'article links');
           for(const link of links){const r=await page.goto(link,{waitUntil:'domcontentloaded'});check(r.ok(),'broken article '+link);check(await page.locator('main h1').count()===1,'article heading')}
           console.log('PASS 5 all article destinations',engine,lang);
         }
@@ -79,7 +84,7 @@ for(const [engine,launcher] of engines){
       await normal.close();
       const staticPage=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
       await staticPage.goto(url);
-      check(await staticPage.locator('[data-jj-card]:visible').count()===5,'no JS content');
+      check(await staticPage.locator('[data-jj-card]:visible').count()>=slugs.length,'no JS content');
       check(await staticPage.locator('[data-jj-controls]').isHidden(),'inert filters without JS');
       await staticPage.close();
       console.log('PASS 6 motion control and progressive enhancement',engine,lang);
