@@ -14,6 +14,8 @@ const categories = (Object.keys(blogCategories) as (keyof typeof blogCategories)
 const href = (id:string) => pageHref(lang,'blog') + id.split('/')[1] + '/';
 const read = tr('بریم بخونیم','Read the story','اقرؤوا المقال');
 const countLabel = tr('مطلب','stories','مقالات');
+const readTime = (body: string | undefined) => Math.max(1,Math.ceil((body??'').trim().split(/\s+/).length/180));
+const minuteLabel = (n: number) => tr(num(n)+' دقیقه مطالعه',num(n)+' min read',num(n)+' دقيقة قراءة');
 const pairs = [{bg:'#f5bd13',fg:'#22221f',label:tr('زرد و زغالی','Yellow & charcoal','أصفر وفحمي')},{bg:'#22221f',fg:'#ffffff',label:tr('زغالی و سفید','Charcoal & white','فحمي وأبيض')},{bg:'#ffffff',fg:'#ae373a',label:tr('سفید و قرمز','White & red','أبيض وأحمر')}];
 function luminance(hex:string){const rgb=hex.slice(1).match(/../g)!.map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
 function contrast(bg:string,fg:string){const a=luminance(bg),b=luminance(fg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
