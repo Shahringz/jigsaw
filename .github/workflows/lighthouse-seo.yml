@@ -1,0 +1,43 @@
+name: Live Lighthouse SEO
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: live-lighthouse-seo
+  cancel-in-progress: true
+jobs:
+  seo:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [fa, en, ar]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: |
+          npm ci
+          npm install --no-save --package-lock=false lighthouse@12 playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Measure each canonical page (minimum SEO 95)
+        env:
+          AUDIT_LOCALE: ${{ matrix.lang }}
+        run: node scripts/lighthouse-seo.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-seo-${{ matrix.lang }}
+          path: seo-reports/
+          if-no-files-found: warn
