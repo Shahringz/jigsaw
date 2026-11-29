@@ -1,0 +1,18 @@
+/* Editorial motion system: no WebGL requirement, static vector fallback. */
+[data-editorial-scene] svg{display:block;max-width:100%;transform-origin:center;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+[data-editorial-scene] .jj-motion-a,[data-editorial-scene] .jj-motion-b{transform-box:fill-box;transform-origin:center}
+:is(.jj[data-jj-enhanced],.ja[data-article-enhanced])[data-motion=playing] [data-editorial-scene]:not(.jj-offscreen):not(.ja-offscreen) .jj-motion-a{animation:ed-shift 3.8s ease-in-out infinite}
+:is(.jj[data-jj-enhanced],.ja[data-article-enhanced])[data-motion=playing] [data-editorial-scene]:not(.jj-offscreen):not(.ja-offscreen) .jj-motion-b{animation:ed-pivot 4.8s ease-in-out infinite}
+:is(.jj[data-jj-enhanced],.ja[data-article-enhanced])[data-motion=playing] [data-editorial-scene="first-seconds"]:not(.jj-offscreen):not(.ja-offscreen) .jj-motion-b{animation:ed-tick 3s steps(6,end) infinite}
+:is(.jj[data-jj-enhanced],.ja[data-article-enhanced])[data-motion=playing] [data-editorial-scene="instagram-engagement-quality"]:not(.jj-offscreen):not(.ja-offscreen) .jj-motion-a{animation:ed-scan 4.2s ease-in-out infinite}
+:is(.jj[data-jj-enhanced],.ja[data-article-enhanced])[data-motion=playing] [data-editorial-scene="brand-positioning-social"]:not(.jj-offscreen):not(.ja-offscreen) .jj-motion-a{transform-box:view-box;transform-origin:50% 50%;animation:ed-radar 8s linear infinite}
+@keyframes ed-shift{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes ed-pivot{0%,100%{rotate:0deg}50%{rotate:6deg}}
+@keyframes ed-tick{to{rotate:360deg}}
+@keyframes ed-scan{0%,100%{translate:-25px 0}50%{translate:50px 0}}
+@keyframes ed-radar{to{rotate:360deg}}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+.jj[data-motion=playing] a:hover [data-editorial-scene] svg,.ja[data-motion=playing] .ja-related-card:hover [data-editorial-scene] svg{transform:perspective(950px) rotateY(-3deg) rotateX(2deg) scale(1.04)}
+}
+:is(.jj,.ja)[data-motion=paused] [data-editorial-scene] svg{transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){[data-editorial-scene] *,[data-editorial-scene] svg{animation:none!important;transition:none!important}/* SVG transform attributes remain part of its static composition. */}
