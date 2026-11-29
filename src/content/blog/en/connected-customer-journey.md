@@ -1,19 +1,30 @@
 ---
 title: "Omnichannel marketing: don’t make customers start over"
-description: "Connect social discovery, websites and in-store experiences around one customer journey."
+description: "Design a connected journey from discovery to purchase and service."
 date: 2026-11-29
+modified: 2026-11-29
 author: "JIGSAW Studio"
 category: campaigns
 ---
 
-Imagine a shopper discovering a jacket on social media, checking its size online and visiting a store. If every handoff means repeating the same questions, the problem is not the number of channels. It is the connection between them.
+Omnichannel means maintaining a coherent experience across touchpoints. Someone discovering a product on social should find dependable details on the website and receive the same promise in the store.
 
-## Map the journey first
+## Design from the customer’s viewpoint
 
-Choose one real buying journey. Record the entry point, customer questions, product availability and checkout. Assign ownership at every step. Decide what information should transfer with the customer's consent; a simple reference number can retrieve a previous conversation without collecting unnecessary data.
+For a hypothetical shoe retailer, map discovery, sizing, purchase and after-sales service. If online stock differs from store stock, identify the authoritative inventory source and its update frequency. Adding a chatbot alone will not resolve that discrepancy.
 
-## Multichannel is not omnichannel
+## Operations behind the experience
 
-Multichannel means having several touchpoints. Omnichannel means making them work together. Measure repeated questions, response time and completion rates across journeys. The goal is a connected experience, not another software purchase.
+McKinsey’s June 2026 analysis of European e-commerce discusses connected commerce and optimizing the entire journey. Our practical takeaway is to coordinate pricing, service terms and ownership across touchpoints. Minimize data collection and establish a lawful, transparent basis for passing customer information between teams.
 
-[Related reading and topic inspiration: Joorchin](https://joorchin.co/what-is-omnichannel/)
+## Measure friction
+
+Walk through a test journey yourself. Record inconsistent information, response time and completed requests. Compare before and after using consistent definitions. Fewer repeat calls can signal less friction but do not automatically prove incremental sales.
+
+## Start with one journey
+
+Choose a frequently used journey. Assign an owner, authoritative information source and next action at every stage. Fix friction before expanding.
+
+## References & further reading
+
+- [McKinsey — Europe’s new e-commerce agenda (June 2026)](https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/europes-new-ecommerce-agenda-how-ai-is-resetting-growth-and-competition)

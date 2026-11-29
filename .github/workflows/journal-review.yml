@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'src/**'
-      - 'scripts/journal-smoke.mjs'
+      - 'scripts/**'
       - '.github/workflows/journal-review.yml'
   workflow_dispatch:
 permissions:
@@ -22,6 +22,8 @@ jobs:
         with:
           node-version: "24"
       - run: npm ci
+      - name: Verify bounded navigation recovery
+        run: node --test scripts/live-navigation.test.mjs
       - name: Build actual Astro site
         run: npm run build
       - name: Install browser tools

@@ -71,6 +71,7 @@ for url,alts in entries.items():
     graph=[n for doc in p.jsonld for n in doc.get("@graph",[])]
     check(any(n.get("@type")=="Organization" for n in graph),prefix+"organization")
     if "/blog/" in url and not url.endswith("/blog/"):
+        check(not any("joorchin.co" in link.lower() for link in p.hrefs),prefix+"legacy topic discovery link")
         check(any(n.get("@type")=="BlogPosting" and n.get("inLanguage")==lang and n.get("headline") and n.get("datePublished") for n in graph),prefix+"article structured data")
     for im in p.images:
         check("alt" in im,prefix+"image missing alt")

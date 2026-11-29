@@ -1,19 +1,31 @@
 ---
 title: "Instagram engagement rate: more likes are not always better"
-description: "Measure meaningful engagement instead of chasing algorithm tricks."
+description: "A reach-based definition, worked example and useful reporting method."
 date: 2026-11-29
+modified: 2026-11-29
 author: "JIGSAW Studio"
 category: social
 ---
 
-An entertaining Reel may attract many views, while an educational carousel can answer a customer's important question. Both can be useful when you define the outcome before publishing.
+Engagement rate alone cannot tell you whether a story succeeded. First distinguish views, accounts reached and interactions. One person can both save and comment on a post.
 
-## Choose a comparable metric
+## Define the metric and its limit
 
-For one simple internal definition, add likes, comments, saves and shares, divide by unique accounts reached and multiply by 100. Keep the definition consistent; do not compare directly when the underlying data changes. This is not a universal official formula.
+For internal comparison, sum likes, comments, saves and shares, divide by accounts reached and multiply by 100. Later describes this reach-based method; it is not universal across analytics tools. The result is not a share of unique people and can exceed 100%.
 
-## Three calendar decisions
+## A worked example
 
-Choose formats for the message: video to show a process, a carousel to explain steps and Stories for conversation. Test publishing times with your own account data. Across several comparable posts, review saves, relevant enquiries and qualitative feedback alongside engagement. No single format or time guarantees algorithmic distribution.
+A hypothetical post with 80 likes, 10 comments, 20 saves and 10 shares reaching 2,000 accounts has a rate of 6% by that definition. The calculator on this page accepts your inputs; starting numbers are not JIGSAW account data.
 
-[Related reading and topic inspiration: Joorchin](https://joorchin.co/10-%D8%AA%D8%B1%D9%81%D9%86%D8%AF-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D9%81%D8%B2%D8%A7%DB%8C%D8%B4-%D8%B6%D8%B1%DB%8C%D8%A8-%D9%85%D8%B4%D8%A7%D8%B1%DA%A9%D8%AA-%D8%AF%D8%B1-%D8%A7%DB%8C%D9%86%D8%B3/)
+## Compare fairly
+
+An educational video and a discount announcement may serve different objectives. For video, consider watch time and retention when available. For services, qualified enquiries and lead quality may matter more.
+
+## Build a monthly report
+
+Record the definition, period, content type and source. Mark unavailable metrics as missing rather than assuming zero. The point is better decisions, not prettier numbers.
+
+## References & further reading
+
+- [Later — Instagram metrics guide](https://later.com/blog/instagram-metrics-to-track/)
+- [Meta — Instagram Reels and Live Insights](https://business.facebook.com/business/news/instagram/introducing-instagram-reels-and-live-insights-tools)

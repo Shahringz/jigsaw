@@ -2,10 +2,11 @@
 interface Props { kind: string; slug: string; image?: string; alt?: string; eager?: boolean }
 const { kind, slug, image, alt = '', eager = false } = Astro.props;
 import { assetHref } from '../i18n';
+import '../styles/editorial-motion.css';
 const covers=import.meta.glob('../assets/journal/*.svg',{query:'?raw',import:'default',eager:true}) as Record<string,string>;
 const cover=covers['../assets/journal/'+slug+'.svg'];
 ---
-<div class:list={['jj-art', 'jj-art--'+kind]} data-cover-id={slug} aria-hidden={image ? undefined : 'true'}>
+<div class:list={['jj-art', 'jj-art--'+kind]} data-cover-id={slug} data-editorial-scene={cover ? slug : undefined} aria-hidden={image ? undefined : 'true'}>
   {image ? <img src={assetHref(image)} alt={alt} width="600" height="800" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" /> : cover ? <Fragment set:html={cover} /> :
     <svg viewBox="0 0 420 280" focusable="false" aria-hidden="true">
       {kind==='ai' ? <>
