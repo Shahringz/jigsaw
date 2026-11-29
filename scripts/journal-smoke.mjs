@@ -99,7 +99,7 @@ for(const [engine,launcher] of engines){
       const motionName=await art.evaluate(e=>getComputedStyle(e).animationName);check(motionName.startsWith('ed-'),'wrong editorial animation: '+motionName);
       await normal.locator('[data-jj-motion]').click();
       check(await art.evaluate(el=>getComputedStyle(el).animationName==='none'),'editorial scene pause failed');
-      check(await normal.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName==='none'),'pause failed');
+      check(await normal.locator('.jj-head-line>span').first().evaluate(e=>getComputedStyle(e).animationName==='none'),'pause failed');
       await normal.close();
       const staticPage=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
       await navigate(staticPage,url);
