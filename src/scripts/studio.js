@@ -9,7 +9,7 @@ function initPage(signal) {
     for (const link of links) {
       const target = new URL(link.href);
       target.search = location.search;
-      target.hash = location.hash;
+      target.hash = document.querySelector('[data-article]') ? '' : location.hash;
       link.href = target.href;
     }
   };

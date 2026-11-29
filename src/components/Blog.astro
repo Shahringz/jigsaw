@@ -34,7 +34,7 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
   </section>
   {featured && <section class="jj-feature wrap" aria-label={tr('مطلب ویژه','Featured story','المقال المختار')}>
     <div class="jj-section-line"><span><i></i>{tr('انتخاب استودیو','THE STUDIO PICK','اختيار الاستوديو')}</span><span dir="ltr">{num('01')} / {num(String(posts.length).padStart(2,'0'))}</span></div>
-    <a class="jj-feature-link" href={href(featured.id)}>
+    <a data-astro-reload class="jj-feature-link" href={href(featured.id)}>
       <JournalArt kind={featured.data.category} slug={featured.id.split('/')[1]} image={featured.data.image} alt={featured.data.imageAlt} eager={true}/>
       <div class="jj-feature-copy"><span class="jj-tag">{blogCategories[featured.data.category][i]}</span><h2>{featured.data.title}</h2><p>{featured.data.description}</p><time datetime={featured.data.date.toISOString().slice(0,10)}>{displayDate(featured.data.date,lang)}</time><small>{minuteLabel(readTime(featured.body))}</small><span class="jj-read">{read}<span aria-hidden="true">↗</span></span></div>
     </a>
@@ -51,7 +51,7 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
     </div>
     <div class="jj-grid" data-jj-grid>
       {posts.map((post,n)=><article class="jj-card" data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
-        <a href={href(post.id)}><JournalArt kind={post.data.category} slug={post.id.split('/')[1]} image={post.data.image} alt={post.data.imageAlt}/>
+        <a data-astro-reload href={href(post.id)}><JournalArt kind={post.data.category} slug={post.id.split('/')[1]} image={post.data.image} alt={post.data.imageAlt}/>
           <div class="jj-card-meta"><span>{blogCategories[post.data.category][i]}</span><span dir="ltr">{num(String(n+1).padStart(2,'0'))}</span></div>
           <h3>{post.data.title}</h3><p>{post.data.description}</p>
           <div class="jj-card-foot"><time datetime={post.data.date.toISOString().slice(0,10)}>{displayDate(post.data.date,lang)}</time><span class="jj-read-time">{minuteLabel(readTime(post.body))}</span><span class="jj-arrow" aria-hidden="true">↗</span></div>

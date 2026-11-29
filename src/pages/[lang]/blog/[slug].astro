@@ -52,7 +52,7 @@ const shareLabel=tr('کپی لینک مقاله','Copy article link','نسخ ر�
       <aside class="ja-rail">
         {sections.length>0&&<nav class="ja-toc" aria-label={tr('فهرست مطالب','In this article','في هذا المقال')}>
           <strong>{tr('توی این مقاله','In this article','في هذا المقال')}</strong>
-          {sections.map((h,i)=><a href={'#'+h.slug} data-article-anchor data-depth={h.depth}><span dir="ltr">{num(String(i+1).padStart(2,'0'))}</span>{h.text}</a>)}
+          {sections.map((h,i)=><a href={'#'+h.slug} data-astro-reload data-article-anchor data-depth={h.depth}><span dir="ltr">{num(String(i+1).padStart(2,'0'))}</span>{h.text}</a>)}
         </nav>}
         <div class="ja-share"><button type="button" data-article-copy hidden data-success={tr('لینک کپی شد','Link copied','تم نسخ الرابط')} data-failure={tr('لینک رو از نوار آدرس کپی کنید.','Copy the URL from your address bar.','انسخوا الرابط من شريط العنوان.')}><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 13 4-4m-6 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 3 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 1)"/></svg>{shareLabel}</button><span data-article-status role="status" aria-live="polite"></span></div>
       </aside>
