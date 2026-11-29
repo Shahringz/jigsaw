@@ -323,12 +323,17 @@ function expandSection(page, hash) {
 }
 
 let pageListeners;
+let activeMain;
 document.addEventListener("astro:before-swap", (event) => {
   pageListeners?.abort();
+  activeMain = undefined;
   expandSection(event.newDocument, event.to.hash);
 });
-document.addEventListener("astro:page-load", () => {
+function startPage() {
+  const main = document.getElementById("main");
+  if (!main || (main === activeMain && pageListeners && !pageListeners.signal.aborted)) return;
   pageListeners?.abort();
+  activeMain = main;
   pageListeners = new AbortController();
   initPage(pageListeners.signal);
   initPoster(pageListeners.signal);
@@ -337,5 +342,9 @@ document.addEventListener("astro:page-load", () => {
   initJournal(pageListeners.signal);
   initArticle(pageListeners.signal);
   expandSection(document, location.hash);
-});
+}
+document.addEventListener("astro:page-load", startPage);
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startPage, {once:true});
+else startPage();
+window.addEventListener("pageshow", startPage);
 window.addEventListener("hashchange", () => expandSection(document, location.hash));

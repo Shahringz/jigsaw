@@ -7,6 +7,8 @@ await mkdir('journal-screenshots',{recursive:true});
 for(const [engine,launch] of engines){const browser=await launch.launch();try{
  for(const lang of ['fa','en','ar']){
   const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  p.on('pageerror',e=>console.error('Browser page error:',p.url(),e.message));
+  p.on('requestfailed',r=>console.error('Browser request failed:',r.url(),r.failure()?.errorText));
   await p.goto(base+'/'+lang+'/blog/');
   const links=await p.locator('[data-jj-card]>a').evaluateAll(es=>es.map(e=>e.href));
   check(links.length>=10,'missing articles');
