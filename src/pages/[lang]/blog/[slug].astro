@@ -1,7 +1,10 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import { assetHref, pageHref, translator, displayDate, blogCategories, languages, type Locale } from '../../../i18n';
+import { assetHref, pageHref, translator, displayDate, displayNumber, blogCategories, languages, type Locale } from '../../../i18n';
 import Layout from '../../../layouts/Layout.astro';
+import JournalArt from '../../../components/JournalArt.astro';
+import ArticleInsight from '../../../components/ArticleInsight.astro';
+import '../../../styles/article.css';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -16,24 +19,54 @@ export async function getStaticPaths() {
 }
 interface Props { post: CollectionEntry<'blog'>; lang: Locale; alternates: Partial<Record<Locale, string>> }
 const { post, lang, alternates } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 const { title, description, image, imageAlt, date, author, relatedWork } = post.data;
 const tr = translator(lang);
 const related = (await getCollection('blog',p=>p.id.startsWith(lang+'/')&&p.id!==post.id)).sort((a,b)=>Number(b.data.category===post.data.category)-Number(a.data.category===post.data.category)||b.data.date.getTime()-a.data.date.getTime()).slice(0,3);
 const category=blogCategories[post.data.category][languages[lang].index];
+const slug=post.id.split('/')[1];
+const num=(n:number|string)=>displayNumber(n,lang);
+const minutes=Math.max(1,Math.ceil((post.body??'').trim().split(/\s+/).length/180));
+const readTime=(n:number)=>tr(num(n)+' دقیقه مطالعه',num(n)+' min read',num(n)+' دقيقة قراءة');
+const sections=headings.filter(h=>h.depth===2||h.depth===3);
+const articleUrl=new URL(pageHref(lang,'blog')+slug+'/',Astro.site??Astro.url).href;
+const shareLabel=tr('کپی لینک مقاله','Copy article link','نسخ رابط المقال');
 ---
 <Layout lang={lang} page="blog" metadata={[title + ' | JIGSAW', description]} alternates={alternates} article={{title,description,date,modified:post.data.modified,author,image,imageAlt,category}}>
-  <article class="wrap inner post">
-    <a class="textlink" href={pageHref(lang, 'blog')}>{tr('وبلاگ جیگزا', 'JIGSAW blog', 'مدوّنة جيغسو')}</a>
-    <div class="intro"><h1>{title}</h1><p>{description}</p><small>{blogCategories[post.data.category][languages[lang].index]} · {author} · <time datetime={date.toISOString().slice(0, 10)}>{displayDate(date, lang)}</time></small></div>
-    {image && <div class="post-art"><img src={assetHref(image)} alt={imageAlt ?? ''} width="600" height="800" /></div>}
-    <div class="article-text"><Content />
-      {relatedWork && <a class="textlink" href={pageHref(lang, 'work') + '#' + relatedWork}>{tr('دیدن اثر توی گالری', 'See the work in the gallery', 'شاهد العمل في المعرض')}</a>}
+  <article class="ja" data-article data-url={articleUrl}>
+    <div class="ja-progress" aria-hidden="true"><span data-article-progress></span></div>
+    <div class="wrap ja-top">
+      <nav class="ja-crumb" aria-label={tr('مسیر صفحه','Breadcrumb','مسار الصفحة')}><a href={pageHref(lang)}>{tr('خانه','Home','الرئيسية')}</a><span aria-hidden="true">/</span><a href={pageHref(lang,'blog')}>{tr('ژورنال جیگزا','JIGSAW Journal','مجلة جيغسو')}</a><span aria-hidden="true">/</span><span aria-current="page">{category}</span></nav>
+      <button class="ja-quiet" data-article-motion hidden type="button" aria-pressed="false" data-pause={tr('توقف حرکت','Pause motion','إيقاف الحركة')} data-play={tr('پخش حرکت','Play motion','تشغيل الحركة')}>{tr('توقف حرکت','Pause motion','إيقاف الحركة')}</button>
     </div>
-    <aside class="article-text" aria-label={tr('مطالب مرتبط','Related reading','مقالات ذات صلة')} style="margin-block:2rem;border-top:1px solid var(--ink);padding-top:1.5rem">
-      <h2>{tr('قطعه بعدی رو بخونیم','Find your next piece','اقرؤوا القطعة التالية')}</h2>
-      {related.map(p=><a class="textlink" href={pageHref(lang,'blog')+p.id.split('/')[1]+'/'}>{p.data.title}</a>)}
-      <a class="textlink" href={pageHref(lang,'services')}>{tr('خدمات دیجیتال مارکتینگ و طراحی جیگزا','Explore our creative and digital marketing services','تعرّفوا على خدمات التصميم والتسويق الرقمي')}</a>
-    </aside>
+    <div class="ja-hero wrap">
+      <div class="ja-heading">
+        <span class="ja-kicker"><i></i>{category}</span>
+        <h1>{title}</h1>
+        <p class="ja-deck">{description}</p>
+        <div class="ja-byline"><img src={assetHref('icons/jigsaw-a/favicon-48x48.png')} alt="" width="44" height="44"/><div><strong>{author}</strong><span><time datetime={date.toISOString().slice(0,10)}>{displayDate(date,lang)}</time> <span aria-hidden="true">·</span> {readTime(minutes)}</span></div></div>
+      </div>
+      <figure class="ja-cover"><JournalArt kind={post.data.category} slug={slug} image={image} alt={imageAlt} eager={true}/><figcaption><span lang="en" dir="ltr">JIGSAW JOURNAL</span><span>{category}</span></figcaption></figure>
+    </div>
+    <div class="wrap ja-layout">
+      <aside class="ja-rail">
+        {sections.length>0&&<nav class="ja-toc" aria-label={tr('فهرست مطالب','In this article','في هذا المقال')}>
+          <strong>{tr('توی این مقاله','In this article','في هذا المقال')}</strong>
+          {sections.map((h,i)=><a href={'#'+h.slug} data-astro-reload data-article-anchor data-depth={h.depth}><span dir="ltr">{num(String(i+1).padStart(2,'0'))}</span>{h.text}</a>)}
+        </nav>}
+        <div class="ja-share"><button type="button" data-article-copy hidden data-success={tr('لینک کپی شد','Link copied','تم نسخ الرابط')} data-failure={tr('لینک رو از نوار آدرس کپی کنید.','Copy the URL from your address bar.','انسخوا الرابط من شريط العنوان.')}><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 13 4-4m-6 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 3 2-2a4 4 0 0 1 6 6l-5 5a4 4 0 0 1-6 0" transform="translate(1 1)"/></svg>{shareLabel}</button><span data-article-status role="status" aria-live="polite"></span></div>
+      </aside>
+      <div class="ja-main">
+        <div class="ja-prose article-text" data-article-body><Content /></div>
+        <ArticleInsight slug={slug} lang={lang}/>
+        {relatedWork&&<a class="ja-gallery-link" href={pageHref(lang,'work')+'#'+relatedWork}>{tr('دیدن اثر توی گالری','See the work in the gallery','شاهدوا العمل في المعرض')} <span aria-hidden="true">↗</span></a>}
+        <div class="ja-end"><span aria-hidden="true">✳</span><strong>{tr('تا قطعه بعدی!','Until the next piece!','إلى المقال القادم!')}</strong></div>
+      </div>
+    </div>
+    <section class="wrap ja-related" aria-labelledby="ja-related-heading">
+      <div class="ja-section-head"><div><span class="ja-kicker"><i></i>{tr('مطالب مرتبط','KEEP EXPLORING','مقالات ذات صلة')}</span><h2 id="ja-related-heading">{tr('بعدی رو چی بخونیم؟','What should we read next?','إيش نقرأ بعد؟')}</h2></div><a href={pageHref(lang,'blog')}>{tr('همه مطالب','All stories','كل المقالات')} ↗</a></div>
+      <div class="ja-related-grid">{related.map(p=><a class="ja-related-card" href={pageHref(lang,'blog')+p.id.split('/')[1]+'/'}><JournalArt kind={p.data.category} slug={p.id.split('/')[1]} image={p.data.image} alt={p.data.imageAlt}/><span class="ja-kicker">{blogCategories[p.data.category][languages[lang].index]}</span><h3>{p.data.title}</h3><p>{p.data.description}</p><span class="ja-related-arrow" aria-hidden="true">↗</span></a>)}</div>
+    </section>
+    <section class="wrap ja-next"><div><span>{tr('از مطالعه تا عمل','FROM READING TO DOING','من القراءة إلى التطبيق')}</span><h2>{tr('یه ایده توی ذهنتونه؟','Got something in mind?','عندكم فكرة؟')}</h2></div><a href={pageHref(lang,'contact')}>{tr('بیاید گپ بزنیم','Let’s talk','خلّونا نتكلم')} ↗</a><a href={pageHref(lang,'services')}>{tr('خدمات جیگزا','Our services','خدماتنا')} ↗</a></section>
   </article>
 </Layout>

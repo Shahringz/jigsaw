@@ -83,6 +83,12 @@ jobs:
           EXPECTED_RELEASE: ${{ github.sha }}
           BROWSER_ENGINE: ${{ matrix.browser }}
         run: node scripts/journal-smoke.mjs
+      - name: Verify article reading experience
+        env:
+          SITE_URL: https://jigsawstudio.ir
+          EXPECTED_RELEASE: ${{ github.sha }}
+          BROWSER_ENGINE: ${{ matrix.browser }}
+        run: node scripts/article-smoke.mjs
       - name: Verify favicon rendering in WebKit
         if: matrix.browser == 'webkit'
         env:

@@ -39,6 +39,7 @@ jobs:
             sleep 1
           done
           node scripts/journal-smoke.mjs
+          node scripts/article-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

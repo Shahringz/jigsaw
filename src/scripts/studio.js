@@ -1,3 +1,4 @@
+import {initArticle} from "./article.js";
 import { initJournal } from "./journal.js";
 import { displayNumber } from "../i18n";
 function initPage(signal) {
@@ -8,7 +9,7 @@ function initPage(signal) {
     for (const link of links) {
       const target = new URL(link.href);
       target.search = location.search;
-      target.hash = location.hash;
+      target.hash = document.querySelector('[data-article]') ? '' : location.hash;
       link.href = target.href;
     }
   };
@@ -322,18 +323,28 @@ function expandSection(page, hash) {
 }
 
 let pageListeners;
+let activeMain;
 document.addEventListener("astro:before-swap", (event) => {
   pageListeners?.abort();
+  activeMain = undefined;
   expandSection(event.newDocument, event.to.hash);
 });
-document.addEventListener("astro:page-load", () => {
+function startPage() {
+  const main = document.getElementById("main");
+  if (!main || (main === activeMain && pageListeners && !pageListeners.signal.aborted)) return;
   pageListeners?.abort();
+  activeMain = main;
   pageListeners = new AbortController();
   initPage(pageListeners.signal);
   initPoster(pageListeners.signal);
   initConnection(pageListeners.signal);
   initContactQuiz(pageListeners.signal);
   initJournal(pageListeners.signal);
+  initArticle(pageListeners.signal);
   expandSection(document, location.hash);
-});
+}
+document.addEventListener("astro:page-load", startPage);
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startPage, {once:true});
+else startPage();
+window.addEventListener("pageshow", startPage);
 window.addEventListener("hashchange", () => expandSection(document, location.hash));

@@ -1,0 +1,61 @@
+import {chromium,firefox,webkit} from 'playwright';
+import {mkdir} from 'node:fs/promises';
+const base=(process.env.SITE_URL||'http://127.0.0.1:4173').replace(/\/$/,'');
+const revision=process.env.EXPECTED_RELEASE;
+const engines=Object.entries({chromium,firefox,webkit}).filter(([n])=>!process.env.BROWSER_ENGINE||process.env.BROWSER_ENGINE===n);
+const check=(v,m)=>{if(!v)throw Error(m)};
+await mkdir('journal-screenshots',{recursive:true});
+for(const [engine,launch] of engines){const browser=await launch.launch();try{
+ for(const lang of ['fa','en','ar']){
+  const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+  const errors=[];
+  p.on('pageerror',e=>{errors.push(p.url()+' '+e.message);console.error('Browser page error:',p.url(),e.stack||e.message)});
+  p.on('requestfailed',r=>console.error('Browser request failed:',r.url(),r.failure()?.errorText));
+  await p.goto(base+'/'+lang+'/blog/');
+  const links=await p.locator('[data-jj-card]>a').evaluateAll(es=>es.map(e=>e.href));
+  check(links.length>=10,'missing articles');
+  for(const width of [320,768,1440]){
+   await p.setViewportSize({width,height:width===320?568:900});
+   for(const link of links){const response=await p.goto(link+'?article-qa='+width+(revision?'&rev='+revision:''),{waitUntil:'domcontentloaded'});check(response.ok(),'article '+response.status()+' '+link);
+    const root=p.locator('[data-article]');if(revision)check(await p.locator('meta[name="jigsaw-release"]').getAttribute('content')===revision,'stale article revision');await p.locator('[data-article-motion]').waitFor({state:'visible'});
+    check(await root.locator('h1').count()===1,'article h1');
+    check(await root.locator('.ja-cover .jj-art').getAttribute('data-cover-id')===new URL(link).pathname.split('/').filter(Boolean).at(-1),'cover mismatch');
+    check(await root.locator('.ja-related-card').count()===3,'related articles');
+    check(await root.locator('[data-article-motion]').getAttribute('aria-pressed')==='true','motion preference');
+    await p.evaluate(()=>document.fonts.ready);
+    check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'horizontal overflow '+link+' '+width);
+    const toc=await root.locator('[data-article-anchor]').evaluateAll(es=>es.every(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))));check(toc,'broken table of contents');
+    const headings=root.locator('[data-article-anchor]');if(await headings.count()){await headings.last().click();await p.waitForFunction(()=>Boolean(location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)))));check(await p.evaluate(()=>Boolean(document.getElementById(decodeURIComponent(location.hash.slice(1))))),'TOC click')}
+    if(link.includes('instagram-engagement-quality')){const f=root.locator('[data-engagement-input]');await f.nth(4).fill('0');check(await root.locator('[data-engagement-result]').innerText()==='—','zero denominator');await f.nth(4).fill(lang==='fa'?'۱۰۰۰':lang==='ar'?'١٠٠٠':'1000');const expected=lang==='fa'?'۱۲٪':lang==='ar'?'١٢٪':'12%';check(await root.locator('[data-engagement-result]').innerText()===expected,'calculator localization');if(width!==320)await p.screenshot({path:'journal-screenshots/article-'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'})}
+    check(!errors.length,'uncaught JavaScript: '+errors.join('; '));
+    console.log('PASS article',engine,lang,width,link);
+   }
+  }
+  check(!errors.length,'uncaught JavaScript: '+errors.join('; '));
+  await p.close();
+ }
+}finally{await browser.close()}}
+
+// Real navigation, including back/forward, language switching and article controls.
+for(const [engine,launch] of engines){const browser=await launch.launch();try{
+ for(const lang of ['fa','en','ar']){
+  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'no-preference'});
+  const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.stack||e.message));
+  await p.goto(base+'/'+lang+'/blog/');
+  await p.locator('[data-jj-query]').waitFor({state:'visible'});
+  await p.locator('[data-jj-card]>a').first().click();
+  await p.locator('[data-article-motion]').waitFor({state:'visible'});
+  const original=p.url();const motion=p.locator('[data-article-motion]');
+  check(await motion.getAttribute('aria-pressed')==='false','motion initially enabled');await motion.click();check(await motion.getAttribute('aria-pressed')==='true','pause control');
+  const toc=p.locator('[data-article-anchor]');if(await toc.count()){await toc.last().click();await p.waitForFunction(()=>!!location.hash&&!!document.getElementById(decodeURIComponent(location.hash.slice(1))));}
+  const languageLink=await p.locator('a[data-language]').evaluateAll(es=>es.map(e=>({href:e.href,lang:new URL(e.href).pathname.split('/')[1]})).find(e=>e.lang!==document.documentElement.lang));
+  check(languageLink&&!new URL(languageLink.href).hash,'language link retained foreign heading');
+  await p.goto(languageLink.href);await p.locator('[data-article-motion]').waitFor({state:'visible'});check(await p.locator('html').getAttribute('lang')===languageLink.lang,'language navigation');
+  await p.goBack();await p.locator('[data-article-motion]').waitFor({state:'visible'});
+  await p.locator('.ja-related-card').first().click();await p.locator('[data-article-motion]').waitFor({state:'visible'});check(p.url().split('#')[0]!==original.split('#')[0],'related navigation');
+  check(!errors.length,'navigation JavaScript: '+errors.join('; '));
+  await context.close();
+  const staticPage=await browser.newPage({javaScriptEnabled:false,viewport:{width:320,height:568}});await staticPage.goto(original);check(await staticPage.locator('[data-article-body]').isVisible(),'static article body');check(await staticPage.locator('[data-article-motion]').isHidden(),'inert controls without JS');await staticPage.close();
+  console.log('PASS article navigation and no-JS',engine,lang);
+ }
+}finally{await browser.close()}}

@@ -96,7 +96,7 @@ const release = process.env.GITHUB_SHA || 'local';
       }
     `}></style>
     <style is:inline set:html={nativeFontCSS}></style>
-    <ClientRouter />
+    {!article && <ClientRouter />}
   </head>
   <body>
     <SiteHeader language={lang} page={page} alternates={alternates} />
