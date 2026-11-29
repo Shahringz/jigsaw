@@ -26,6 +26,13 @@ for(const [engine,launcher] of engines){
         check(await page.locator('main h1').count()===1,'heading hierarchy');
         const cards=page.locator('[data-jj-card]');
         const total=await cards.count();
+        const coverKeys=await cards.locator('.jj-art').evaluateAll(els=>els.map(e=>e.dataset.coverId));
+        check(new Set(coverKeys).size===total&&coverKeys.every(Boolean),'duplicate cover identifiers');
+        const artwork=await cards.locator('.jj-art').evaluateAll(els=>els.map(e=>e.querySelector('img')?.getAttribute('src')||e.querySelector('svg')?.outerHTML));
+        check(artwork.every(Boolean)&&new Set(artwork).size===total,'repeated artwork');
+        const weights=await cards.first().evaluate(e=>['h3','p','.jj-card-meta','.jj-card-foot'].map(s=>getComputedStyle(e.querySelector(s)).fontWeight));
+        check(weights.join(',')==='700,400,700,400','editorial type weights '+weights);
+        check(!(await page.locator('.jj-ribbon-track').textContent()).includes('ایده‌ها در حرکت'),'old ribbon copy');
         check(total>=slugs.length,'missing editorial articles');
         const raw=await page.locator('[data-jj-count]').textContent();
         const digits=lang==='fa'?'۰۱۲۳۴۵۶۷۸۹':lang==='ar'?'٠١٢٣٤٥٦٧٨٩':'0123456789';

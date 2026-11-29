@@ -30,18 +30,18 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
       <div><div class="jj-wordmark" lang="en" dir="ltr" aria-hidden="true">JIGSAW<span>✳</span><br/>JOURNAL<span class="jj-dot">.</span></div><h1 id="jj-heading">{tr('ژورنال جیگزا','JIGSAW Journal','مجلة جيغسو')}</h1></div>
       <svg class="jj-emblem" viewBox="0 0 160 160" aria-hidden="true"><g class="jj-emblem-spin"><circle cx="80" cy="80" r="65" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="2 6"/><path d="M80 7v20m0 106v20M7 80h20m106 0h20M28 28l14 14m76 76 14 14M28 132l14-14m76-76 14-14" stroke="currentColor" stroke-width="2"/></g><path d="M48 50h24v-8a9 9 0 0 1 18 0v8h24v24h8a9 9 0 0 1 0 18h-8v24H48Z" fill="#f5bd13" stroke="#22221f" stroke-width="3"/></svg>
     </div>
-    <div class="jj-intro"><p>{tr('ایده‌ها از یه جایی شروع می‌شن. اینجا از چیزهایی می‌نویسیم که یاد می‌گیریم، می‌سازیم و بهشون فکر می‌کنیم.','Ideas start somewhere. Here’s what we’re learning, making and thinking about along the way.','كل فكرة لها بداية. هنا نشارككم اللي نتعلّمه ونصنعه والأفكار اللي تشغلنا.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
+    <div class="jj-intro"><p>{tr('از تجربه‌های واقعی طراحی و تولید محتوا تا تحلیل کمپین‌ها و ابزارهای تازه؛ اینجا درباره چیزهایی می‌نویسیم که به رشد برندها کمک می‌کنن.','From hands-on design and content production to campaign analysis and new tools, we share what helps brands grow.','من تجارب التصميم وصناعة المحتوى إلى تحليل الحملات والأدوات الجديدة، نشارككم ما يساعد العلامات على النمو.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
   </section>
   {featured && <section class="jj-feature wrap" aria-label={tr('مطلب ویژه','Featured story','المقال المختار')}>
     <div class="jj-section-line"><span><i></i>{tr('انتخاب استودیو','THE STUDIO PICK','اختيار الاستوديو')}</span><span dir="ltr">{num('01')} / {num(String(posts.length).padStart(2,'0'))}</span></div>
     <a class="jj-feature-link" href={href(featured.id)}>
-      <JournalArt kind={featured.data.category} image={featured.data.image} alt={featured.data.imageAlt} eager={true}/>
+      <JournalArt kind={featured.data.category} slug={featured.id.split('/')[1]} image={featured.data.image} alt={featured.data.imageAlt} eager={true}/>
       <div class="jj-feature-copy"><span class="jj-tag">{blogCategories[featured.data.category][i]}</span><h2>{featured.data.title}</h2><p>{featured.data.description}</p><time datetime={featured.data.date.toISOString().slice(0,10)}>{displayDate(featured.data.date,lang)}</time><small>{minuteLabel(readTime(featured.body))}</small><span class="jj-read">{read}<span aria-hidden="true">↗</span></span></div>
     </a>
   </section>}
-  <div class="jj-ribbon" aria-hidden="true"><div class="jj-ribbon-track" dir="ltr">{[0,1,2].map(()=> <span><b>✳</b> {tr("ایده‌ها در حرکت","IDEAS IN MOTION","أفكار في حركة")} <b>✳</b> {tr("ژورنال جیگزا","JIGSAW JOURNAL","مجلة جيغسو")} </span>)}</div></div>
+  <div class="jj-ribbon" aria-hidden="true"><div class="jj-ribbon-track" dir="ltr">{[0,1,2].map(()=> <span><b>✳</b> {tr("از ایده تا اجرا","FROM IDEA TO EXECUTION","من الفكرة إلى التنفيذ")} <b>✳</b> {tr("ژورنال جیگزا","JIGSAW JOURNAL","مجلة جيغسو")} </span>)}</div></div>
   <section id="jj-archive" class="jj-archive wrap" aria-labelledby="jj-archive-heading">
-    <div class="jj-archive-head"><div><div class="jj-overline">{tr('قطعه‌های تازه','THE LATEST PIECES','أحدث القطع')}</div><h2 id="jj-archive-heading">{tr('چی توی ذهنمونه؟','What’s on our minds?','إيش في بالنا؟')}</h2></div><span class="jj-tally" data-jj-count role="status" aria-live="polite">{num(posts.length)} {countLabel}</span></div>
+    <div class="jj-archive-head"><div><div class="jj-overline">{tr('تازه‌ترین مطالب','LATEST STORIES','أحدث المقالات')}</div><h2 id="jj-archive-heading">{tr('تازه‌های طراحی و مارکتینگ','The latest in design & marketing','جديد التصميم والتسويق')}</h2></div><span class="jj-tally" data-jj-count role="status" aria-live="polite">{num(posts.length)} {countLabel}</span></div>
     <div class="jj-controls" data-jj-controls hidden>
       <div class="jj-filter" role="group" aria-label={tr('دسته‌بندی مطالب','Filter stories','تصنيفات المقالات')}>
         <button type="button" data-jj-category="all" aria-pressed="true">{tr('همه مطالب','All stories','كل المقالات')}</button>
@@ -51,7 +51,7 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
     </div>
     <div class="jj-grid" data-jj-grid>
       {posts.map((post,n)=><article class="jj-card" data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
-        <a href={href(post.id)}><JournalArt kind={post.data.category} image={post.data.image} alt={post.data.imageAlt}/>
+        <a href={href(post.id)}><JournalArt kind={post.data.category} slug={post.id.split('/')[1]} image={post.data.image} alt={post.data.imageAlt}/>
           <div class="jj-card-meta"><span>{blogCategories[post.data.category][i]}</span><span dir="ltr">{num(String(n+1).padStart(2,'0'))}</span></div>
           <h3>{post.data.title}</h3><p>{post.data.description}</p>
           <div class="jj-card-foot"><time datetime={post.data.date.toISOString().slice(0,10)}>{displayDate(post.data.date,lang)}</time><span class="jj-read-time">{minuteLabel(readTime(post.body))}</span><span class="jj-arrow" aria-hidden="true">↗</span></div>
