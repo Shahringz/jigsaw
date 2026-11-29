@@ -1,0 +1,31 @@
+---
+import {translator,displayNumber,type Locale} from '../i18n';
+interface Props {slug:string;lang:Locale}
+const {slug,lang}=Astro.props;
+const tr=translator(lang);const n=(v:number|string)=>displayNumber(v,lang);
+const notes:Record<string,[string,string,string][]> = {
+'reading-the-cover':[['نقطه اتصال','The connection','نقطة الاتصال'],['تضاد رنگ‌ها','Colour contrast','تباين الألوان'],['مسیر نگاه','The eye’s journey','مسار النظر']],
+'ai-with-a-brief':[['مخاطب و پیام','Audience & message','الجمهور والرسالة'],['اتودهای متفاوت','Explore directions','تجربة اتجاهات مختلفة'],['بازبینی انسانی','Human review','المراجعة البشرية']],
+'brand-beyond-logo':[['پوشاندن لوگو','Cover the logo','غطّوا الشعار'],['مقایسه سه خروجی','Compare three assets','قارنوا ثلاثة تصاميم'],['تعریف قواعد مشترک','Define shared rules','حدّدوا قواعد مشتركة']],
+'brand-positioning-social':[['مخاطب و مسئله','Audience & problem','الجمهور والمشكلة'],['دلیل انتخاب و مدرک','Reason & evidence','سبب الاختيار والدليل'],['بازخورد مشتری','Customer feedback','رأي العميل']],
+'campaign-one-goal':[['یک هدف روشن','One clear goal','هدف واضح'],['پیام و اقدام','Message & action','الرسالة والإجراء'],['سنجش نتیجه','Measure the outcome','قياس النتيجة']],
+'connected-customer-journey':[['کشف در شبکه اجتماعی','Discover on social','الاكتشاف عبر السوشال'],['بررسی در سایت','Explore on the website','التصفّح في الموقع'],['خرید و پیگیری','Purchase & follow-up','الشراء والمتابعة']],
+'first-seconds':[['جزئیات دیدنی','A visual hook','بداية بصرية'],['وعده روشن','A clear promise','وعد واضح'],['بررسی نگهداشت','Review retention','مراجعة استمرار المشاهدة']],
+'owned-media-and-messaging':[['محتوای ماندگار در سایت','Own the content','المحتوى في موقعكم'],['گفت‌وگو در پیام‌رسان','Start a conversation','الحوار في تطبيقات المحادثة'],['مسیر قابل سنجش','Measure the journey','قياس الرحلة']],
+'atl-btl-ttl-campaign':[['آگاهی گسترده','Broad awareness (ATL)','وعي واسع (ATL)'],['ارتباط هدفمند','Targeted action (BTL)','تواصل موجّه (BTL)'],['مسیر هماهنگ','Connected journey (TTL)','مسار متكامل (TTL)']]
+};
+const steps=notes[slug];const calculator=slug==='instagram-engagement-quality';
+---
+{(steps||calculator)&&<section class="ja-insight" aria-labelledby="ja-insight-title">
+  <span class="ja-kicker"><i></i>{tr('از مقاله تا عمل','TAKE IT INTO PRACTICE','من المقال إلى التطبيق')}</span>
+  <h2 id="ja-insight-title">{calculator?tr('نرخ تعامل رو حساب کنیم','Calculate engagement','خلّونا نحسب التفاعل'):tr('سه قطعه مهم این مقاله','Three pieces to take away','ثلاث نقاط من المقال')}</h2>
+  {calculator?<div data-engagement>
+    <p>{tr('یک مثال تمرینی بر اساس تعریف داخلی مقاله؛ اعداد نمونه هستند، نه آمار واقعی حساب جیگزا.','A practice example based on the article’s internal metric. Sample numbers, not JIGSAW account statistics.','مثال تدريبي حسب تعريف المقال. الأرقام افتراضية وليست إحصاءات حساب جيغسو.')}</p>
+    <div class="ja-calc-fields">
+      {[[tr('لایک','Likes','الإعجابات'),80],[tr('کامنت','Comments','التعليقات'),10],[tr('ذخیره','Saves','الحفظ'),20],[tr('اشتراک‌گذاری','Shares','المشاركات'),10],[tr('حساب‌های رسیده','Accounts reached','الحسابات التي وصلها المحتوى'),2000]].map(([label,value],i)=><label>{label}<input data-engagement-input={i} inputmode="numeric" type="text" value={n(value as number)} maxlength="12" disabled/></label>)}
+    </div>
+    <div class="ja-result"><span>{tr('نرخ تعامل','Engagement rate','معدل التفاعل')}</span><output data-engagement-result dir="ltr" aria-live="polite">{n(6)}{lang==='en'?'%':'٪'}</output></div>
+    <div class="ja-chart" aria-hidden="true"><span data-engagement-bar style="width:6%"></span></div>
+    <small>{tr('مجموع تعامل‌ها ÷ حساب‌های رسیده × ۱۰۰. نوار تا ۱۰۰٪ نمایش داده می‌شه؛ نرخ واقعی ممکنه بالاتر باشه.','Total interactions ÷ accounts reached × 100. The bar caps at 100%; the calculated rate can be higher.','مجموع التفاعلات ÷ الحسابات التي وصلها المحتوى × ١٠٠. الشريط يصل إلى ١٠٠٪، لكن النسبة قد تكون أعلى.')}</small>
+  </div>:<ol class="ja-diagram">{steps.map((s,i)=><li><span class="ja-step-index" dir="ltr">{n(String(i+1).padStart(2,'0'))}</span><strong>{tr(...s)}</strong>{i<2&&<span class="ja-step-arrow" aria-hidden="true">↗</span>}</li>)}</ol>}
+</section>}

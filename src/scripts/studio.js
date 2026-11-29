@@ -1,3 +1,4 @@
+import {initArticle} from "./article.js";
 import { initJournal } from "./journal.js";
 import { displayNumber } from "../i18n";
 function initPage(signal) {
@@ -334,6 +335,7 @@ document.addEventListener("astro:page-load", () => {
   initConnection(pageListeners.signal);
   initContactQuiz(pageListeners.signal);
   initJournal(pageListeners.signal);
+  initArticle(pageListeners.signal);
   expandSection(document, location.hash);
 });
 window.addEventListener("hashchange", () => expandSection(document, location.hash));
