@@ -6,7 +6,7 @@ const revision=process.env.EXPECTED_RELEASE;
 const engines=Object.entries({chromium,firefox,webkit}).filter(([n])=>!process.env.BROWSER_ENGINE||process.env.BROWSER_ENGINE===n);
 const sizes=[[320,568],[390,844],[768,1024],[1024,768],[1440,900]];
 const langs=['fa','en','ar'];
-const slugs=['reading-the-cover','ai-with-a-brief','brand-beyond-logo','first-seconds','campaign-one-goal'];
+const slugs=['instagram-account-suspensions-2026','reading-the-cover','ai-with-a-brief','brand-beyond-logo','first-seconds','campaign-one-goal'];
 const check=(v,m)=>{if(!v)throw Error(m)};
 await mkdir('journal-screenshots',{recursive:true});
 for(const [engine,launcher] of engines){
@@ -46,6 +46,7 @@ for(const [engine,launcher] of engines){
         const layout=await root.evaluate(el=>{const w=document.documentElement.clientWidth;return [...el.querySelectorAll('.jj-wordmark,.jj-title-row,.jj-feature-link,.jj-card,.jj-lab,.jj-search')].map(e=>({name:e.className,box:e.getBoundingClientRect(),scroll:e.scrollWidth,client:e.clientWidth})).filter(v=>v.box.left<-2||v.box.right>w+2||(v.client>0&&v.scroll-v.client>5)).map(v=>v.name)});
         check(layout.length===0,'element overflow '+layout.join(','));
         console.log('PASS 1 layout, locale and content',engine,lang,width);
+        check((await page.locator('.jj-feature-link').getAttribute('href')).endsWith('/instagram-account-suspensions-2026/'),'featured news selection');
         const cover=page.locator('.jj-feature .jj-art img');await cover.evaluate(img=>img.decode());
         check(await cover.evaluate(img=>img.naturalWidth>0),'cover image failed');
         const motion=page.locator('[data-jj-motion]');check(await motion.getAttribute('aria-pressed')==='true','reduced-motion preference');
