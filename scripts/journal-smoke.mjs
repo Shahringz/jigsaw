@@ -85,7 +85,21 @@ for(const [engine,launcher] of engines){
         if(width===1440){
           const links=await cards.locator('a').evaluateAll(as=>as.map(a=>a.href));
           check(links.length===total&&new Set(links).size===total&&slugs.every(s=>links.some(a=>a.endsWith('/'+s+'/'))),'article links');
-          for(const link of links){const r=await navigate(page,link,{waitUntil:'domcontentloaded'});check(r.ok(),'broken article '+link);check(await page.locator('main h1').count()===1,'article heading')}
+          // Isolate destination checks from archive prefetch and conditional cache responses.
+          const destination=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+          const destinationErrors=[];destination.on('pageerror',e=>destinationErrors.push(e.message));
+          try{
+            for(const link of links){
+              const target=new URL(link);target.searchParams.set('journal-destination-qa','1');if(revision)target.searchParams.set('rev',revision);
+              const r=await navigate(destination,target.href,{waitUntil:'domcontentloaded'});
+              check(r?.ok(),'broken article HTTP '+(r?.status()??'no response')+' '+target.href);
+              check(new URL(destination.url()).pathname===new URL(link).pathname,'unexpected article redirect '+destination.url());
+              check(await destination.locator('[data-article] main h1,[data-article] h1').count()===1,'article heading');
+              await destination.locator('[data-article-motion]').waitFor({state:'visible'});
+              if(revision)check(await destination.locator('meta[name="jigsaw-release"]').getAttribute('content')===revision,'stale article destination');
+              check(!destinationErrors.length,'article JavaScript '+destinationErrors.join('; '));
+            }
+          }finally{await destination.close()}
           console.log('PASS 5 all article destinations',engine,lang);
         }
         await page.close();
