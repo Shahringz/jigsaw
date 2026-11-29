@@ -34,7 +34,10 @@ for(const [engine,launcher] of engines){
         check(artwork.every(Boolean)&&new Set(artwork).size===total,'repeated artwork');
         const weights=await cards.first().evaluate(e=>['h3','p','.jj-card-meta','.jj-card-foot'].map(s=>getComputedStyle(e.querySelector(s)).fontWeight));
         check(weights.join(',')==='700,400,700,400','editorial type weights '+weights);
-        check(!(await page.locator('.jj-ribbon-track').textContent()).includes('ایده‌ها در حرکت'),'old ribbon copy');
+        check(await root.locator('.jj-ribbon,.jj-emblem').count()===0,'obsolete decoration remains');
+        check(await root.locator('.jj-opening-grid #jj-heading').count()===1,'integrated masthead');
+        check(await root.locator('.jj-opening-grid .jj-feature-link').count()===1,'feature not integrated');
+        const expectedTitle={fa:'ژورنال',en:'JIGSAW',ar:'مجلة'}[lang];check((await root.locator('#jj-heading').innerText()).includes(expectedTitle),'native title');
         check(total>=slugs.length,'missing editorial articles');
         const raw=await page.locator('[data-jj-count]').textContent();
         const digits=lang==='fa'?'۰۱۲۳۴۵۶۷۸۹':lang==='ar'?'٠١٢٣٤٥٦٧٨٩':'0123456789';
@@ -43,14 +46,14 @@ for(const [engine,launcher] of engines){
         await page.evaluate(()=>document.fonts.ready);
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
         check(overflow<=3,'page overflow '+overflow);
-        const layout=await root.evaluate(el=>{const w=document.documentElement.clientWidth;return [...el.querySelectorAll('.jj-wordmark,.jj-title-row,.jj-feature-link,.jj-card,.jj-lab,.jj-search')].map(e=>({name:e.className,box:e.getBoundingClientRect(),scroll:e.scrollWidth,client:e.clientWidth})).filter(v=>v.box.left<-2||v.box.right>w+2||(v.client>0&&v.scroll-v.client>5)).map(v=>v.name)});
+        const layout=await root.evaluate(el=>{const w=document.documentElement.clientWidth;return [...el.querySelectorAll('.jj-opening-grid,.jj-opening-copy,.jj-title-row,#jj-heading,.jj-feature-link,.jj-feature-stage,.jj-card,.jj-lab,.jj-search')].map(e=>({name:e.className,box:e.getBoundingClientRect(),scroll:e.scrollWidth,client:e.clientWidth})).filter(v=>v.box.left<-2||v.box.right>w+2||(v.client>0&&v.scroll-v.client>5)).map(v=>v.name)});
         check(layout.length===0,'element overflow '+layout.join(','));
         console.log('PASS 1 layout, locale and content',engine,lang,width);
         const cover=page.locator('.jj-feature .jj-art img');await cover.evaluate(img=>img.decode());
         check(await cover.evaluate(img=>img.naturalWidth>0),'cover image failed');
         const motion=page.locator('[data-jj-motion]');check(await motion.getAttribute('aria-pressed')==='true','reduced-motion preference');
-        check(await page.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName==='none'),'reduced motion CSS');
-        if(width===390||width===1440||width===768)await page.screenshot({path:'journal-screenshots/'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'});
+        check(await page.locator('.jj-head-line>span').first().evaluate(e=>getComputedStyle(e).animationName==='none'),'reduced motion CSS');
+        if(width===390||width===1440||width===768){await page.screenshot({path:'journal-screenshots/'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'});await root.locator('[data-jj-opening]').screenshot({path:'journal-screenshots/opening-'+engine+'-'+lang+'-'+width+'.png',animations:'disabled'});}
         console.log('PASS 2 image, reduced motion and screenshot',engine,lang,width);
         const aiCount=await page.locator('[data-jj-card][data-category="ai"]').count();
         check(aiCount>0,'AI articles missing');
@@ -87,7 +90,7 @@ for(const [engine,launcher] of engines){
       const normal=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
       await navigate(normal,url);await normal.locator('[data-jj-motion]').waitFor({state:'visible'});
       check(await normal.locator('[data-jj-motion]').getAttribute('aria-pressed')==='false','motion initial state');
-      check(await normal.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName!=='none'),'motion absent');
+      check(await normal.locator('.jj-head-line>span').first().evaluate(e=>getComputedStyle(e).animationName!=='none'),'motion absent');
       const scene=normal.locator('[data-editorial-scene]').first();const art=scene.locator('.jj-cover-float').first();
       await scene.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
       await normal.waitForFunction(()=>{const el=document.querySelector('[data-editorial-scene]');return el&&!el.classList.contains('jj-offscreen')&&el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0});
@@ -99,6 +102,7 @@ for(const [engine,launcher] of engines){
       const staticPage=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
       await navigate(staticPage,url);
       check(await staticPage.locator('[data-jj-card]:visible').count()>=slugs.length,'no JS content');
+      check(await staticPage.locator('#jj-heading').isVisible()&&await staticPage.locator('.jj-feature-link').isVisible(),'static opening');
       check(await staticPage.locator('[data-jj-controls]').isHidden(),'inert filters without JS');
       await staticPage.close();
       console.log('PASS 6 motion control and progressive enhancement',engine,lang);

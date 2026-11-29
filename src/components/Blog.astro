@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { pageHref, translator, displayDate, displayNumber, blogCategories, languages, type Locale } from '../i18n';
 import JournalArt from './JournalArt.astro';
 import '../styles/journal.css';
+import '../styles/journal-opening.css';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const tr = translator(lang);
@@ -24,22 +25,29 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
 ---
 <div class="jj" data-journal data-count-label={countLabel}>
   <div class="jj-scroll" aria-hidden="true"><span data-jj-progress></span></div>
-  <section class="jj-masthead wrap" aria-labelledby="jj-heading">
-    <div class="jj-edition"><span><i></i>{tr('از دل استودیو','FROM THE STUDIO','من قلب الاستوديو')}</span><button type="button" hidden data-jj-motion aria-pressed="false" data-pause={tr('توقف حرکت','Pause motion','إيقاف الحركة')} data-play={tr('پخش حرکت','Play motion','تشغيل الحركة')}>{tr('توقف حرکت','Pause motion','إيقاف الحركة')}</button></div>
-    <div class="jj-title-row">
-      <div><div class="jj-wordmark" lang="en" dir="ltr" aria-hidden="true">JIGSAW<span>✳</span><br/>JOURNAL<span class="jj-dot">.</span></div><h1 id="jj-heading">{tr('ژورنال جیگزا','JIGSAW Journal','مجلة جيغسو')}</h1></div>
-      <svg class="jj-emblem" viewBox="0 0 160 160" aria-hidden="true"><g class="jj-emblem-spin"><circle cx="80" cy="80" r="65" stroke="currentColor" stroke-width="1.5" fill="none" stroke-dasharray="2 6"/><path d="M80 7v20m0 106v20M7 80h20m106 0h20M28 28l14 14m76 76 14 14M28 132l14-14m76-76 14-14" stroke="currentColor" stroke-width="2"/></g><path d="M48 50h24v-8a9 9 0 0 1 18 0v8h24v24h8a9 9 0 0 1 0 18h-8v24H48Z" fill="#f5bd13" stroke="#22221f" stroke-width="3"/></svg>
+  <section class="jj-masthead wrap" aria-labelledby="jj-heading" data-jj-opening>
+    <div class="jj-opening-grid">
+      <div class="jj-opening-copy">
+        <div class="jj-edition"><span><i></i>{tr('از دل استودیو','FROM THE STUDIO','من قلب الاستوديو')}</span><button type="button" hidden data-jj-motion aria-pressed="false" data-pause={tr('توقف حرکت','Pause motion','إيقاف الحركة')} data-play={tr('پخش حرکت','Play motion','تشغيل الحركة')}>{tr('توقف حرکت','Pause motion','إيقاف الحركة')}</button></div>
+        <div class="jj-title-row">
+          <h1 id="jj-heading"><span class="jj-head-line"><span>{tr('ژورنال','JIGSAW','مجلة')}</span></span><span class="jj-head-line jj-head-accent"><span>{tr('جیگزا','JOURNAL','جيغسو')}<b aria-hidden="true">.</b></span></span></h1>
+          <p class="jj-opening-statement">{tr('خلاقیت، پشت صحنه داره.','Creativity has a backstory.','وراء كل فكرة إبداعية حكاية.')}</p>
+        </div>
+        <div class="jj-intro"><p>{tr('از طراحی و استراتژی تا هوش مصنوعی؛ تجربه‌ها و تحلیل‌هایی که به کار برندها میاد.','Design, strategy and AI. Real studio perspectives and practical ideas for brands.','من التصميم والاستراتيجية إلى الذكاء الاصطناعي؛ تجارب وأفكار عملية تفيد العلامات التجارية.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
+      </div>
+      {featured && <div class="jj-feature">
+        <a data-astro-reload class="jj-feature-link" href={href(featured.id)}>
+          <div class="jj-feature-stage">
+            <div class="jj-feature-label"><span><i></i>{tr('انتخاب استودیو','THE STUDIO PICK','اختيار الاستوديو')}</span><span class="jj-feature-index" dir="ltr">{num('01')}<span aria-hidden="true"> / </span>{num(String(posts.length).padStart(2,'0'))}</span></div>
+            <JournalArt kind={featured.data.category} slug={featured.id.split('/')[1]} image={featured.data.image} alt={featured.data.imageAlt} eager={true}/>
+            <span class="jj-stage-caption">{blogCategories[featured.data.category][i]}</span>
+          </div>
+          <div class="jj-feature-copy"><div class="jj-feature-meta"><time datetime={featured.data.date.toISOString().slice(0,10)}>{displayDate(featured.data.date,lang)}</time><small>{minuteLabel(readTime(featured.body))}</small></div><h2>{featured.data.title}</h2><p>{featured.data.description}</p><span class="jj-read">{read}<span aria-hidden="true">↗</span></span></div>
+        </a>
+      </div>}
     </div>
-    <div class="jj-intro"><p>{tr('از تجربه‌های واقعی طراحی و تولید محتوا تا تحلیل کمپین‌ها و ابزارهای تازه؛ اینجا درباره چیزهایی می‌نویسیم که به رشد برندها کمک می‌کنن.','From hands-on design and content production to campaign analysis and new tools, we share what helps brands grow.','من تجارب التصميم وصناعة المحتوى إلى تحليل الحملات والأدوات الجديدة، نشارككم ما يساعد العلامات على النمو.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
+    <div class="jj-opening-foot"><span>{tr('طراحی، مارکتینگ و تکنولوژی','Design, marketing & technology','التصميم والتسويق والتقنية')}</span><a href="#jj-archive">{tr('همه مطالب','All stories','كل المقالات')} <span aria-hidden="true">↓</span></a></div>
   </section>
-  {featured && <section class="jj-feature wrap" aria-label={tr('مطلب ویژه','Featured story','المقال المختار')}>
-    <div class="jj-section-line"><span><i></i>{tr('انتخاب استودیو','THE STUDIO PICK','اختيار الاستوديو')}</span><span dir="ltr">{num('01')} / {num(String(posts.length).padStart(2,'0'))}</span></div>
-    <a data-astro-reload class="jj-feature-link" href={href(featured.id)}>
-      <JournalArt kind={featured.data.category} slug={featured.id.split('/')[1]} image={featured.data.image} alt={featured.data.imageAlt} eager={true}/>
-      <div class="jj-feature-copy"><span class="jj-tag">{blogCategories[featured.data.category][i]}</span><h2>{featured.data.title}</h2><p>{featured.data.description}</p><time datetime={featured.data.date.toISOString().slice(0,10)}>{displayDate(featured.data.date,lang)}</time><small>{minuteLabel(readTime(featured.body))}</small><span class="jj-read">{read}<span aria-hidden="true">↗</span></span></div>
-    </a>
-  </section>}
-  <div class="jj-ribbon" aria-hidden="true"><div class="jj-ribbon-track" dir="ltr">{[0,1,2].map(()=> <span><b>✳</b> {tr("از ایده تا اجرا","FROM IDEA TO EXECUTION","من الفكرة إلى التنفيذ")} <b>✳</b> {tr("ژورنال جیگزا","JIGSAW JOURNAL","مجلة جيغسو")} </span>)}</div></div>
   <section id="jj-archive" class="jj-archive wrap" aria-labelledby="jj-archive-heading">
     <div class="jj-archive-head"><div><div class="jj-overline">{tr('تازه‌ترین مطالب','LATEST STORIES','أحدث المقالات')}</div><h2 id="jj-archive-heading">{tr('تازه‌های طراحی و مارکتینگ','The latest in design & marketing','جديد التصميم والتسويق')}</h2></div><span class="jj-tally" data-jj-count role="status" aria-live="polite">{num(posts.length)} {countLabel}</span></div>
     <div class="jj-controls" data-jj-controls hidden>
