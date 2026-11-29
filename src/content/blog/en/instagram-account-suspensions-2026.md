@@ -1,0 +1,48 @@
+---
+featured: true
+title: "When your Instagram account disappears overnight"
+description: "What recent reporting reveals about Meta’s AI enforcement, how to distinguish suspension from hacking and follower loss, and how brands can prepare."
+date: 2026-11-30
+author: "JIGSAW Studio"
+category: social
+image: media/instagram-account-suspensions-2026.svg
+imageAlt: "JIGSAW illustration of a phone with a stop symbol and red lock, alongside yellow backup tiles"
+---
+
+Imagine opening Instagram in the morning and seeing a suspension notice instead of your business profile. Years of content, customer conversations and a sales channel are suddenly inaccessible. This is a hypothetical scenario, but the business risk is real.
+
+## The latest reporting on automated enforcement
+
+On 25 November 2026, The Guardian reported concerns among Meta employees about AI moderation errors and reduced human review capacity. Meta says its newer systems perform better in tests. The reporting does not establish that every suspension is wrongful.
+
+In March 2026, Meta announced an AI support assistant and more advanced enforcement systems, saying human judgement would remain important for high-impact decisions, including disablement appeals. On 4 June, the Oversight Board upheld a permanent ban in its first account-level case while calling for clearer rules and fairer appeals.
+
+## Three different problems
+
+**Suspension or disablement:** The platform restricts access following an enforcement decision. Check the official notice and review options.
+
+**Account compromise:** A password, email or recovery detail may have been changed without permission. The compromised-account process differs from an enforcement appeal.
+
+**Follower loss:** A falling follower count alone does not mean your account has been suspended. People may unfollow, or inactive accounts may be removed.
+
+As of 30 November 2026, the sources reviewed do not establish a reliable global total of wrongful November bans or one confirmed cause for all incidents.
+
+## What to do if access disappears
+
+1. Save the official notice, date, username and case number if available. Identify whether the issue concerns security or enforcement.
+2. For a suspension, follow the in-app review process or official Help Center instructions with accurate evidence. For suspected compromise, use [Instagram’s official hacked-account route](https://www.instagram.com/hacked/) and secure the associated email account.
+3. Never share passwords, one-time codes, recovery codes or administrative access with recovery intermediaries. Nobody can guarantee reinstatement.
+4. Keep customers informed through your website and trusted alternative channels, using only contact data you are permitted to hold and use.
+
+## The JIGSAW perspective: build beyond rented reach
+
+Even a compliant brand faces concentration risk when it relies on a single platform. Followers are not a substitute for permission-based customer relationships, an independent website or a content archive.
+
+Use authenticator-based two-factor authentication, securely stored recovery codes, limited admin permissions, periodic account-status checks and regular backups of original content. These measures reduce risk; they do not guarantee immunity from enforcement.
+
+## References & further reading
+
+- [The Guardian — 25 November 2026](https://www.theguardian.com/technology/2026/nov/25/meta-insiders-concerned-push-to-ai-content-moderation)
+- [Meta Newsroom — AI support and safety, 19 March 2026](https://about.fb.com/news/2026/03/boosting-your-support-and-safety-on-metas-apps-with-ai/)
+- [Oversight Board — Account disablement and due process, 4 June 2026](https://www.oversightboard.com/news/board-upholds-ban-in-first-accounts-case-but-calls-out-systemic-human-rights-concerns/)
+- [Instagram Help Center](https://help.instagram.com/)

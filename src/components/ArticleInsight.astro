@@ -4,6 +4,7 @@ interface Props {slug:string;lang:Locale}
 const {slug,lang}=Astro.props;
 const tr=translator(lang);const n=(v:number|string)=>displayNumber(v,lang);
 const notes:Record<string,[string,string,string][]> = {
+'instagram-account-suspensions-2026':[['تشخیص نوع مشکل','Identify the issue','حدّدوا نوع المشكلة'],['بازیابی از مسیر رسمی','Use official recovery','الاسترداد الرسمي'],['برنامه جایگزین برند','Build a continuity plan','خطة لاستمرار العمل']],
 'reading-the-cover':[['نقطه اتصال','The connection','نقطة الاتصال'],['تضاد رنگ‌ها','Colour contrast','تباين الألوان'],['مسیر نگاه','The eye’s journey','مسار النظر']],
 'ai-with-a-brief':[['مخاطب و پیام','Audience & message','الجمهور والرسالة'],['اتودهای متفاوت','Explore directions','تجربة اتجاهات مختلفة'],['بازبینی انسانی','Human review','المراجعة البشرية']],
 'brand-beyond-logo':[['پوشاندن لوگو','Cover the logo','غطّوا الشعار'],['مقایسه سه خروجی','Compare three assets','قارنوا ثلاثة تصاميم'],['تعریف قواعد مشترک','Define shared rules','حدّدوا قواعد مشتركة']],
@@ -15,6 +16,7 @@ const notes:Record<string,[string,string,string][]> = {
 'atl-btl-ttl-campaign':[['آگاهی گسترده','Broad awareness (ATL)','وعي واسع (ATL)'],['ارتباط هدفمند','Targeted action (BTL)','تواصل موجّه (BTL)'],['مسیر هماهنگ','Connected journey (TTL)','مسار متكامل (TTL)']]
 };
 const actions:Record<string,[string,string,string][]>={
+"instagram-account-suspensions-2026":[["پیام رسمی و تاریخ را ذخیره کنید و بین تعلیق و هک تفاوت بگذارید.","Save the notice and date; distinguish suspension from compromise.","احتفظوا بالإشعار وتاريخه وفرّقوا بين التعليق والاختراق."],["از گزینه اعتراض یا مسیر بازیابی رسمی استفاده کنید؛ هیچ کد یا رمز عبوری را به واسطه ندهید.","Use the official review or recovery route; never share credentials with intermediaries.","استخدموا مسار الاعتراض أو الاسترداد الرسمي ولا تعطوا الرموز لأي وسيط."],["فایل‌های محتوا، دسترسی‌های مدیریتی و راه ارتباطی مستقل با مشتریان را مرور کنید.","Review content backups, admin access and independent customer channels.","راجعوا نسخ المحتوى وصلاحيات الإدارة وقنوات التواصل المستقلة."]],
   "reading-the-cover": [
     [
       "قطعات رو در اندازه کوچک کنار هم ببینید؛ نقطه اتصال باید بدون توضیح قابل تشخیص باشه.",
