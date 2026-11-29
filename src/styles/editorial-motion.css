@@ -16,3 +16,12 @@
 }
 :is(.jj,.ja)[data-motion=paused] [data-editorial-scene] svg{transform:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){[data-editorial-scene] *,[data-editorial-scene] svg{animation:none!important;transition:none!important}/* SVG transform attributes remain part of its static composition. */}
+
+/* Individual transform properties preserve the SVG placement transforms. */
+:is(.jj[data-jj-enhanced],.ja[data-article-enhanced])[data-motion=playing] [data-editorial-scene]:not(.jj-offscreen):not(.ja-offscreen) .jj-cover-float{animation:ed-float-local 5s ease-in-out infinite}
+:is(.jj[data-jj-enhanced],.ja[data-article-enhanced])[data-motion=playing] [data-editorial-scene="atl-btl-ttl-campaign"]:not(.jj-offscreen):not(.ja-offscreen) .jj-cover-float{animation:ed-bridge 4s ease-in-out infinite}
+:is(.jj[data-jj-enhanced],.ja[data-article-enhanced])[data-motion=playing] [data-editorial-scene="campaign-one-goal"]:not(.jj-offscreen):not(.ja-offscreen) .jj-cover-float{animation:ed-aim 4.6s ease-in-out infinite}
+@keyframes ed-float-local{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes ed-bridge{0%,100%{translate:-3px 0}50%{translate:8px 0}}
+@keyframes ed-aim{0%,100%{translate:0 0}50%{translate:5px -3px}}
+@media(prefers-reduced-motion:reduce){[data-editorial-scene] .jj-cover-float{animation:none!important}}

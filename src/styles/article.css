@@ -11,3 +11,23 @@
 .ja .ja-prose table{display:block;max-width:100%;overflow:auto}
 .ja .ja-toc a{overflow-wrap:anywhere}
 .ja .ja-calc-fields input[aria-invalid=true]{border-color:var(--red)}
+
+.ja .ja-prose>ul:last-child{background:#f7f5ed;padding:18px 28px;border-inline-start:3px solid var(--yellow);font-size:.96rem;overflow-wrap:anywhere}
+.ja .ja-practice-intro{font-size:.97rem;line-height:1.75;color:var(--ja-muted)}
+.ja .ja-diagram{align-items:start}
+.ja .ja-diagram li{padding:0;display:block;min-height:0}
+.ja .ja-diagram details{min-width:0}
+.ja .ja-diagram summary{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:10px;min-height:144px;padding:15px 31px 15px 14px;cursor:pointer;list-style:none;line-height:1.55}
+html[dir=rtl] .ja .ja-diagram summary{padding:15px 14px 15px 31px}
+.ja .ja-diagram summary::-webkit-details-marker{display:none}
+.ja .ja-diagram summary:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ja .ja-step-arrow{transition:rotate .2s ease;bottom:10px;top:auto}
+.ja .ja-diagram details[open] .ja-step-arrow{rotate:45deg}
+.ja .ja-diagram details>p{padding:0 14px 16px;margin:0;font-size:.94rem;line-height:1.75;overflow-wrap:anywhere}
+.ja [data-practice="atl-btl-ttl-campaign"] .ja-diagram{grid-template-columns:minmax(0,1fr)}
+.ja [data-practice="atl-btl-ttl-campaign"] .ja-diagram summary{min-height:86px;flex-direction:row;align-items:center;justify-content:start;padding-inline:18px 40px;gap:18px}
+.ja [data-practice="atl-btl-ttl-campaign"] .ja-step-index{align-self:center}
+.ja [data-practice="connected-customer-journey"] .ja-diagram{grid-template-columns:minmax(0,1fr);gap:0}
+.ja [data-practice="connected-customer-journey"] .ja-diagram summary{min-height:86px;flex-direction:row;align-items:center;justify-content:start;padding-inline:18px 40px;gap:18px}
+.ja [data-practice="connected-customer-journey"] .ja-diagram li+li{margin-top:8px}
+@media(max-width:700px){.ja .ja-diagram summary{min-height:84px}.ja .ja-diagram details>p{font-size:1rem}}

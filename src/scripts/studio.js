@@ -318,7 +318,7 @@ function initContactQuiz(signal) {
 }
 
 function expandSection(page, hash) {
-  const disclosure = page.getElementById(hash.slice(1))?.closest("details");
+  let id=hash.slice(1);try{id=decodeURIComponent(id)}catch{};const disclosure = page.getElementById(id)?.closest("details");
   if (disclosure) disclosure.open = true;
 }
 

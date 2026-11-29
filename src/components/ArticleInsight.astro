@@ -14,11 +14,166 @@ const notes:Record<string,[string,string,string][]> = {
 'owned-media-and-messaging':[['محتوای ماندگار در سایت','Own the content','المحتوى في موقعكم'],['گفت‌وگو در پیام‌رسان','Start a conversation','الحوار في تطبيقات المحادثة'],['مسیر قابل سنجش','Measure the journey','قياس الرحلة']],
 'atl-btl-ttl-campaign':[['آگاهی گسترده','Broad awareness (ATL)','وعي واسع (ATL)'],['ارتباط هدفمند','Targeted action (BTL)','تواصل موجّه (BTL)'],['مسیر هماهنگ','Connected journey (TTL)','مسار متكامل (TTL)']]
 };
+const actions:Record<string,[string,string,string][]>={
+  "reading-the-cover": [
+    [
+      "قطعات رو در اندازه کوچک کنار هم ببینید؛ نقطه اتصال باید بدون توضیح قابل تشخیص باشه.",
+      "View the pieces together at thumbnail size; the connection should be recognizable without explanation.",
+      "شوفوا القطع بحجم مصغّر؛ لازم تكون نقطة الاتصال واضحة بدون شرح."
+    ],
+    [
+      "رنگ پس‌زمینه رو عوض کنید و خوانایی عناصر اصلی رو بررسی کنید.",
+      "Change the background and verify that the core elements remain readable.",
+      "غيّروا الخلفية وتأكدوا أن العناصر الأساسية تبقى واضحة."
+    ],
+    [
+      "سه ثانیه به جلد نگاه کنید؛ اولین نقطه‌ای که دیده می‌شه باید پیام اصلی رو تقویت کنه.",
+      "Look for three seconds; the first focal point should support the main idea.",
+      "انظروا للغلاف ثلاث ثوانٍ؛ أول نقطة تلفت النظر لازم تدعم الفكرة."
+    ]
+  ],
+  "ai-with-a-brief": [
+    [
+      "مخاطب، پیام، فرمت و محدودیت برند رو در چهار خط ثبت کنید.",
+      "Write audience, message, format and brand constraints in four lines.",
+      "اكتبوا الجمهور والرسالة والصيغة وحدود الهوية في أربع سطور."
+    ],
+    [
+      "سه اتود رو با ترکیب‌بندی متفاوت بسازید و بر اساس پیام مقایسه کنید.",
+      "Explore three compositions and compare them against the brief.",
+      "جرّبوا ثلاثة تكوينات وقارنوها حسب الرسالة."
+    ],
+    [
+      "متن، محصول، حق استفاده و منشأ فایل رو پیش از انتشار کنترل کنید.",
+      "Review text, product accuracy, usage rights and provenance before publishing.",
+      "راجعوا النص ودقة المنتج وحقوق الاستخدام ومصدر الملف قبل النشر."
+    ]
+  ],
+  "brand-beyond-logo": [
+    [
+      "لوگو رو در یک پست، صفحه سایت و بسته‌بندی موقتاً پنهان کنید.",
+      "Temporarily cover the mark on a post, web page and package.",
+      "غطّوا الشعار مؤقتاً في منشور وصفحة وتغليف."
+    ],
+    [
+      "ببینید کدوم رنگ، فرم و لحن در هر سه قابل تشخیصه.",
+      "Identify which colours, shapes and voice are recognizable across all three.",
+      "حدّدوا الألوان والأشكال والأسلوب المشترك بين الثلاثة."
+    ],
+    [
+      "دو وزن فونت و قواعد رنگ و فاصله رو مکتوب کنید، نه یک قالب ثابت.",
+      "Document two type weights, colour and spacing rules rather than one fixed template.",
+      "وثّقوا وزنين للخط وقواعد اللون والمسافات بدل قالب واحد."
+    ]
+  ],
+  "brand-positioning-social": [
+    [
+      "یک گروه مخاطب و یک مسئله واقعی رو به زبان خود مخاطب بنویسید.",
+      "Describe one audience and one real problem in their language.",
+      "اكتبوا جمهوراً واحداً ومشكلة حقيقية بلغتهم."
+    ],
+    [
+      "برای وعده برند یک شاهد قابل بررسی و یک رفتار مشخص تیم تعریف کنید.",
+      "Pair the brand promise with verifiable evidence and a concrete team behaviour.",
+      "اربطوا الوعد بدليل قابل للتحقق وسلوك واضح للفريق."
+    ],
+    [
+      "از چند مشتری بپرسید چرا انتخابتون کردن؛ پاسخ‌ها رو با وعده مقایسه کنید.",
+      "Ask a few customers why they chose you; compare the answers with your promise.",
+      "اسألوا بعض العملاء ليش اختاروكم وقارنوا الإجابات بالوعد."
+    ]
+  ],
+  "campaign-one-goal": [
+    [
+      "هدف تجاری رو با بازه زمانی و معیار موفقیت مشخص کنید.",
+      "Define the business objective, time frame and success measure.",
+      "حدّدوا الهدف التجاري والفترة ومقياس النجاح."
+    ],
+    [
+      "یک پیام و مسیر اقدام طراحی کنید؛ لینک و فرم رو واقعاً امتحان کنید.",
+      "Design one message and action path; actually test the link and form.",
+      "صمّموا رسالة ومسار إجراء وجرّبوا الرابط والنموذج فعلياً."
+    ],
+    [
+      "آگاهی و تبدیل رو جدا بسنجید و محدودیت انتساب رو یادداشت کنید.",
+      "Measure awareness and conversion separately; document attribution limits.",
+      "قيسوا الوعي والتحويل بشكل منفصل ودوّنوا حدود الإسناد."
+    ]
+  ],
+  "connected-customer-journey": [
+    [
+      "از یک پست واقعی شروع کنید: آیا محصول و وعده دقیقاً مشخصه؟",
+      "Start with a real social post: is the product and promise clear?",
+      "ابدأوا بمنشور فعلي: هل المنتج والوعد واضحان؟"
+    ],
+    [
+      "همان محصول رو در سایت پیدا کنید؛ اطلاعات و موجودی با شعبه هماهنگه؟",
+      "Find the same product online; do details and availability match the store?",
+      "ابحثوا عن المنتج نفسه في الموقع؛ هل المعلومات والمخزون متطابقان؟"
+    ],
+    [
+      "مسیر خدمات رو امتحان کنید؛ مسئول پاسخ و اطلاعات لازم برای پیگیری رو مشخص کنید.",
+      "Test the service journey; define who responds and what information is needed.",
+      "جرّبوا مسار الخدمة وحدّدوا المسؤول والمعلومات اللازمة للمتابعة."
+    ]
+  ],
+  "first-seconds": [
+    [
+      "دو شروع متفاوت با یک موضوع بسازید؛ اولی تصویر، دومی یک سؤال واقعی.",
+      "Create two openings for the same topic: a visual detail and a genuine question.",
+      "صمّموا بدايتين للموضوع نفسه: تفصيل بصري وسؤال حقيقي."
+    ],
+    [
+      "قبل از انتشار بپرسید مخاطب بدون صدا چه چیزی از وعده محتوا می‌فهمه.",
+      "Before publishing, check whether the promise is clear without sound.",
+      "قبل النشر تأكدوا أن الوعد واضح بدون صوت."
+    ],
+    [
+      "زمان تماشا و نگهداشت رو در شرایط مشابه مقایسه کنید؛ یک پست کافی نیست.",
+      "Compare watch time and retention under comparable conditions; one post is not enough.",
+      "قارنوا وقت المشاهدة والاستمرار في ظروف متقاربة؛ منشور واحد لا يكفي."
+    ]
+  ],
+  "owned-media-and-messaging": [
+    [
+      "یک صفحه مستقل با پاسخ کامل به یک سؤال پرتکرار مشتری بسازید.",
+      "Build a permanent page answering one recurring customer question.",
+      "أنشئوا صفحة ثابتة تجيب عن سؤال متكرر من العملاء."
+    ],
+    [
+      "برای شبکه اجتماعی یا پیام‌رسان یک نسخه کوتاه مستقل با لینک مرتبط بنویسید.",
+      "Create a distinct short version for social or messaging with a relevant link.",
+      "جهّزوا نسخة قصيرة مستقلة للسوشال أو المحادثات مع رابط مناسب."
+    ],
+    [
+      "درخواست‌های مرتبط و کیفیت بازدید رو بسنجید؛ رضایت مخاطب رو حفظ کنید.",
+      "Measure useful visits and relevant enquiries while respecting permission.",
+      "قيسوا الزيارات المفيدة والاستفسارات المناسبة مع احترام الموافقة."
+    ]
+  ],
+  "atl-btl-ttl-campaign": [
+    [
+      "مثال فرضی: معرفی یک فروشگاه تازه در سطح شهر. شاخص: دسترسی و یادآوری برند؛ نه صرفاً کلیک.",
+      "Hypothetical example: citywide launch. Measure reach and recall rather than clicks alone.",
+      "مثال افتراضي: افتتاح متجر على مستوى المدينة. قيسوا الوصول وتذكّر العلامة بدل النقرات وحدها."
+    ],
+    [
+      "مثال فرضی: دعوت گروهی از مشتریان به بازدید شوروم. شاخص: درخواست معتبر و هزینه جذب.",
+      "Hypothetical example: invite a defined group to a showroom. Measure qualified requests and acquisition cost.",
+      "مثال افتراضي: دعوة مجموعة محددة لزيارة المعرض. قيسوا الطلبات المناسبة وتكلفة الاكتساب."
+    ],
+    [
+      "مثال فرضی: تبلیغ شهری و صفحه رزرو یک وعده مشترک دارن. شاخص: آگاهی، رزرو و در صورت امکان اثر افزایشی.",
+      "Hypothetical example: a city campaign and booking page share one promise. Measure awareness, bookings and incremental lift where feasible.",
+      "مثال افتراضي: إعلان المدينة وصفحة الحجز يقدّمان وعداً واحداً. قيسوا الوعي والحجوزات والأثر الإضافي إن أمكن."
+    ]
+  ]
+};
 const steps=notes[slug];const calculator=slug==='instagram-engagement-quality';
 ---
-{(steps||calculator)&&<section class="ja-insight" aria-labelledby="ja-insight-title">
+{(steps||calculator)&&<section class="ja-insight" data-practice={slug} aria-labelledby="ja-insight-title">
   <span class="ja-kicker"><i></i>{tr('از مقاله تا عمل','TAKE IT INTO PRACTICE','من المقال إلى التطبيق')}</span>
-  <h2 id="ja-insight-title">{calculator?tr('نرخ تعامل رو حساب کنیم','Calculate engagement','خلّونا نحسب التفاعل'):tr('سه قطعه مهم این مقاله','Three pieces to take away','ثلاث نقاط من المقال')}</h2>
+  <h2 id="ja-insight-title">{calculator?tr('نرخ تعامل رو حساب کنیم','Calculate engagement','خلّونا نحسب التفاعل'):tr('از خوندن تا انجام دادن','Put the idea to work','من الفكرة إلى التطبيق')}</h2>
   {calculator?<div data-engagement>
     <p>{tr('یک مثال تمرینی بر اساس تعریف داخلی مقاله؛ اعداد نمونه هستند، نه آمار واقعی حساب جیگزا.','A practice example based on the article’s internal metric. Sample numbers, not JIGSAW account statistics.','مثال تدريبي حسب تعريف المقال. الأرقام افتراضية وليست إحصاءات حساب جيغسو.')}</p>
     <div class="ja-calc-fields">
@@ -27,5 +182,5 @@ const steps=notes[slug];const calculator=slug==='instagram-engagement-quality';
     <div class="ja-result"><span>{tr('نرخ تعامل','Engagement rate','معدل التفاعل')}</span><output data-engagement-result dir="ltr" aria-live="polite">{n(6)}{lang==='en'?'%':'٪'}</output></div>
     <div class="ja-chart" aria-hidden="true"><span data-engagement-bar style="width:6%"></span></div>
     <small>{tr('مجموع تعامل‌ها ÷ حساب‌های رسیده × ۱۰۰. نوار تا ۱۰۰٪ نمایش داده می‌شه؛ نرخ واقعی ممکنه بالاتر باشه.','Total interactions ÷ accounts reached × 100. The bar caps at 100%; the calculated rate can be higher.','مجموع التفاعلات ÷ الحسابات التي وصلها المحتوى × ١٠٠. الشريط يصل إلى ١٠٠٪، لكن النسبة قد تكون أعلى.')}</small>
-  </div>:<ol class="ja-diagram">{steps.map((s,i)=><li><span class="ja-step-index" dir="ltr">{n(String(i+1).padStart(2,'0'))}</span><strong>{tr(...s)}</strong>{i<2&&<span class="ja-step-arrow" aria-hidden="true">↗</span>}</li>)}</ol>}
+  </div>:<div><p class="ja-practice-intro">{tr('هر قطعه رو باز کنید و تمرین مربوط به اون رو ببینید.','Open each piece for a practical prompt.','افتحوا كل قطعة وشوفوا التمرين العملي.')}</p><ol class="ja-diagram">{steps.map((s,i)=><li><details data-practice-step><summary><span class="ja-step-index" dir="ltr">{n(String(i+1).padStart(2,'0'))}</span><strong>{tr(...s)}</strong><span class="ja-step-arrow" aria-hidden="true">+</span></summary><p>{tr(...actions[slug][i])}</p></details></li>)}</ol></div>}
 </section>}
