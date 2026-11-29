@@ -9,7 +9,7 @@
 .jj-opening-copy .jj-title-row{display:block;margin:0;min-width:0}
 .jj .jj-opening-copy #jj-heading{font-family:var(--display);font-weight:700;font-size:clamp(3rem,6.9vw,7.6rem);letter-spacing:-.065em;line-height:1.02;color:white;margin:0;overflow-wrap:normal;max-width:100%}
 html[dir=rtl] .jj .jj-opening-copy #jj-heading{font-size:clamp(3.4rem,7.2vw,7.7rem);letter-spacing:0;line-height:1.24}
-.jj-head-line{display:block;overflow:hidden;padding-block:.05em .08em}
+.jj-head-line{display:block;overflow:visible;padding-block:.05em .08em}
 .jj-head-line>span{display:block}
 .jj-head-accent{color:var(--yellow)}
 .jj-head-line b{color:var(--red);font:inherit;margin-inline-start:.035em}
@@ -49,7 +49,7 @@ html[dir=rtl] .jj .jj-opening-copy .jj-jump{padding:0 14px 0 0}
 .jj[data-jj-enhanced][data-motion=playing] .jj-opening-grid.jj-opening-arrive .jj-head-accent>span{animation-delay:.11s}
 .jj[data-jj-enhanced][data-motion=playing] .jj-opening-grid.jj-opening-arrive .jj-feature-stage .jj-art{animation:jj-opening-paper .95s cubic-bezier(.2,.8,.2,1) both}
 .jj[data-jj-enhanced][data-motion=playing] .jj-opening-grid.jj-opening-arrive .jj-opening-statement{animation:jj-opening-copy .65s .19s both}
-@keyframes jj-opening-rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes jj-opening-rise{from{transform:translateY(26px);opacity:.25;clip-path:inset(0 0 95% 0)}to{transform:none;opacity:1;clip-path:inset(-25% -10% -25% -10%)}}
 @keyframes jj-opening-paper{from{transform:translateY(20px) rotate(3deg);opacity:.55}to{transform:none;opacity:1}}
 @keyframes jj-opening-copy{from{opacity:.65;translate:0 12px}to{opacity:1;translate:0 0}}
 @media(max-width:1000px){.jj .jj-opening-copy #jj-heading{font-size:clamp(2.5rem,6.7vw,6rem)}html[dir=rtl] .jj .jj-opening-copy #jj-heading{font-size:clamp(2.8rem,7vw,6rem)}.jj-opening-copy{padding:clamp(20px,3.4vw,42px)}}
