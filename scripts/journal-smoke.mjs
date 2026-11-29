@@ -88,7 +88,10 @@ for(const [engine,launcher] of engines){
       await navigate(normal,url);await normal.locator('[data-jj-motion]').waitFor({state:'visible'});
       check(await normal.locator('[data-jj-motion]').getAttribute('aria-pressed')==='false','motion initial state');
       check(await normal.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName!=='none'),'motion absent');
-      const art=normal.locator('[data-editorial-scene] .jj-cover-float').first();await art.scrollIntoViewIfNeeded();await normal.waitForFunction(()=>{const el=document.querySelector('[data-editorial-scene] .jj-cover-float');return el&&getComputedStyle(el).animationName.startsWith('ed-')});
+      const scene=normal.locator('[data-editorial-scene]').first();const art=scene.locator('.jj-cover-float').first();
+      await scene.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+      await normal.waitForFunction(()=>{const el=document.querySelector('[data-editorial-scene]');return el&&!el.classList.contains('jj-offscreen')&&el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0});
+      const motionName=await art.evaluate(e=>getComputedStyle(e).animationName);check(motionName.startsWith('ed-'),'wrong editorial animation: '+motionName);
       await normal.locator('[data-jj-motion]').click();
       check(await art.evaluate(el=>getComputedStyle(el).animationName==='none'),'editorial scene pause failed');
       check(await normal.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName==='none'),'pause failed');

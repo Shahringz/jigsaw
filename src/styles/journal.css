@@ -42,7 +42,7 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
 .jj .jj-card .jj-art[data-cover-id=ai-with-a-brief],.jj .jj-card .jj-art[data-cover-id=brand-positioning-social],.jj .jj-card .jj-art[data-cover-id=first-seconds]{background:#22221f}
 .jj .jj-card .jj-art[data-cover-id=owned-media-and-messaging]{background:#ae373a}
 .jj-cover-float{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.22,.7,.24,1)}
-.jj[data-jj-enhanced] .jj-card:not([hidden]) .jj-art:not(.jj-offscreen) .jj-cover-float{animation:jj-cover-breathe 5.6s ease-in-out infinite}
+.jj[data-jj-enhanced] .jj-card:not([hidden]) .jj-art:not(.jj-offscreen):not([data-editorial-scene]) .jj-cover-float{animation:jj-cover-breathe 5.6s ease-in-out infinite}
 .jj[data-jj-enhanced] .jj-art:not(.jj-offscreen) .jj-cover-flow{animation:jj-flow 2.6s linear infinite}
 @keyframes jj-cover-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes jj-flow{to{stroke-dashoffset:-54}}
