@@ -71,6 +71,8 @@ jobs:
           npm ci
           npm install --no-save --package-lock=false playwright@1.56.1
           npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Verify transient HTTP handling
+        run: node --test scripts/live-navigation.test.mjs
       - name: Test published site at twelve viewport sizes
         env:
           SITE_URL: https://jigsawstudio.ir

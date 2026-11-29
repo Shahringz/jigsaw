@@ -1,3 +1,4 @@
+import {navigate} from './live-navigation.mjs';
 import {chromium,firefox,webkit} from 'playwright';
 import {mkdir} from 'node:fs/promises';
 const base=(process.env.SITE_URL||'http://127.0.0.1:4173').replace(/\/$/,'');
@@ -16,7 +17,7 @@ for(const [engine,launcher] of engines){
       for(const [width,height] of sizes){
         const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',hasTouch:width<1100});
         const errors=[];page.on('pageerror',e=>errors.push(e.message));
-        const response=await page.goto(url,{waitUntil:'domcontentloaded'});
+        const response=await navigate(page,url,{waitUntil:'domcontentloaded'});
         check(response.ok(),'HTTP '+response.status());
         const root=page.locator('[data-journal]');await root.waitFor();
         await page.locator('[data-jj-query]').waitFor({state:'visible'});
@@ -28,6 +29,7 @@ for(const [engine,launcher] of engines){
         const total=await cards.count();
         const coverKeys=await cards.locator('.jj-art').evaluateAll(els=>els.map(e=>e.dataset.coverId));
         check(new Set(coverKeys).size===total&&coverKeys.every(Boolean),'duplicate cover identifiers');
+        check(await cards.locator('[data-editorial-scene]').count()>=9,'missing editorial scenes');
         const artwork=await cards.locator('.jj-art').evaluateAll(els=>els.map(e=>e.querySelector('img')?.getAttribute('src')||e.querySelector('svg')?.outerHTML));
         check(artwork.every(Boolean)&&new Set(artwork).size===total,'repeated artwork');
         const weights=await cards.first().evaluate(e=>['h3','p','.jj-card-meta','.jj-card-foot'].map(s=>getComputedStyle(e.querySelector(s)).fontWeight));
@@ -77,20 +79,22 @@ for(const [engine,launcher] of engines){
         if(width===1440){
           const links=await cards.locator('a').evaluateAll(as=>as.map(a=>a.href));
           check(links.length===total&&new Set(links).size===total&&slugs.every(s=>links.some(a=>a.endsWith('/'+s+'/'))),'article links');
-          for(const link of links){const r=await page.goto(link,{waitUntil:'domcontentloaded'});check(r.ok(),'broken article '+link);check(await page.locator('main h1').count()===1,'article heading')}
+          for(const link of links){const r=await navigate(page,link,{waitUntil:'domcontentloaded'});check(r.ok(),'broken article '+link);check(await page.locator('main h1').count()===1,'article heading')}
           console.log('PASS 5 all article destinations',engine,lang);
         }
         await page.close();
       }
       const normal=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
-      await normal.goto(url);await normal.locator('[data-jj-motion]').waitFor({state:'visible'});
+      await navigate(normal,url);await normal.locator('[data-jj-motion]').waitFor({state:'visible'});
       check(await normal.locator('[data-jj-motion]').getAttribute('aria-pressed')==='false','motion initial state');
       check(await normal.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName!=='none'),'motion absent');
+      const art=normal.locator('[data-editorial-scene] .jj-cover-float').first();await art.scrollIntoViewIfNeeded();await normal.waitForFunction(()=>{const el=document.querySelector('[data-editorial-scene] .jj-cover-float');return el&&getComputedStyle(el).animationName.startsWith('ed-')});
       await normal.locator('[data-jj-motion]').click();
+      check(await art.evaluate(el=>getComputedStyle(el).animationName==='none'),'editorial scene pause failed');
       check(await normal.locator('.jj-ribbon-track').evaluate(e=>getComputedStyle(e).animationName==='none'),'pause failed');
       await normal.close();
       const staticPage=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
-      await staticPage.goto(url);
+      await navigate(staticPage,url);
       check(await staticPage.locator('[data-jj-card]:visible').count()>=slugs.length,'no JS content');
       check(await staticPage.locator('[data-jj-controls]').isHidden(),'inert filters without JS');
       await staticPage.close();

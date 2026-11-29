@@ -1,3 +1,4 @@
+import {navigate} from './live-navigation.mjs';
 import { webkit } from 'playwright';
 const site=(process.env.SITE_URL||'https://jigsawstudio.ir').replace(/\/$/,'');
 const revision=process.env.EXPECTED_RELEASE;
@@ -7,7 +8,7 @@ try {
   for (const viewport of [{width:1440,height:900},{width:390,height:844},{width:820,height:1180}]) {
     const page=await browser.newPage({viewport,hasTouch:viewport.width<1000});
     for (const route of ['/','/en/','/ar/','/fa/contact/','/en/contact/','/ar/contact/','/fa/favicon-test-not-found/']) {
-      const response=await page.goto(site+route+'?rev='+revision,{waitUntil:'domcontentloaded',timeout:45000});
+      const response=await navigate(page,site+route+'?rev='+revision,{waitUntil:'domcontentloaded',timeout:45000});
       check(route.includes('not-found')?response.status()===404:response.ok(),route+' HTTP '+response.status());
       const result=await page.evaluate(async()=>{
         const links=[...document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"],link[rel="mask-icon"]')];
