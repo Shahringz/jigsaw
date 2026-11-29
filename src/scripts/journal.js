@@ -30,6 +30,6 @@ export function initJournal(signal){
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(tick)};window.addEventListener('scroll',schedule,{passive:true,signal});window.addEventListener('resize',schedule,{passive:true,signal});schedule();
   if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('jj-arrive');observer.unobserve(e.target)}},{threshold:.12});cards.forEach((c,i)=>{c.style.setProperty('--jj-delay',Math.min(i%3,2)*65+'ms');observer.observe(c)});signal.addEventListener('abort',()=>observer.disconnect(),{once:true});
     const artObserver=new IntersectionObserver(entries=>{for(const e of entries)e.target.classList.toggle('jj-offscreen',!e.isIntersecting)},{rootMargin:'80px'});
-    root.querySelectorAll('.jj-art').forEach(e=>artObserver.observe(e));signal.addEventListener('abort',()=>artObserver.disconnect(),{once:true});}
+    root.querySelectorAll('.jj-art,.jj-feature').forEach(e=>artObserver.observe(e));signal.addEventListener('abort',()=>artObserver.disconnect(),{once:true});}
   signal.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true});
 }

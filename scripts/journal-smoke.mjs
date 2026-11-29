@@ -48,6 +48,8 @@ for(const [engine,launcher] of engines){
         check(overflow<=3,'page overflow '+overflow);
         const layout=await root.evaluate(el=>{const w=document.documentElement.clientWidth;return [...el.querySelectorAll('.jj-opening-grid,.jj-opening-copy,.jj-title-row,#jj-heading,.jj-feature-link,.jj-feature-stage,.jj-card,.jj-lab,.jj-search')].map(e=>({name:e.className,box:e.getBoundingClientRect(),scroll:e.scrollWidth,client:e.clientWidth})).filter(v=>v.box.left<-2||v.box.right>w+2||(v.client>0&&v.scroll-v.client>5)).map(v=>v.name)});
         check(layout.length===0,'element overflow '+layout.join(','));
+        const clipped=await root.locator('.jj-head-line').evaluateAll(lines=>lines.some(line=>{const range=document.createRange();range.selectNodeContents(line.firstElementChild);const b=range.getBoundingClientRect(),l=line.getBoundingClientRect();return b.left<l.left-3||b.right>l.right+3||b.height>l.height+3}));
+        check(!clipped,'clipped native heading');
         console.log('PASS 1 layout, locale and content',engine,lang,width);
         const cover=page.locator('.jj-feature .jj-art img');await cover.evaluate(img=>img.decode());
         check(await cover.evaluate(img=>img.naturalWidth>0),'cover image failed');
