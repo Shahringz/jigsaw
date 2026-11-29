@@ -51,3 +51,28 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
 @media(max-width:900px){.jj .jj-card:nth-child(n){grid-column:auto}.jj .jj-card:nth-child(4n+1){grid-column:span 2}.jj .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}.jj .jj-card:nth-child(4n+1) .jj-art{aspect-ratio:2}.jj[data-jj-filtered] .jj-card:nth-child(n){grid-column:auto}}
 @media(max-width:620px){.jj{--jj-title:1.48rem;--jj-deck:1rem;--jj-meta:.87rem}.jj .jj-card:nth-child(n){grid-column:auto}.jj .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}.jj .jj-grid{gap:32px}.jj .jj-card-foot{gap:8px}.jj .jj-card-meta{margin-block:13px 9px}.jj .jj-filter button{font-size:.88rem}.jj .jj-archive-head{align-items:end}.jj .jj-tally{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.jj .jj-cover-float,.jj .jj-cover-flow{animation:none!important;transition:none!important}}
+
+/* Editorial rows: equal image heights regardless of the column span. */
+@media(min-width:901px){
+ .jj .jj-grid{--jj-gap:22px;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--jj-gap)}
+ .jj .jj-card:nth-child(n){grid-column:auto}
+ .jj .jj-card:nth-child(5n+1){grid-column:span 2}
+ .jj .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}
+ .jj .jj-card:nth-child(5n+1) .jj-art{aspect-ratio:auto;height:auto;min-height:0}
+ .jj .jj-card:nth-child(5n+1) .jj-art::before{content:"";display:block;width:100%;padding-top:calc((100% - var(--jj-gap))/3)}
+ .jj .jj-card:nth-child(5n+1) .jj-art svg,.jj .jj-card:nth-child(5n+1) .jj-art img{position:absolute;inset:0;margin:auto}
+ .jj[data-jj-filtered] .jj-card:nth-child(n){grid-column:auto}
+ .jj[data-jj-filtered] .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}
+ .jj[data-jj-filtered] .jj-card:nth-child(n) .jj-art::before{display:none}
+}
+@media(min-width:621px) and (max-width:900px){
+ .jj .jj-card:nth-child(n){grid-column:auto}
+ .jj .jj-card:nth-child(3n+1){grid-column:span 2}
+ .jj .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}
+ .jj .jj-card:nth-child(3n+1) .jj-art{aspect-ratio:2.5}
+ .jj[data-jj-filtered] .jj-card:nth-child(n){grid-column:auto}
+ .jj[data-jj-filtered] .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}
+}
+.jj .jj-card-meta>span:last-child{font-variant-numeric:tabular-nums;color:var(--jj-ink-soft)}
+.jj .jj-card h3{text-wrap:pretty}
+.jj .jj-card-foot .jj-arrow{margin-inline-start:0}
