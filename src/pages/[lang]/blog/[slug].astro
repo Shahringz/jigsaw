@@ -39,7 +39,7 @@ const shareLabel=tr('کپی لینک مقاله','Copy article link','نسخ ر�
       <nav class="ja-crumb" aria-label={tr('مسیر صفحه','Breadcrumb','مسار الصفحة')}><a href={pageHref(lang)}>{tr('خانه','Home','الرئيسية')}</a><span aria-hidden="true">/</span><a href={pageHref(lang,'blog')}>{tr('ژورنال جیگزا','JIGSAW Journal','مجلة جيغسو')}</a><span aria-hidden="true">/</span><span aria-current="page">{category}</span></nav>
       <button class="ja-quiet" data-article-motion hidden type="button" aria-pressed="false" data-pause={tr('توقف حرکت','Pause motion','إيقاف الحركة')} data-play={tr('پخش حرکت','Play motion','تشغيل الحركة')}>{tr('توقف حرکت','Pause motion','إيقاف الحركة')}</button>
     </div>
-    <header class="ja-hero wrap">
+    <div class="ja-hero wrap">
       <div class="ja-heading">
         <span class="ja-kicker"><i></i>{category}</span>
         <h1>{title}</h1>
@@ -47,7 +47,7 @@ const shareLabel=tr('کپی لینک مقاله','Copy article link','نسخ ر�
         <div class="ja-byline"><img src={assetHref('icons/jigsaw-a/favicon-48x48.png')} alt="" width="44" height="44"/><div><strong>{author}</strong><span><time datetime={date.toISOString().slice(0,10)}>{displayDate(date,lang)}</time> <span aria-hidden="true">·</span> {readTime(minutes)}</span></div></div>
       </div>
       <figure class="ja-cover"><JournalArt kind={post.data.category} slug={slug} image={image} alt={imageAlt} eager={true}/><figcaption><span lang="en" dir="ltr">JIGSAW JOURNAL</span><span>{category}</span></figcaption></figure>
-    </header>
+    </div>
     <div class="wrap ja-layout">
       <aside class="ja-rail">
         {sections.length>0&&<nav class="ja-toc" aria-label={tr('فهرست مطالب','In this article','في هذا المقال')}>

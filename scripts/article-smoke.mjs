@@ -20,8 +20,8 @@ for(const [engine,launch] of engines){const browser=await launch.launch();try{
     check(await root.locator('[data-article-motion]').getAttribute('aria-pressed')==='true','motion preference');
     await p.evaluate(()=>document.fonts.ready);
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'horizontal overflow '+link+' '+width);
-    const toc=await root.locator('[data-article-anchor]').evaluateAll(es=>es.every(e=>document.getElementById(e.getAttribute('href').slice(1))));check(toc,'broken table of contents');
-    const headings=root.locator('[data-article-anchor]');if(await headings.count()){await headings.last().click();check(await p.evaluate(()=>Boolean(document.getElementById(location.hash.slice(1)))),'TOC click')}
+    const toc=await root.locator('[data-article-anchor]').evaluateAll(es=>es.every(e=>document.getElementById(decodeURIComponent(e.hash.slice(1)))));check(toc,'broken table of contents');
+    const headings=root.locator('[data-article-anchor]');if(await headings.count()){await headings.last().click();await p.waitForFunction(()=>Boolean(location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)))));check(await p.evaluate(()=>Boolean(document.getElementById(decodeURIComponent(location.hash.slice(1))))),'TOC click')}
     if(link.includes('instagram-engagement-quality')){const f=root.locator('[data-engagement-input]');await f.nth(4).fill('0');check(await root.locator('[data-engagement-result]').innerText()==='—','zero denominator');await f.nth(4).fill(lang==='fa'?'۱۰۰۰':lang==='ar'?'١٠٠٠':'1000');const expected=lang==='fa'?'۱۲٪':lang==='ar'?'١٢٪':'12%';check(await root.locator('[data-engagement-result]').innerText()===expected,'calculator localization');if(width!==320)await p.screenshot({path:'journal-screenshots/article-'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'})}
     console.log('PASS article',engine,lang,width,link);
    }
