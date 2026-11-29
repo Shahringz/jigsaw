@@ -1,19 +1,35 @@
 ---
 title: "ATL, BTL and TTL advertising: which fits your campaign?"
-description: "A practical framework for choosing channels around objectives, budget and the customer journey."
+description: "From demand creation to conversion: three advertising roles and how to measure effectiveness in 2026."
 date: 2026-11-29
+modified: 2026-11-29
 author: "JIGSAW Studio"
 category: campaigns
 ---
 
-When a restaurant opens a new branch, it may want local awareness first and table bookings next. Those two objectives can call for different channels.
+ATL, BTL and TTL describe the jobs advertising can do, not universal budget recipes. One channel can introduce a brand or support a purchase. Start by asking where the customer is in their journey and what the communication offers them.
 
-## Three categories, not fixed rules
+## ATL: build demand
 
-Above-the-line advertising typically aims for broad awareness, such as mass media. Below-the-line activity is more targeted or direct, such as an offer for a defined customer group. Through-the-line combines both in a coordinated journey. Digital media can blur the boundaries; targeting and purpose matter.
+Broad-reach activity, such as outdoor placements or widely distributed video, can support familiarity and recall. Choose measures consistent with that purpose: reach, recall and, where feasible, changes in awareness among the intended audience. Clicks alone do not capture the value of this stage.
 
-## Build a measurable plan
+## BTL: invite a specific action
 
-Use a clear local launch message and a relevant booking page. Give each channel a distinct link or reference code. Review reach, bookings and cost per booking, allowing for attribution limitations. Shift budget according to objectives and evidence, not the category label alone.
+A local offer, product demonstration or email to opted-in customers are examples of targeted communication. Relevant enquiries, completion rates and acquisition cost become useful measures. Direct activity is not necessarily inexpensive or easy to measure.
 
-[Related reading and topic inspiration: Joorchin](https://joorchin.co/%D8%AA%D9%81%D8%A7%D9%88%D8%AA-%D8%A7%D8%B3%D8%AA%D8%B1%D8%A7%D8%AA%DA%98%DB%8C%E2%80%8C-atl-%D8%8C-btl-%D9%88-ttl-%D8%AF%D8%B1-%D8%AA%D8%A8%D9%84%DB%8C%D8%BA%D8%A7%D8%AA/)
+## TTL: connect the two jobs
+
+Imagine a furniture showroom opening in Muscat. Outdoor creative, a lifestyle film and a showroom booking page could all share one proposition. The destination, sales conversation and advertising should deliver the same promise. This is a hypothetical scenario, not a documented campaign result.
+
+## What effectiveness means today
+
+WARC’s public overview of its 2026 Multiplier Playbook highlights fragmented brand and performance teams. Our recommendation is to give both teams a shared commercial objective while retaining stage-specific measures. Where practical, use incrementality experiments rather than assuming attributed revenue was caused by advertising.
+
+## Before you launch
+
+Define one message, primary action, destination and measurement plan. Avoid a universal budget split; brand maturity, market conditions, buying cycle and sales capacity should shape the mix you test.
+
+## References & further reading
+
+- [WARC — The Multiplier Playbook 2026](https://www.warc.com/en/the-multiplier-playbook-2026)
+- [WARC — Facing ROAS reality (2025)](https://www.warc.com/en/content/article/warc-talks/facing-roas-reality-a-measurement-deep-dive/en-gb/162026)
