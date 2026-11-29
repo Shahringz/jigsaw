@@ -12,7 +12,7 @@ for(const [engine,launch] of engines){const browser=await launch.launch();try{
   check(links.length>=10,'missing articles');
   for(const width of [320,768,1440]){
    await p.setViewportSize({width,height:width===320?568:900});
-   for(const link of links){const response=await p.goto(link,{waitUntil:'domcontentloaded'});check(response.ok(),'article '+response.status()+' '+link);
+   for(const link of links){const response=await p.goto(link+'?article-qa='+width,{waitUntil:'domcontentloaded'});check(response.ok(),'article '+response.status()+' '+link);
     const root=p.locator('[data-article]');await p.locator('[data-article-motion]').waitFor({state:'visible'});
     check(await root.locator('h1').count()===1,'article h1');
     check(await root.locator('.ja-cover .jj-art').getAttribute('data-cover-id')===new URL(link).pathname.split('/').filter(Boolean).at(-1),'cover mismatch');
