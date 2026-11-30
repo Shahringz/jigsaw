@@ -7,7 +7,7 @@ export function initLivingCovers(signal){
  const allowed=()=>!dead&&!signal.aborted&&!reduced.matches&&root.dataset.motion==='playing'&&visible&&!document.hidden;
  const refresh=()=>{
    const playing=allowed();cover.dataset.playing=String(playing);
-   if(scene){scene.setPlaying(playing);if(reduced.matches)cover.dataset.renderer='static';else cover.dataset.renderer='three';return}
+   if(scene){scene.setPlaying(playing);if(reduced.matches)cover.dataset.renderer='static';else if(cover.dataset.frameReady==='true')cover.dataset.renderer='three';return}
    if(!playing){if(reduced.matches)cover.dataset.renderer='static';return}
    cover.dataset.renderer='vector';
    if(loading||attempted)return;
@@ -16,7 +16,7 @@ export function initLivingCovers(signal){
       if(dead||signal.aborted)return;
       if(reduced.matches){attempted=false;return}
       scene=createInstagramScene(cover,signal,()=>{scene=null;if(!dead)cover.dataset.renderer=reduced.matches?'static':'vector';});
-      if(scene){cover.dataset.renderer='three';scene.setPlaying(allowed())}
+      if(scene){if(cover.dataset.frameReady==='true')cover.dataset.renderer='three';scene.setPlaying(allowed())}
    }).catch(()=>{if(!dead)cover.dataset.renderer=reduced.matches?'static':'vector'}).finally(()=>{loading=false});
  };
  const observer=new MutationObserver(refresh);observer.observe(root,{attributes:true,attributeFilter:['data-motion']});

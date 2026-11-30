@@ -91,6 +91,12 @@ jobs:
           EXPECTED_RELEASE: ${{ github.sha }}
           BROWSER_ENGINE: ${{ matrix.browser }}
         run: node scripts/article-smoke.mjs
+      - name: Verify living cover rendering and fallback
+        env:
+          SITE_URL: https://jigsawstudio.ir
+          EXPECTED_RELEASE: ${{ github.sha }}
+          BROWSER_ENGINE: ${{ matrix.browser }}
+        run: node scripts/living-cover-smoke.mjs
       - name: Verify favicon rendering in WebKit
         if: matrix.browser == 'webkit'
         env:

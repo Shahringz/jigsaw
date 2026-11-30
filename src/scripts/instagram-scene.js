@@ -69,7 +69,7 @@ export function createInstagramScene(cover,signal,onLost){
  const onPointer=e=>{if(e.pointerType==='touch')return;const b=area.getBoundingClientRect();targetY=((e.clientX-b.left)/Math.max(1,b.width)-.5)*.22;targetX=((e.clientY-b.top)/Math.max(1,b.height)-.5)*.15};
  const reset=()=>{targetX=targetY=0};
  area.addEventListener('pointermove',onPointer,{passive:true,signal});area.addEventListener('pointerleave',reset,{signal});
- function draw(){if(disposed)return;renderer.render(scene,camera);rendered++;if(rendered===1)cover.dataset.frameReady='true'}
+ function draw(){if(disposed)return;renderer.render(scene,camera);rendered++;if(rendered===1){cover.dataset.frameReady='true';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)cover.dataset.renderer='three'}}
  function resize(){if(disposed)return;const w=host.clientWidth,h=host.clientHeight;if(w<2||h<2)return;const aspect=w/h;const vertical=Math.max(5.15,5.4/aspect);camera.left=-vertical*aspect/2;camera.right=vertical*aspect/2;camera.top=vertical/2;camera.bottom=-vertical/2;camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()}
  function tick(){if(!running||disposed)return;const b=area.getBoundingClientRect();const scroll=Math.max(-1,Math.min(1,(b.top+b.height/2-innerHeight/2)/Math.max(1,innerHeight/2)));stage.rotation.x+=(targetX+scroll*.065-stage.rotation.x)*.075;stage.rotation.y+=(targetY-stage.rotation.y)*.075;stage.position.y+=(scroll*.18-stage.position.y)*.075;draw();raf=requestAnimationFrame(tick)}
  function setPlaying(value){if(disposed||running===value)return;running=value;cover.dataset.playing=String(value);if(value){tl.play();raf=requestAnimationFrame(tick)}else{tl.pause();cancelAnimationFrame(raf);draw()}}
