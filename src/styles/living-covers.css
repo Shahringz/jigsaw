@@ -1,0 +1,25 @@
+
+/* Static image remains the accessible, no-JS and reduced-motion baseline. */
+[data-living-art]{position:relative}
+[data-living-art]>.lc-surface{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;overflow:hidden;visibility:hidden}
+[data-living-art]>.lc-surface[data-renderer="vector"],[data-living-art]>.lc-surface[data-renderer="three"]{visibility:visible}
+[data-living-art]:has(>.lc-surface[data-renderer="vector"])>img,[data-living-art]:has(>.lc-surface[data-renderer="three"])>img{opacity:0}
+.lc-vector,.lc-canvas{grid-area:1/1;width:100%;height:100%;min-width:0;min-height:0}
+.lc-vector{display:grid;place-items:center;overflow:hidden}
+[data-living-art] .lc-vector svg{width:auto;height:94%;max-width:88%;max-height:none;object-fit:contain;transform:rotate(-5deg);filter:drop-shadow(8px 12px 0 rgba(34,34,31,.22))}
+.lc-canvas{visibility:hidden}
+.lc-surface[data-renderer="three"] .lc-canvas{visibility:visible}
+.lc-surface[data-renderer="three"] .lc-vector{visibility:hidden}
+.lc-canvas canvas{display:block;width:100%;height:100%}
+[data-living-art] .lc-phone-layer,[data-living-art] .lc-lock-layer,[data-living-art] .lc-profile-layer,[data-living-art] .lc-backup-layer{transform-box:fill-box;transform-origin:center}
+.lc-surface[data-renderer="vector"][data-playing="true"] .lc-phone-layer{animation:lc-phone 6s ease-in-out infinite}
+.lc-surface[data-renderer="vector"][data-playing="true"] .lc-lock-layer{animation:lc-lock 6s ease-in-out infinite}
+.lc-surface[data-renderer="vector"][data-playing="true"] .lc-profile-layer{animation:lc-profile 6s ease-in-out infinite}
+.lc-surface[data-renderer="vector"][data-playing="true"] .lc-backup-layer{animation:lc-backup 6s ease-in-out infinite}
+@keyframes lc-phone{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes lc-lock{0%,100%{translate:0 0;scale:1}40%{translate:0 -16px;scale:1.14}65%{translate:0 0;scale:1}}
+@keyframes lc-profile{0%,100%{opacity:1;translate:0 0}40%,65%{opacity:.2;translate:28px -15px}}
+@keyframes lc-backup{0%,100%{translate:0 0}65%{translate:20px -18px;rotate:5deg}}
+.jj .jj-read span svg,.jj .jj-arrow svg,.jj .jj-outro a span svg,.ja .ja-related-arrow svg,.ja .ja-gallery-link span svg,.ja .ja-inline-arrow svg{width:22px;height:22px;display:block;flex:none}
+.ja-inline-arrow{display:inline-flex;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){[data-living-art]>.lc-surface{visibility:hidden!important}[data-living-art]>img{opacity:1!important}.lc-surface *{animation:none!important;transition:none!important}}
