@@ -1,9 +1,10 @@
-"""Native Safari smoke check. Use synchronous commands and bounded image polling."""
+"""Native Safari smoke checks for deployed favicons and Journal navigation."""
 import json
 import os
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urljoin, urlsplit
 
 BASE = "http://127.0.0.1:4444"
 SITE = "https://jigsawstudio.ir"
@@ -73,17 +74,67 @@ try {
         time.sleep(1)
     raise TimeoutError(f"Safari image loading did not finish: {route}")
 
-session = start_session()
-root = "/session/"+session
-try:
-    request(root+"/timeouts", {"script":60000,"pageLoad":90000,"implicit":0})
-    request(root+"/url", {"url":"about:blank"})
-    assert execute(root, "return 2+2") == 4, "Native Safari empty-page preflight failed"
-    print("PASS native Safari session preflight",flush=True)
-    for route in ["/","/fa/contact/","/en/contact/","/ar/contact/"]:
-        check_page(root,route)
-finally:
+
+def wait_for_page(root, path, selector, stage):
+    """Wait for the expected rendered page, including its release marker."""
+    probe = """
+const selector = %s;
+const content = document.querySelector(selector);
+return {
+  path: location.pathname,
+  revision: document.querySelector('meta[name="jigsaw-release"]')?.content,
+  rendered: Boolean(content && content.getClientRects().length && content.textContent.trim()),
+};
+""" % json.dumps(selector)
+    until = time.monotonic() + 30
+    last = None
+    while time.monotonic() < until:
+        last = execute(root, probe)
+        if last == {"path": path, "revision": REV, "rendered": True}:
+            return
+        time.sleep(1)
+    raise AssertionError(f"{stage}: expected {path} at {REV}; observed {last}")
+
+
+def check_journal_navigation(root, language):
+    journal = f"/{language}/blog/"
+    request(root + "/url", {"url": SITE + journal + "?rev=" + REV})
+    wait_for_page(root, journal, "[data-jj-card] > a", "Journal listing")
+
+    link = request(root + "/element", {
+        "using": "css selector", "value": "[data-jj-card] > a",
+    })["element-6066-11e4-a52e-4f735466cecf"]
+    raw_href = request(root + f"/element/{link}/attribute/href")
+    href = urlsplit(urljoin(SITE + journal, raw_href or ""))
+    assert (href.scheme, href.netloc) == ("https", urlsplit(SITE).netloc) and href.path.startswith(journal) and href.path != journal, (
+        f"{language}: unexpected article link {href.geturl()}"
+    )
+    request(root + f"/element/{link}/click", {})
+    wait_for_page(root, href.path, "[data-article-body]", "Journal article")
+
+    request(root + "/back", {})
+    wait_for_page(root, journal, "[data-jj-card] > a", "Back to Journal")
+    print("PASS native Safari Journal -> article -> Journal", language, flush=True)
+
+
+def main():
+    session = start_session()
+    root = "/session/"+session
     try:
-        request(root,method="DELETE")
-    except Exception as exc:
-        print("Safari cleanup:",exc,flush=True)
+        request(root+"/timeouts", {"script":60000,"pageLoad":90000,"implicit":0})
+        request(root+"/url", {"url":"about:blank"})
+        assert execute(root, "return 2+2") == 4, "Native Safari empty-page preflight failed"
+        print("PASS native Safari session preflight",flush=True)
+        for route in ["/","/fa/contact/","/en/contact/","/ar/contact/"]:
+            check_page(root,route)
+        for language in ("fa", "en", "ar"):
+            check_journal_navigation(root, language)
+    finally:
+        try:
+            request(root,method="DELETE")
+        except Exception as exc:
+            print("Safari cleanup:",exc,flush=True)
+
+
+if __name__ == "__main__":
+    main()
