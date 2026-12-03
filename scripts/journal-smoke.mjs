@@ -6,7 +6,7 @@ const revision=process.env.EXPECTED_RELEASE;
 const engines=Object.entries({chromium,firefox,webkit}).filter(([n])=>!process.env.BROWSER_ENGINE||process.env.BROWSER_ENGINE===n);
 const sizes=[[320,568],[390,844],[768,1024],[1024,768],[1440,900]];
 const langs=['fa','en','ar'];
-const slugs=['instagram-account-suspensions-2026','reading-the-cover','ai-with-a-brief','brand-beyond-logo','first-seconds','campaign-one-goal'];
+const slugs=['instagram-account-suspensions-2026','ai-with-a-brief','brand-beyond-logo','first-seconds','campaign-one-goal'];
 const check=(v,m)=>{if(!v)throw Error(m)};
 await mkdir('journal-screenshots',{recursive:true});
 for(const [engine,launcher] of engines){
@@ -27,6 +27,7 @@ for(const [engine,launcher] of engines){
         check(await page.locator('main h1').count()===1,'heading hierarchy');
         const cards=page.locator('[data-jj-card]');
         const total=await cards.count();
+        check(await cards.locator('[data-cover-id="reading-the-cover"]').count()===0,'archived cover still listed');
         const coverKeys=await cards.locator('.jj-art').evaluateAll(els=>els.map(e=>e.dataset.coverId));
         check(new Set(coverKeys).size===total&&coverKeys.every(Boolean),'duplicate cover identifiers');
         check(await cards.locator('[data-editorial-scene]').count()>=9,'missing editorial scenes');

@@ -21,7 +21,7 @@ for(const [engine,browserType] of engines){
         const onIndex=path==='blog/';
         const frames=onIndex?page.locator('[data-jj-card] [data-journal-art]'):page.locator('[data-recovery-art]');
         const art=frames.first();
-        check(await frames.count()>=(onIndex?10:1),'editorial art missing');
+        check(await frames.count()>=(onIndex?9:1),'editorial art missing');
         check(await cover.count()===1,'one hero renderer only');
         await art.scrollIntoViewIfNeeded();
         if(reducedMotion==='reduce'){
