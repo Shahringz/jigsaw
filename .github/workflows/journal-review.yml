@@ -44,6 +44,7 @@ jobs:
           node scripts/article-smoke.mjs
           node scripts/living-cover-smoke.mjs
           node scripts/journal-artwork-smoke.mjs
+          node scripts/journal-scenes-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

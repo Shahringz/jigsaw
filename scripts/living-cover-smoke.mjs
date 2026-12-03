@@ -31,14 +31,33 @@ for(const [engine,launcher] of engines){
       }else if(mode==='fallback'){
        await page.waitForFunction(()=>document.querySelector('[data-living-cover]').dataset.renderer==='vector');
        check(await cover.locator('canvas').count()===0,'unexpected GPU canvas');
-       const lock=cover.locator('.lc-lock-layer'),profile=cover.locator('.lc-profile-layer');
-       check(await lock.evaluate(e=>getComputedStyle(e).animationName)==='lc-lock','lock animation missing');
+       const lock=cover.locator('.lc-shackle'),profile=cover.locator('.lc-profile-layer');
+       check(await lock.evaluate(e=>getComputedStyle(e).animationName)==='lc-shackle','hinged shackle animation missing');
        check(await profile.evaluate(e=>getComputedStyle(e).animationName)==='lc-profile','profile animation missing');
        if(route==='fa/blog/')await area.screenshot({path:'journal-screenshots/living-cover-fallback-'+engine+'.png'});
       }
       const button=page.locator('[data-jj-motion],[data-article-motion]');await button.click();
       await page.waitForFunction(()=>document.querySelector('[data-living-cover]').dataset.playing==='false');
       check(await button.getAttribute('aria-pressed')==='true','pause state');
+      if(mode==='fallback'){
+       const shackle=cover.locator('.lc-shackle');
+       const poses=await shackle.evaluate(async e=>{
+        const animation=e.getAnimations()[0];
+        if(!animation)return null;
+        // A CSS pause can be pending until WebKit commits its next render frame.
+        await animation.ready;
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const pose=()=>{
+         const css=getComputedStyle(e);
+         return [css.animationPlayState,css.translate,css.rotate];
+        };
+        const before=pose();
+        await new Promise(resolve=>setTimeout(resolve,120));
+        return [before,pose()];
+       });
+       check(poses?.[0][0]==='paused','fallback pause removed the current lock pose');
+       check(poses[0].join(',')===poses[1].join(','),'fallback lock moved while paused');
+      }
       await button.click();
       await area.scrollIntoViewIfNeeded();
       await page.waitForFunction(()=>document.querySelector('[data-living-cover]').dataset.playing==='true');

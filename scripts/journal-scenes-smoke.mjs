@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+import {chromium, firefox, webkit} from 'playwright';
+import {navigate} from './live-navigation.mjs';
+
+const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
+const scenes = {
+ 'ai-with-a-brief': ['.jsn-brief-piece', '.jsn-brief-color', '.jsn-brief-lines path', '.jsn-output-3'],
+ 'atl-btl-ttl-campaign': ['.jsn-wave', '.jsn-target-needle'],
+ 'brand-beyond-logo': ['.jsn-brand-mark', '.jsn-brand-box'],
+ 'brand-positioning-social': ['.jsn-position-scan', '.jsn-position-check'],
+ 'campaign-one-goal': ['.jsn-arrow-strike', '.jsn-impact-ring'],
+ 'connected-customer-journey': ['.jsn-customer-token', '.jsn-stop-3'],
+ 'first-seconds': ['.jsn-clock-hand', '.jsn-playhead'],
+ 'instagram-engagement-quality': ['.jsn-main-heart', '.jsn-extra-heart', '.jsn-chart'],
+ 'owned-media-and-messaging': ['.jsn-paper-plane', '.jsn-message-receipt'],
+};
+for(const [name, engine] of Object.entries({chromium, firefox, webkit})){
+ if(process.env.BROWSER_ENGINE && name!==process.env.BROWSER_ENGINE) continue;
+ const browser=await engine.launch(name==='chromium'?{
+   ...(process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN}:{}),
+   args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
+ }:{});
+ try {
+  for (const [locale,width] of [['fa',390],['en',1440],['ar',390]]) {
+   const page = await browser.newPage({viewport:{width,height:844},reducedMotion:'no-preference',hasTouch:width<500});
+   const errors=[];
+   page.on('pageerror', e=>errors.push(e.message));
+   assert((await navigate(page,`${base}/${locale}/blog/`)).ok());
+   const living=page.locator('[data-living-cover]');
+   await living.waitFor();
+   assert.equal(await living.locator('.lc-shackle').count(),1,'vector fallback needs a separate hinged part');
+   assert.equal(await page.locator('[data-jj-card] [data-editorial-scene]').count(),9,'nine active archive motion scenes');
+   for(const [slug, selectors] of Object.entries(scenes)) {
+    const cover=page.locator(`[data-jj-card] [data-cover-id="${slug}"]`).first();
+    await cover.scrollIntoViewIfNeeded();
+    await cover.locator('xpath=self::*[@data-art-arrived]').waitFor();
+    assert.equal(await cover.locator('canvas').count(),0,'archive card must not allocate a canvas');
+    for(const selector of selectors){
+     const result=await cover.locator(selector).first().evaluate(n=>{
+      const s=getComputedStyle(n);
+      return [s.animationName,s.animationIterationCount,s.animationPlayState];
+     });
+     assert(result[0].startsWith('jsn-'),slug+' '+selector+' no scene animation: '+result.join(', '));
+     assert.equal(result[1],'1',slug+' should not loop');
+     assert.equal(result[2],'running',slug+' visible scene should play');
+    }
+   }
+   const off=page.locator('[data-jj-card] .jsn-brief-piece').first();
+   await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-jj-card] .jsn-brief-piece')).animationPlayState==='paused');
+   assert.equal(await off.evaluate(e=>getComputedStyle(e).animationPlayState),'paused','offscreen editorial motion');
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'horizontal overflow');
+   assert.deepEqual(errors,[]);
+   await page.close();
+  }
+  const motionOff=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await navigate(motionOff,`${base}/fa/blog/`);
+  const art=motionOff.locator('.jsn-brief-piece').first();
+  await art.scrollIntoViewIfNeeded();
+  assert.equal(await art.evaluate(e=>getComputedStyle(e).animationName),'none');
+  assert.equal(await motionOff.locator('[data-living-cover] canvas').count(),0);
+  await motionOff.close();
+  console.log('PASS title-specific art, viewport pausing, and reduced motion',name);
+ } finally { await browser.close() }
+}

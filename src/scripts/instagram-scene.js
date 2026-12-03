@@ -64,9 +64,11 @@ export function createInstagramScene(cover,signal,onLost){
  for(let i=0;i<3;i++)box(phone,1.48-i*.23,.045,.025,-.12-i*.04,-1.12-i*.13,.17,ink,true);
  const lock=new THREE.Group();stage.add(lock);lock.position.set(.08,-.10,1.04);lock.rotation.set(.06,-.12,.10);
  rounded(lock,1.11,.82,.29,.11,yellow,-.10);
- const shackle=new THREE.Group();lock.add(shackle);
- const hoop=new THREE.Mesh(new THREE.TorusGeometry(.36,.075,12,32,Math.PI),material(white));hoop.position.set(0,.46,0);shackle.add(hoop);
- box(shackle,.15,.28,.15,-.36,.33,0,white);box(shackle,.15,.28,.15,.36,.33,0,white);
+ // Pivot on the embedded left leg, not the midpoint of the hoop.
+ const shackle=new THREE.Group();lock.add(shackle);shackle.position.set(-.36,.25,0);
+ const shackleShape=new THREE.Group();shackleShape.position.set(.36,-.25,0);shackle.add(shackleShape);
+ const hoop=new THREE.Mesh(new THREE.TorusGeometry(.36,.075,12,32,Math.PI),material(white));hoop.position.set(0,.46,0);shackleShape.add(hoop);
+ box(shackleShape,.15,.28,.15,-.36,.33,0,white);box(shackleShape,.15,.28,.15,.36,.33,0,white);
  const keyhole=new THREE.Mesh(new THREE.CylinderGeometry(.084,.084,.016,20),material(ink,true));keyhole.rotation.x=Math.PI/2;keyhole.position.set(0,.03,.24);lock.add(keyhole);box(lock,.063,.16,.022,0,-.07,.24,ink,true);
  const tiles=new THREE.Group();stage.add(tiles);tiles.position.set(1.42,-1.12,.66);tiles.rotation.z=-.15;
  box(tiles,.91,.91,.13,0,0,0,white);
@@ -90,21 +92,21 @@ export function createInstagramScene(cover,signal,onLost){
    .to(scanMat,{opacity:0,duration:.26},1.73)
    .to(lock.position,{z:1.58,y:.27,duration:1.1},.74)
    .to(lock.rotation,{y:-.31,z:-.07,duration:.78},1.02)
-   .to(shackle.rotation,{y:.87,z:-.17,duration:.82},1.16)
-   .to(shackle.position,{y:.10,x:.072,duration:.7},1.22)
+   .to(shackle.position,{y:.36,duration:.26,ease:'power2.out'},1.34)
+   .to(shackle.rotation,{y:-.76,z:.07,duration:.58,ease:'power2.inOut'},1.58)
    .to(shadowMat,{opacity:.19,duration:.7},1.10)
    .to(tiles.position,{x:1.85,y:-.54,z:1.23,duration:1.02,ease:'back.out(1.2)'},1.75)
    .to(tiles.rotation,{z:.23,y:-.29,duration:1},1.75)
    .to(haloMat,{opacity:.25,duration:.72},2.12)
    .to(alert.scale,{x:.05,y:.05,z:.05,duration:.55},2.58)
-   .to(shackle.rotation,{y:0,z:0,duration:.7},2.8)
-   .to(shackle.position,{y:0,x:0,duration:.7},2.8)
+   .to(shackle.rotation,{y:0,z:0,duration:.54},2.77)
+   .to(shackle.position,{y:.25,duration:.24,ease:'power2.in'},3.3)
    .to(profile.position,{x:0,z:.2,y:1.12,duration:1.18},2.94)
    .to(profile.scale,{x:1,y:1,duration:1.18},2.94)
    .to(phone.position,{x:0,y:0,duration:1.64},2.95)
    .to(phone.rotation,{y:-.34,z:-.16,duration:1.64},2.95)
-   .to(lock.position,{z:1.04,y:-.10,duration:1.45},3.12)
-   .to(lock.rotation,{y:-.12,z:.10,duration:1.45},3.12)
+   .to(lock.position,{z:1.04,y:-.10,duration:1.10},3.57)
+   .to(lock.rotation,{y:-.12,z:.10,duration:1.10},3.57)
    .to(tiles.position,{x:1.42,y:-1.12,z:.66,duration:1.60},3.08)
    .to(tiles.rotation,{z:-.15,y:0,duration:1.60},3.08)
    .to(halo.rotation,{z:.62,duration:1.68},3)
