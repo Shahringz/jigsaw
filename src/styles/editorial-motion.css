@@ -25,3 +25,66 @@
 @keyframes ed-bridge{0%,100%{translate:-3px 0}50%{translate:8px 0}}
 @keyframes ed-aim{0%,100%{translate:0 0}50%{translate:5px -3px}}
 @media(prefers-reduced-motion:reduce){[data-editorial-scene] .jj-cover-float{animation:none!important}}
+
+/* The frame stays still; the art and a thin print-light layer move independently. */
+[data-journal-art]{--art-enter-x:0px;--art-enter-y:15px}
+[data-art-kind="branding"]{--art-enter-x:-13px;--art-enter-y:7px}
+[data-art-kind="strategy"]{--art-enter-x:13px;--art-enter-y:6px}
+[data-art-kind="ai"]{--art-enter-x:0px;--art-enter-y:17px}
+[data-journal-art]:not([data-living-art])::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;
+  background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.32) 49%,transparent 64%);
+}
+@media(prefers-reduced-motion:no-preference){
+  :is(.jj,.ja)[data-motion="playing"] [data-art-arrived]:not([data-living-art])> :is(svg,img){
+    animation:ed-art-arrive .95s cubic-bezier(.16,.78,.25,1) backwards;
+  }
+  :is(.jj,.ja)[data-motion="playing"] [data-art-arrived]:not([data-living-art])::after{
+    animation:ed-art-foil 1.15s .07s cubic-bezier(.19,.62,.34,1) both;
+  }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :is(.jj,.ja)[data-motion="playing"] [data-art-arrived]:not([data-living-art])>[alt],
+  :is(.jj,.ja)[data-motion="playing"] [data-art-arrived]:not([data-living-art])>svg{
+    transition:translate .24s ease-out,rotate .27s ease-out,transform .52s cubic-bezier(.18,.75,.3,1);
+    translate:var(--art-pointer-x,0px) var(--art-pointer-y,0px);
+    rotate:0 1 0 var(--art-rotate-y,0deg);
+  }
+  :is(.jj,.ja)[data-motion="playing"] [data-art-tracking][data-art-arrived]:not([data-living-art])>svg{
+    transform:perspective(680px) rotateX(var(--art-rotate-x,0deg)) scale(1.035);
+  }
+}
+@keyframes ed-art-arrive{
+  0%{translate:var(--art-enter-x) var(--art-enter-y);scale:.967;opacity:.72}
+  65%{opacity:1}
+  100%{scale:1;opacity:1}
+}
+@keyframes ed-art-foil{
+  0%{translate:-90% 0;opacity:0}
+  34%{opacity:.42}
+  70%{opacity:.22}
+  100%{translate:94% 0;opacity:0}
+}
+
+.ja-recovery-art{
+  position:relative;overflow:hidden;background:#22221f;isolation:isolate;
+  border-block-end:3px solid #f5bd13;margin:0 0 21px;direction:ltr;
+}
+.ja-recovery-art svg{display:block;width:100%;height:auto}
+.ja-recovery-art .ja-recovery-beat{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+ .ja[data-motion="playing"] .ja-recovery-art[data-art-arrived] .ja-recovery-signal{
+   animation:ed-recovery-path 1.65s .22s cubic-bezier(.28,.65,.25,1) backwards;
+ }
+ .ja[data-motion="playing"] .ja-recovery-art[data-art-arrived] .ja-recovery-beat{
+   animation:ed-recovery-beat .8s cubic-bezier(.17,.8,.33,1.22) backwards;
+ }
+ .ja[data-motion="playing"] .ja-recovery-art[data-art-arrived] svg>g:nth-last-child(2) .ja-recovery-beat{animation-delay:.27s}
+ .ja[data-motion="playing"] .ja-recovery-art[data-art-arrived] svg>g:last-child .ja-recovery-beat{animation-delay:.51s}
+}
+@keyframes ed-recovery-path{from{stroke-dasharray:0 101}to{stroke-dasharray:100 101}}
+@keyframes ed-recovery-beat{
+ from{translate:0 9px;scale:.85;opacity:.5}
+ 65%{translate:0 -4px;scale:1.04;opacity:1}
+ to{translate:0 0;scale:1;opacity:1}
+}

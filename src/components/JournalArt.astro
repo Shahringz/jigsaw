@@ -3,10 +3,12 @@ interface Props { kind: string; slug: string; image?: string; alt?: string; eage
 const { kind, slug, image, alt = '', eager = false } = Astro.props;
 import { assetHref } from '../i18n';
 import '../styles/editorial-motion.css';
+import InstagramLivingCover from './InstagramLivingCover.astro';
+const living=eager && slug==='instagram-account-suspensions-2026' && Boolean(image);
 const covers=import.meta.glob('../assets/journal/*.svg',{query:'?raw',import:'default',eager:true}) as Record<string,string>;
 const cover=covers['../assets/journal/'+slug+'.svg'];
 ---
-<div class:list={['jj-art', 'jj-art--'+kind]} data-cover-id={slug} data-editorial-scene={cover ? slug : undefined} aria-hidden={image ? undefined : 'true'}>
+<div class:list={['jj-art', 'jj-art--'+kind]} data-cover-id={slug} data-journal-art="" data-art-kind={kind} data-living-art={living ? "" : undefined} data-editorial-scene={cover ? slug : undefined} aria-hidden={image ? undefined : 'true'}>
   {image ? <img src={assetHref(image)} alt={alt} width="600" height="800" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" /> : cover ? <Fragment set:html={cover} /> :
     <svg viewBox="0 0 420 280" focusable="false" aria-hidden="true">
       {kind==='ai' ? <>
@@ -24,5 +26,6 @@ const cover=covers['../assets/journal/'+slug+'.svg'];
         <path class="jj-draw" d="M88 193 155 156 211 166 270 95 341 52" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><circle class="jj-art-float" cx="341" cy="52" r="10" fill="#f5bd13"/>
       </>}
     </svg>}
+  {living && <InstagramLivingCover />}
   <span class="jj-art-index" aria-hidden="true">J / ✳</span>
 </div>
