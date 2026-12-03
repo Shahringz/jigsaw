@@ -41,10 +41,22 @@ for(const [engine,launcher] of engines){
       check(await button.getAttribute('aria-pressed')==='true','pause state');
       if(mode==='fallback'){
        const shackle=cover.locator('.lc-shackle');
-       const held=await shackle.evaluate(e=>({time:e.getAnimations()[0]?.currentTime,state:getComputedStyle(e).animationPlayState}));
-       check(held.state==='paused'&&Number.isFinite(held.time),'fallback pause removed the current lock pose');
-       await page.waitForTimeout(100);
-       check(await shackle.evaluate(e=>e.getAnimations()[0]?.currentTime)===held.time,'fallback lock moved while paused');
+       const poses=await shackle.evaluate(async e=>{
+        const animation=e.getAnimations()[0];
+        if(!animation)return null;
+        // A CSS pause can be pending until WebKit commits its next render frame.
+        await animation.ready;
+        await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        const pose=()=>{
+         const css=getComputedStyle(e);
+         return [css.animationPlayState,css.translate,css.rotate];
+        };
+        const before=pose();
+        await new Promise(resolve=>setTimeout(resolve,120));
+        return [before,pose()];
+       });
+       check(poses?.[0][0]==='paused','fallback pause removed the current lock pose');
+       check(poses[0].join(',')===poses[1].join(','),'fallback lock moved while paused');
       }
       await button.click();
       await area.scrollIntoViewIfNeeded();
