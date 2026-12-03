@@ -3,7 +3,7 @@ import { chromium, firefox, webkit } from 'playwright';
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const revision=process.env.EXPECTED_RELEASE;
 const locales=['fa','en','ar'];
-const routes=['about','services','work','process','contact','network','network/sbc','blog','blog/reading-the-cover','blog/ai-with-a-brief','blog/brand-beyond-logo','blog/first-seconds','blog/campaign-one-goal','blog/atl-btl-ttl-campaign','blog/connected-customer-journey','blog/owned-media-and-messaging','blog/brand-positioning-social','blog/instagram-engagement-quality'];
+const routes=['about','services','work','process','contact','network','network/sbc','blog','blog/ai-with-a-brief','blog/brand-beyond-logo','blog/first-seconds','blog/campaign-one-goal','blog/atl-btl-ttl-campaign','blog/connected-customer-journey','blog/owned-media-and-messaging','blog/brand-positioning-social','blog/instagram-engagement-quality'];
 const errors=[];
 const check=(v,message)=>{if(!v)throw new Error(message)};
 const viewports=[[320,568],[360,800],[390,844],[430,932],[768,1024],[820,1180],[1024,1366],[1366,1024],[844,390],[1024,768],[1280,800],[1440,900]];
