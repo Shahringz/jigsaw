@@ -32,9 +32,14 @@ for(const [engine,browserType] of engines){
           if(onIndex){
             check(await frames.locator('canvas').count()===0,'archive card allocated a canvas');
             if(width>500){
+              const finePointer=await page.evaluate(()=>matchMedia('(hover: hover) and (pointer: fine)').matches);
               await art.hover({position:{x:12,y:12}});
-              await art.locator('xpath=self::*[@data-art-tracking]').waitFor();
-              check(await art.evaluate(e=>parseFloat(e.style.getPropertyValue('--art-pointer-x'))<0),'image did not respond to pointer');
+              if(finePointer){
+                await art.locator('xpath=self::*[@data-art-tracking]').waitFor();
+                check(await art.evaluate(e=>parseFloat(e.style.getPropertyValue('--art-pointer-x'))<0),'image did not respond to fine pointer');
+              }else{
+                check(await art.getAttribute('data-art-tracking')===null,'pointer-only effect activated without a fine pointer');
+              }
             }
           }else{
             check(await art.locator('.ja-recovery-beat').count()===3,'diagram stages');
