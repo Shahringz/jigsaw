@@ -312,7 +312,7 @@ export function StudioContent({
           <section className="wrap connection-paths" aria-labelledby="connection-paths-title">
             <div className="connection-section-heading" data-contact-reveal>
               <small><bdi className="locale-number">{num("01")}</bdi> / {tr("راه‌های ارتباطی","Get in touch","خلّونا على تواصل")}</small>
-              <h2 id="connection-paths-title">{tr("چطوری با هم در ارتباط باشیم؟","How do you like to connect?","كيف تحبّون نتواصل؟")}</h2>
+              <h2 id="connection-paths-title" data-section-heading-reveal><span>{tr("چطوری با هم در ارتباط باشیم؟","How do you like to connect?","كيف تحبّون نتواصل؟")}</span></h2>
               <p><EditorialText language={language} text={tr("هر جوری که راحت‌ترید، با ما در ارتباط باشید.","Whatever works for you, we’re all ears.","اختاروا الطريقة اللي تناسبكم.")}/></p>
             </div>
             <div className="connection-grid">
@@ -333,7 +333,7 @@ export function StudioContent({
           <section className="wrap inner contact connection-form" id="contact-form" aria-labelledby="connection-form-title">
             <div className="connection-section-heading" data-contact-reveal>
               <small><bdi className="locale-number">{num("02")}</bdi> / {tr("شرح پروژه","Project brief","ملخص المشروع")}</small>
-              <h2 id="connection-form-title">{tr("از ایده‌تون بگید.","Tell us your story.","حدّثونا عن فكرتكم.")}</h2>
+              <h2 id="connection-form-title" data-section-heading-reveal><span>{tr("از ایده‌تون بگید.","Tell us your story.","حدّثونا عن فكرتكم.")}</span></h2>
               <p><EditorialText language={language} text={tr("لازم نیست همه‌چیز از قبل مشخص باشه. از همون جایی که هستید شروع کنیم.","You don’t need to have it all figured out. Let’s start where you are.","مو لازم تكون كل التفاصيل جاهزة. نبدأ من الفكرة اللي عندكم.")}/></p>
             </div>
             <div className="connection-brief-card" data-contact-reveal>
