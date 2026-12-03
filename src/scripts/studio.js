@@ -1,4 +1,5 @@
 import {initLivingCovers} from "./living-covers.js";
+import { initBoxTextReveal, initSectionHeadingReveal } from "./section-heading-reveal.js";
 import {initArticle} from "./article.js";
 import { initJournal } from "./journal.js";
 import { displayNumber } from "../i18n";
@@ -343,6 +344,8 @@ function startPage() {
   initJournal(pageListeners.signal);
   initArticle(pageListeners.signal);
   initLivingCovers(pageListeners.signal);
+  initSectionHeadingReveal(main, pageListeners.signal);
+  initBoxTextReveal(main, pageListeners.signal);
   expandSection(document, location.hash);
 }
 document.addEventListener("astro:page-load", startPage);

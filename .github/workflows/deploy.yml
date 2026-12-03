@@ -116,3 +116,11 @@ jobs:
         env:
           EXPECTED_RELEASE: ${{ github.sha }}
         run: python3 scripts/verify-favicon.py
+
+  verify-native-safari:
+    needs: [deploy, live-assets]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/native-safari.yml
+    with:
+      release_sha: ${{ github.sha }}
