@@ -31,10 +31,9 @@
 [data-art-kind="branding"]{--art-enter-x:-13px;--art-enter-y:7px}
 [data-art-kind="strategy"]{--art-enter-x:13px;--art-enter-y:6px}
 [data-art-kind="ai"]{--art-enter-x:0px;--art-enter-y:17px}
-[data-journal-art]::after{
+[data-journal-art]:not([data-living-art])::after{
   content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;
   background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.32) 49%,transparent 64%);
-  translate:-90% 0;
 }
 @media(prefers-reduced-motion:no-preference){
   :is(.jj,.ja)[data-motion="playing"] [data-art-arrived]:not([data-living-art])> :is(svg,img){
