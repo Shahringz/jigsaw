@@ -1,0 +1,69 @@
+/* Each already-localized heading stays a single readable text block. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-section-heading-reveal][data-heading-reveal-state] {
+    /* Extra room preserves ascenders and descenders in Persian and Arabic. */
+    clip-path: inset(-.18em -.15em -.18em);
+  }
+
+  [data-section-heading-reveal][data-heading-reveal-state] > span {
+    display: block;
+    transform: translateY(122%);
+    transition: transform 560ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  [data-section-heading-reveal][data-heading-reveal-state="visible"] > span {
+    transform: none;
+  }
+
+  [data-journal][data-motion="paused"] [data-section-heading-reveal] {
+    clip-path: none;
+  }
+
+  [data-journal][data-motion="paused"] [data-section-heading-reveal] > span {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* A clear two-beat reveal per box: the title leads, then the description.
+   Offset adjacent desktop boxes without delaying a single-column mobile list. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-box-text-reveal] { --box-beat: 0ms; }
+  [data-box-line="title"] { --box-lift: 115%; --box-duration: 590ms; --box-gap: 0ms; }
+  [data-box-line="lead"] { --box-lift: min(105%, 2.7em); --box-duration: 540ms; --box-gap: 126ms; }
+
+  [data-box-reveal-state] [data-box-line] {
+    clip-path: inset(-.2em -.16em -.18em);
+  }
+  [data-box-reveal-state] [data-box-line] > span {
+    display: block;
+    transform: translateY(var(--box-lift));
+    opacity: 0;
+  }
+  [data-box-reveal-state="playing"] [data-box-line] > span {
+    animation: box-copy-rise var(--box-duration) cubic-bezier(.19, .83, .23, 1)
+      calc(var(--box-beat) + var(--box-gap)) both;
+  }
+  /* Show text immediately when motion is paused, results change or a link is focused. */
+  :is([data-journal][data-motion="paused"], [data-jj-filtered]) [data-box-line],
+  :is(a, .connection-brief-card, .jj-card, .jj-feature-copy, .jj-lab-copy):focus-within [data-box-line] {
+    clip-path: none;
+  }
+  :is([data-journal][data-motion="paused"], [data-jj-filtered]) [data-box-line] > span,
+  :is(a, .connection-brief-card, .jj-card, .jj-feature-copy, .jj-lab-copy):focus-within [data-box-line] > span {
+    transform: none;
+    opacity: 1;
+    animation: none;
+  }
+}
+
+@media (min-width: 701px) {
+  [data-box-beat="1"] { --box-beat: 55ms; }
+  [data-box-beat="2"] { --box-beat: 110ms; }
+}
+
+@keyframes box-copy-rise {
+  from { transform: translateY(var(--box-lift)); opacity: 0; }
+  42% { opacity: 1; }
+  to { transform: none; opacity: 1; }
+}

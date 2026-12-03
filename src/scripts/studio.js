@@ -1,3 +1,4 @@
+import { initBoxTextReveal, initSectionHeadingReveal } from "./section-heading-reveal.js";
 import {initArticle} from "./article.js";
 import { initJournal } from "./journal.js";
 import { displayNumber } from "../i18n";
@@ -341,6 +342,8 @@ function startPage() {
   initContactQuiz(pageListeners.signal);
   initJournal(pageListeners.signal);
   initArticle(pageListeners.signal);
+  initSectionHeadingReveal(main, pageListeners.signal);
+  initBoxTextReveal(main, pageListeners.signal);
   expandSection(document, location.hash);
 }
 document.addEventListener("astro:page-load", startPage);
