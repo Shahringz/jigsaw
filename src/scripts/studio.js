@@ -1,3 +1,4 @@
+import {initJournalArtwork} from "./journal-artwork.js";
 import {initLivingCovers} from "./living-covers.js";
 import { initBoxTextReveal, initSectionHeadingReveal } from "./section-heading-reveal.js";
 import {initArticle} from "./article.js";
@@ -344,6 +345,7 @@ function startPage() {
   initJournal(pageListeners.signal);
   initArticle(pageListeners.signal);
   initLivingCovers(pageListeners.signal);
+  initJournalArtwork(pageListeners.signal);
   initSectionHeadingReveal(main, pageListeners.signal);
   initBoxTextReveal(main, pageListeners.signal);
   expandSection(document, location.hash);

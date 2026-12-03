@@ -48,7 +48,22 @@ for(const [engine,launch] of engines){const browser=await launch.launch();try{
   const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.stack||e.message));
   await navigate(p,base+'/'+lang+'/blog/');
   await p.locator('[data-jj-query]').waitFor({state:'visible'});
-  await p.locator('[data-jj-card]>a').first().click();
+  // These links use native document navigation. A background Astro fetch
+  // is unnecessary and can be interrupted when WebKit leaves the listing.
+  const entries=p.locator('.jj-feature-link, [data-jj-card]>a');
+  check(await entries.evaluateAll(ls=>ls.length>0&&ls.every(a=>a.hasAttribute('data-astro-reload')&&a.dataset.astroPrefetch==='false')),'Journal entry prefetch should be disabled');
+  const first=p.locator('[data-jj-card]>a').first();
+  const firstUrl=await first.evaluate(a=>a.href);
+  const background=[];
+  const onRequest=r=>{if(r.url()===firstUrl)background.push(r.resourceType());};
+  p.on('request',onRequest);
+  try{
+    await first.focus();
+    await first.hover();
+    await p.waitForTimeout(200); // Astro's default hover/focus trigger waits 80 ms.
+    check(!background.length,'article fetched before click: '+firstUrl+' ('+background.join(', ')+')');
+  }finally{p.off('request',onRequest);}
+  await first.click();
   await p.locator('[data-article-motion]').waitFor({state:'visible'});
   const original=p.url();const motion=p.locator('[data-article-motion]');
   check(await motion.getAttribute('aria-pressed')==='false','motion initially enabled');await motion.click();check(await motion.getAttribute('aria-pressed')==='true','pause control');

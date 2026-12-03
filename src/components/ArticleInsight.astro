@@ -1,4 +1,5 @@
 ---
+import RecoveryArtwork from "./RecoveryArtwork.astro";
 import {translator,displayNumber,type Locale} from '../i18n';
 interface Props {slug:string;lang:Locale}
 const {slug,lang}=Astro.props;
@@ -176,6 +177,7 @@ const steps=notes[slug];const calculator=slug==='instagram-engagement-quality';
 {(steps||calculator)&&<section class="ja-insight" data-practice={slug} aria-labelledby="ja-insight-title">
   <span class="ja-kicker"><i></i>{tr('از مقاله تا عمل','TAKE IT INTO PRACTICE','من المقال إلى التطبيق')}</span>
   <h2 id="ja-insight-title">{calculator?tr('نرخ تعامل رو حساب کنیم','Calculate engagement','خلّونا نحسب التفاعل'):tr('از خوندن تا انجام دادن','Put the idea to work','من الفكرة إلى التطبيق')}</h2>
+  {slug==='instagram-account-suspensions-2026' && <RecoveryArtwork />}
   {calculator?<div data-engagement>
     <p>{tr('یک مثال تمرینی بر اساس تعریف داخلی مقاله؛ اعداد نمونه هستند، نه آمار واقعی حساب جیگزا.','A practice example based on the article’s internal metric. Sample numbers, not JIGSAW account statistics.','مثال تدريبي حسب تعريف المقال. الأرقام افتراضية وليست إحصاءات حساب جيغسو.')}</p>
     <div class="ja-calc-fields">

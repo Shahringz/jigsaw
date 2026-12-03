@@ -18,7 +18,7 @@ export function createInstagramScene(cover,signal,onLost){
  const stage=new THREE.Group();scene.add(stage);
  const ink=0x22221f,yellow=0xf5bd13,red=0xae373a,white=0xffffff,paper=0xf1efe8;
  const mats=new Map();
- function material(color,flat=false){const k=color+':'+flat;if(!mats.has(k))mats.set(k,flat?new THREE.MeshBasicMaterial({color}):new THREE.MeshStandardMaterial({color,roughness:.52,metalness:.08}));return mats.get(k)}
+ function material(color,flat=false){const k=color+':'+flat;if(!mats.has(k))mats.set(k,flat?new THREE.MeshBasicMaterial({color}):new THREE.MeshStandardMaterial({color,roughness:.44,metalness:.12}));return mats.get(k)}
  function box(parent,w,h,d,x,y,z,color,flat=false){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color,flat));mesh.position.set(x,y,z);parent.add(mesh);return mesh}
  function rounded(parent,w,h,d,r,color,z){
    const s=new THREE.Shape(),x=-w/2,y=-h/2;
@@ -28,7 +28,16 @@ export function createInstagramScene(cover,signal,onLost){
  }
  const shadowMat=new THREE.MeshBasicMaterial({color:ink,transparent:true,opacity:.13,depthWrite:false});
  const shadow=new THREE.Mesh(new THREE.CircleGeometry(1,48),shadowMat);shadow.scale.set(1.78,.28,1);shadow.position.set(.1,-2.18,-.8);stage.add(shadow);
- const phone=new THREE.Group();stage.add(phone);phone.rotation.set(.10,-.29,-.16);
+ const phone=new THREE.Group();stage.add(phone);phone.rotation.set(.10,-.34,-.16);
+ const fineLine=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.38,depthWrite:false});
+ const haloMat=new THREE.MeshBasicMaterial({color:yellow,transparent:true,opacity:.72,depthWrite:false});
+ const halo=new THREE.Mesh(new THREE.TorusGeometry(2.23,.017,10,112,Math.PI*1.35),haloMat);
+ halo.position.set(.03,-.08,-.51);halo.rotation.z=.62;stage.add(halo);
+ const orbit=new THREE.Mesh(new THREE.TorusGeometry(2.59,.01,8,105,Math.PI*1.56),fineLine);
+ orbit.position.set(.03,-.08,-.59);orbit.rotation.z=-1.24;stage.add(orbit);
+ const glint=new THREE.Mesh(new THREE.SphereGeometry(.062,16,12),material(yellow,true));
+ glint.position.set(-1.69,1.42,-.33);stage.add(glint);
+
  rounded(phone,2.38,3.95,.24,.24,ink,-.18);
  rounded(phone,2.23,3.78,.06,.20,red,-.23);
  rounded(phone,2.13,3.66,.025,.17,paper,.11);
@@ -39,11 +48,22 @@ export function createInstagramScene(cover,signal,onLost){
  const icon=rounded(profile,.30,.30,.025,.055,red,.035);icon.position.set(-.69,0,.035);
  const lens=new THREE.Mesh(new THREE.TorusGeometry(.078,.016,8,24),material(white,true));lens.position.set(-.69,0,.09);profile.add(lens);
  box(profile,.89,.045,.015,.03,.08,.042,ink,true);box(profile,.63,.035,.015,-.10,-.07,.042,ink,true);
- const panel=box(phone,1.83,1.66,.04,0,-.07,.18,red,true);
+ box(phone,1.83,1.66,.04,0,-.07,.18,red,true);
+ // A thin highlight sweeps across the screen, independent of the handset.
+ const scanMat=new THREE.MeshBasicMaterial({color:0xffe6a1,transparent:true,opacity:0,depthWrite:false});
+ const scan=new THREE.Mesh(new THREE.PlaneGeometry(1.69,.035),scanMat);
+ scan.position.set(0,.64,.254);phone.add(scan);
+ const alert=new THREE.Group();stage.add(alert);
+ alert.position.set(-1.53,.81,.82);alert.rotation.z=.16;
+ rounded(alert,.74,.57,.10,.10,red,-.05);
+ const bang=box(alert,.052,.17,.025,0,.065,.09,white,true);bang.rotation.z=.045;
+ box(alert,.056,.055,.025,0,-.09,.09,white,true);
+ alert.scale.setScalar(.05);
+
  const disk=new THREE.Mesh(new THREE.CircleGeometry(.64,48),material(ink,true));disk.position.set(0,-.07,.218);phone.add(disk);
  for(let i=0;i<3;i++)box(phone,1.48-i*.23,.045,.025,-.12-i*.04,-1.12-i*.13,.17,ink,true);
  const lock=new THREE.Group();stage.add(lock);lock.position.set(.08,-.10,1.04);lock.rotation.set(.06,-.12,.10);
- const body=rounded(lock,1.11,.82,.29,.11,yellow,-.10);
+ rounded(lock,1.11,.82,.29,.11,yellow,-.10);
  const shackle=new THREE.Group();lock.add(shackle);
  const hoop=new THREE.Mesh(new THREE.TorusGeometry(.36,.075,12,32,Math.PI),material(white));hoop.position.set(0,.46,0);shackle.add(hoop);
  box(shackle,.15,.28,.15,-.36,.33,0,white);box(shackle,.15,.28,.15,.36,.33,0,white);
@@ -53,16 +73,47 @@ export function createInstagramScene(cover,signal,onLost){
  [[-.21,.21,yellow],[.21,.21,red],[-.21,-.21,ink],[.21,-.21,yellow]].forEach(([x,y,c])=>box(tiles,.33,.33,.05,x,y,.09,c,true));
  const check1=box(tiles,.13,.046,.02,.16,-.23,.127,ink,true);check1.rotation.z=-.7;
  const check2=box(tiles,.19,.046,.02,.26,-.20,.127,ink,true);check2.rotation.z=.8;
- const motion={float:0,tiltX:0,tiltY:0,scroll:0};let running=false,disposed=false,raf=0,rendered=0;
- const tl=gsap.timeline({paused:true,repeat:-1,repeatDelay:.5,defaults:{ease:'power2.inOut'}});
- tl.to(phone.position,{y:.17,duration:1.6},0).to(phone.rotation,{y:.13,duration:1.6},0)
-   .to(lock.position,{z:1.42,y:.22,duration:1.2},.15).to(shackle.rotation,{y:.72,duration:.75},.25)
-   .to(profile.position,{x:.36,z:.63,y:1.32,duration:.9},.5).to(profile.scale,{x:.75,y:.75,duration:.9},.5)
-   .to(shackle.rotation,{y:0,duration:.45},1.45).to(lock.position,{z:1.10,y:-.04,duration:.7},1.45)
-   .to(tiles.position,{x:1.70,y:-.83,z:.9,duration:1},1.55).to(tiles.rotation,{z:.12,duration:1},1.55)
-   .to(profile.position,{x:0,z:.2,y:1.12,duration:1.4},2.65).to(profile.scale,{x:1,y:1,duration:1.4},2.65)
-   .to(phone.position,{y:0,duration:1.4},2.65).to(phone.rotation,{y:-.29,duration:1.4},2.65)
-   .to(lock.position,{z:1.04,y:-.10,duration:1.4},2.65).to(tiles.position,{x:1.42,y:-1.12,z:.66,duration:1.4},2.65).to(tiles.rotation,{z:-.15,duration:1.4},2.65);
+ let running=false,disposed=false,raf=0,rendered=0;
+ const tl=gsap.timeline({paused:true,repeat:-1,repeatDelay:.55,defaults:{ease:'power2.inOut'}});
+ // 1. Signal loss. 2. Open the lock. 3. Reassemble the recovery tiles.
+ tl.to(phone.position,{x:-.19,y:.13,duration:1.04},0)
+   .to(phone.rotation,{y:.23,z:-.08,duration:1.65,ease:'power3.inOut'},0)
+   .to(halo.rotation,{z:1.93,duration:2.1},0)
+   .to(orbit.rotation,{z:-1.64,duration:2.45},0)
+   .to(glint.position,{x:-2.16,y:.53,duration:1.24},.12)
+   .to(alert.scale,{x:1,y:1,z:1,duration:.64,ease:'back.out(1.45)'},.29)
+   .to(alert.position,{x:-1.83,y:1.17,z:1.04,duration:.95},.30)
+   .to(profile.position,{x:.38,z:.72,y:1.36,duration:.94},.54)
+   .to(profile.scale,{x:.78,y:.78,duration:.94},.54)
+   .to(scanMat,{opacity:.78,duration:.24},.80)
+   .to(scan.position,{y:-.72,duration:1.12,ease:'power1.inOut'},.83)
+   .to(scanMat,{opacity:0,duration:.26},1.73)
+   .to(lock.position,{z:1.58,y:.27,duration:1.1},.74)
+   .to(lock.rotation,{y:-.31,z:-.07,duration:.78},1.02)
+   .to(shackle.rotation,{y:.87,z:-.17,duration:.82},1.16)
+   .to(shackle.position,{y:.10,x:.072,duration:.7},1.22)
+   .to(shadowMat,{opacity:.19,duration:.7},1.10)
+   .to(tiles.position,{x:1.85,y:-.54,z:1.23,duration:1.02,ease:'back.out(1.2)'},1.75)
+   .to(tiles.rotation,{z:.23,y:-.29,duration:1},1.75)
+   .to(haloMat,{opacity:.25,duration:.72},2.12)
+   .to(alert.scale,{x:.05,y:.05,z:.05,duration:.55},2.58)
+   .to(shackle.rotation,{y:0,z:0,duration:.7},2.8)
+   .to(shackle.position,{y:0,x:0,duration:.7},2.8)
+   .to(profile.position,{x:0,z:.2,y:1.12,duration:1.18},2.94)
+   .to(profile.scale,{x:1,y:1,duration:1.18},2.94)
+   .to(phone.position,{x:0,y:0,duration:1.64},2.95)
+   .to(phone.rotation,{y:-.34,z:-.16,duration:1.64},2.95)
+   .to(lock.position,{z:1.04,y:-.10,duration:1.45},3.12)
+   .to(lock.rotation,{y:-.12,z:.10,duration:1.45},3.12)
+   .to(tiles.position,{x:1.42,y:-1.12,z:.66,duration:1.60},3.08)
+   .to(tiles.rotation,{z:-.15,y:0,duration:1.60},3.08)
+   .to(halo.rotation,{z:.62,duration:1.68},3)
+   .to(orbit.rotation,{z:-1.24,duration:1.68},3)
+   .to(glint.position,{x:-1.69,y:1.42,duration:1.68},3)
+   .to(haloMat,{opacity:.72,duration:1.65},3.03)
+   .to(shadowMat,{opacity:.13,duration:1.45},3.20)
+   .set(alert.position,{x:-1.53,y:.81,z:.82},4.70)
+   .set(scan.position,{y:.64},4.70);
  // Separate input-driven layer; no page scroll interception.
  let targetX=0,targetY=0;
  const area=cover.closest('[data-living-art]');
@@ -74,7 +125,7 @@ export function createInstagramScene(cover,signal,onLost){
  function tick(){if(!running||disposed)return;const b=area.getBoundingClientRect();const scroll=Math.max(-1,Math.min(1,(b.top+b.height/2-innerHeight/2)/Math.max(1,innerHeight/2)));stage.rotation.x+=(targetX+scroll*.065-stage.rotation.x)*.075;stage.rotation.y+=(targetY-stage.rotation.y)*.075;stage.position.y+=(scroll*.18-stage.position.y)*.075;draw();raf=requestAnimationFrame(tick)}
  function setPlaying(value){if(disposed||running===value)return;running=value;cover.dataset.playing=String(value);if(value){tl.play();raf=requestAnimationFrame(tick)}else{tl.pause();cancelAnimationFrame(raf);draw()}}
  const ro='ResizeObserver'in window?new ResizeObserver(resize):null;
- function dispose(){if(disposed)return;disposed=true;running=false;cancelAnimationFrame(raf);tl.kill();ro?.disconnect();window.removeEventListener('resize',resize);area.removeEventListener('pointermove',onPointer);area.removeEventListener('pointerleave',reset);canvas.removeEventListener('webglcontextlost',lost);scene.traverse(o=>o.geometry?.dispose());for(const m of mats.values())m.dispose();shadowMat.dispose();renderer.dispose();canvas.remove();delete cover.dataset.frameReady}
+ function dispose(){if(disposed)return;disposed=true;running=false;cancelAnimationFrame(raf);tl.kill();ro?.disconnect();window.removeEventListener('resize',resize);area.removeEventListener('pointermove',onPointer);area.removeEventListener('pointerleave',reset);canvas.removeEventListener('webglcontextlost',lost);scene.traverse(o=>o.geometry?.dispose());for(const m of mats.values())m.dispose();shadowMat.dispose();fineLine.dispose();haloMat.dispose();scanMat.dispose();renderer.dispose();canvas.remove();delete cover.dataset.frameReady}
  function lost(e){e.preventDefault();dispose();onLost()}
  canvas.addEventListener('webglcontextlost',lost);host.append(canvas);ro?.observe(host);window.addEventListener('resize',resize,{passive:true});resize();
  return {setPlaying,dispose};

@@ -23,3 +23,21 @@
 .jj .jj-read span svg,.jj .jj-arrow svg,.jj .jj-outro a span svg,.ja .ja-related-arrow svg,.ja .ja-gallery-link span svg,.ja .ja-inline-arrow svg{width:22px;height:22px;display:block;flex:none}
 .ja-inline-arrow{display:inline-flex;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){[data-living-art]>.lc-surface{visibility:hidden!important}[data-living-art]>img{opacity:1!important}.lc-surface *{animation:none!important;transition:none!important}}
+
+/* Backplate for the 3D projection; the light travels without moving the layout. */
+.lc-surface[data-renderer="three"]::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 42% 60%,#ffe490 0%,transparent 65%),
+    linear-gradient(147deg,#252521 0 23%,#f5bd13 23% 86%,#252521 86% 100%);
+}
+.lc-surface[data-renderer="three"] .lc-canvas{position:relative}
+[data-living-art] :is(.lc-alert-layer,.lc-orbit-layer){transform-box:fill-box;transform-origin:center}
+.lc-surface[data-renderer="vector"] .lc-alert-layer{opacity:0}
+.lc-surface[data-renderer="vector"][data-playing="true"] .lc-alert-layer{animation:lc-alert 6s ease-in-out infinite}
+.lc-surface[data-renderer="vector"][data-playing="true"] .lc-orbit-layer{animation:lc-orbit 6s ease-in-out infinite}
+@keyframes lc-alert{
+ 0%,9%,100%{opacity:0;translate:0 10px;scale:.67}
+ 23%,43%{opacity:1;translate:-13px -13px;scale:1}
+ 62%,98%{opacity:0;translate:-10px -8px;scale:.84}
+}
+@keyframes lc-orbit{0%,100%{rotate:-2deg}50%{rotate:6deg}}
