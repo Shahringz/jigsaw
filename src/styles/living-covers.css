@@ -13,11 +13,16 @@
 .lc-canvas canvas{display:block;width:100%;height:100%}
 [data-living-art] .lc-phone-layer,[data-living-art] .lc-lock-layer,[data-living-art] .lc-profile-layer,[data-living-art] .lc-backup-layer{transform-box:fill-box;transform-origin:center}
 .lc-surface[data-renderer="vector"][data-playing="true"] .lc-phone-layer{animation:lc-phone 6s ease-in-out infinite}
-.lc-surface[data-renderer="vector"][data-playing="true"] .lc-lock-layer{animation:lc-lock 6s ease-in-out infinite}
+.lc-surface[data-renderer="vector"][data-playing="true"] .lc-shackle{animation:lc-shackle 6s ease-in-out infinite}
 .lc-surface[data-renderer="vector"][data-playing="true"] .lc-profile-layer{animation:lc-profile 6s ease-in-out infinite}
 .lc-surface[data-renderer="vector"][data-playing="true"] .lc-backup-layer{animation:lc-backup 6s ease-in-out infinite}
 @keyframes lc-phone{0%,100%{translate:0 0}50%{translate:0 -12px}}
-@keyframes lc-lock{0%,100%{translate:0 0;scale:1}40%{translate:0 -16px;scale:1.14}65%{translate:0 0;scale:1}}
+.lc-shackle{transform-box:view-box;transform-origin:-39px -8px}
+@keyframes lc-shackle{
+  0%,21%,67%,100%{translate:0 0;rotate:0deg}
+  27%,60%{translate:0 -9px;rotate:0deg}
+  38%,51%{translate:0 -9px;rotate:-25deg}
+}
 @keyframes lc-profile{0%,100%{opacity:1;translate:0 0}40%,65%{opacity:.2;translate:28px -15px}}
 @keyframes lc-backup{0%,100%{translate:0 0}65%{translate:20px -18px;rotate:5deg}}
 .jj .jj-read span svg,.jj .jj-arrow svg,.jj .jj-outro a span svg,.ja .ja-related-arrow svg,.ja .ja-gallery-link span svg,.ja .ja-inline-arrow svg{width:22px;height:22px;display:block;flex:none}

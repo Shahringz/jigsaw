@@ -1,0 +1,103 @@
+/* Each original cover is its own three-second story. Plain SVG is the resting frame. */
+[data-editorial-scene] .jsn-fx { opacity: 0 }
+[data-editorial-scene] :is(.jsn-output,.jsn-brief-piece,.jsn-brand-mark,.jsn-position-piece,.jsn-impact-ring,.jsn-route-stamp,.jsn-stop,.jsn-play-hook,.jsn-main-heart,.jsn-save,.jsn-share,.jsn-extra-heart,.jsn-home-panel,.jsn-message-receipt) { transform-box: fill-box; transform-origin: center }
+[data-editorial-scene] .jsn-clock-hand { transform-box: view-box; transform-origin: 0 0 }
+[data-editorial-scene] .jsn-target-needle { transform-box: view-box; transform-origin: 0 0 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.jj,.ja)[data-motion="playing"] [data-editorial-scene][data-art-arrived] svg [class*="jsn-"],
+  :is(.jj,.ja)[data-motion="playing"] [data-editorial-scene][data-art-arrived] .jsn-brief-lines > path {
+    animation: var(--jsn-animation, none);
+  }
+  [data-editorial-scene]:is(.jj-offscreen,.ja-offscreen) svg [class*="jsn-"],
+  [data-editorial-scene]:is(.jj-offscreen,.ja-offscreen) .jsn-brief-lines > path {
+    animation-play-state: paused !important;
+  }
+}
+.jsn-brief-color { --jsn-animation: jsn-ink-to-yellow .56s .1s both }
+.jsn-brief-lines > path { --jsn-animation: jsn-type .33s calc(.08s + var(--row, 0) * 55ms) backwards }
+.jsn-brief-lines > path:nth-child(2n) { --row: 2 }
+.jsn-brief-lines > path:nth-child(3n) { --row: 4 }
+.jsn-brief-lines > path:nth-child(4n) { --row: 6 }
+.jsn-brief-links { --jsn-animation: jsn-connect 1.15s .64s both }
+.jsn-brief-piece { --jsn-animation: jsn-join .85s .55s both }
+.jsn-output { --jsn-animation: jsn-arrive .42s 1.36s both }
+.jsn-output-2 { --jsn-animation: jsn-arrive .42s 1.55s both }
+.jsn-output-3 { --jsn-animation: jsn-arrive .42s 1.74s both }
+.jsn-wave { --jsn-animation: jsn-wave 1.18s .18s both }
+.jsn-wave-2 { --jsn-animation: jsn-wave 1.18s .42s both }
+.jsn-wave-3 { --jsn-animation: jsn-flash 1s .59s both }
+.jsn-media-bridge { --jsn-animation: jsn-bridge 1.12s .66s both }
+.jsn-dial-ticks { --jsn-animation: jsn-flash 1.5s .81s both }
+.jsn-target-needle,.jsn-dial { --jsn-animation: jsn-dial 1.16s .94s both }
+.jsn-brand-mark { --jsn-animation: jsn-mark .58s .16s both }
+.jsn-brand-card { --jsn-animation: jsn-mark .66s .6s both }
+.jsn-brand-box { --jsn-animation: jsn-mark .77s 1.05s both }
+.jsn-brand-rule { --jsn-animation: jsn-type .56s .16s backwards }
+.jsn-position-scan { --jsn-animation: jsn-find .94s .16s both; transform-box:view-box; transform-origin:226px 160px }
+.jsn-position-selected { --jsn-animation: jsn-target-found .7s .95s both }
+.jsn-position-piece { --jsn-animation: jsn-arrive .54s 1.16s both }
+.jsn-position-check { --jsn-animation: jsn-draw .55s 1.56s both }
+.jsn-arrow-strike { --jsn-animation: jsn-strike .72s .24s both }
+.jsn-impact-ring { --jsn-animation: jsn-impact .66s .94s both }
+.jsn-aim-check { --jsn-animation: jsn-draw .55s 1.08s both }
+.jsn-route { --jsn-animation: jsn-route 2.64s linear both }
+.jsn-customer-token { --jsn-animation: jsn-travel 2.86s linear both }
+.jsn-stop-1 { --jsn-animation: jsn-station .58s .28s both }
+.jsn-stop-2 { --jsn-animation: jsn-station .58s 1.2s both }
+.jsn-stop-3 { --jsn-animation: jsn-station .58s 2.16s both }
+.jsn-route-stamp { --jsn-animation: jsn-arrive .52s 2.4s both }
+.jsn-playhead { --jsn-animation: jsn-film-frames 3s steps(1,end) both }
+.jsn-clock-hand { --jsn-animation: jsn-countdown 3s steps(3,end) both }
+.jsn-film-run { --jsn-animation: jsn-progress 3s linear both }
+.jsn-play-hook { --jsn-animation: jsn-mark .45s .08s both }
+.jsn-main-heart { --jsn-animation: jsn-pop .65s .13s both }
+.jsn-extra-1 { --jsn-animation: jsn-hearts 1.03s .28s both }
+.jsn-extra-2 { --jsn-animation: jsn-hearts 1.03s .45s both }
+.jsn-extra-3 { --jsn-animation: jsn-hearts 1.03s .63s both }
+.jsn-save { --jsn-animation: jsn-mark .56s .88s both }
+.jsn-share { --jsn-animation: jsn-mark .56s 1.12s both }
+.jsn-chart { --jsn-animation: jsn-draw 1.12s 1.2s both }
+.jsn-paper-plane { --jsn-animation: jsn-send .88s .18s both }
+.jsn-message-line { --jsn-animation: jsn-connect 1.12s .36s both }
+.jsn-home-panel { --jsn-animation: jsn-ink-to-yellow .65s .82s both }
+.jsn-message-receipt { --jsn-animation: jsn-arrive .62s 1.25s both }
+
+/* All transforms are on component parts, never on a card's visual bounds. */
+@keyframes jsn-ink-to-yellow { from { fill:#f1efe8 } 52%,to { fill:#f5bd13 } }
+@keyframes jsn-type { from { opacity:0; transform:translateX(-7px) } }
+@keyframes jsn-connect { from { opacity:.14; stroke-dashoffset:40 } 75%,to { opacity:1; stroke-dashoffset:0 } }
+@keyframes jsn-join { 0% { opacity:0; translate:-40px -17px; scale:.86 } 62% { opacity:1; translate:5px 0; scale:1.04 } to { translate:0 0; scale:1 } }
+@keyframes jsn-arrive { 0% { opacity:.1; translate:0 12px; scale:.88 } 72% { opacity:1; translate:0 -3px; scale:1.03 } to { opacity:1; translate:0 0; scale:1 } }
+@keyframes jsn-wave { 0% { opacity:0; stroke-dasharray:0 1 } 58% { opacity:1; stroke-dasharray:1 1 } to { opacity:1; stroke-dasharray:1 1 } }
+@keyframes jsn-flash { 0%,to { opacity:0 } 36%,60% { opacity:1 } }
+@keyframes jsn-bridge { 0% { opacity:.55; translate:-20px 0 } 70% { translate:15px 0 } to { opacity:1; translate:0 0 } }
+@keyframes jsn-dial { from { rotate:-134deg } 80% { rotate:8deg } to { rotate:0deg } }
+@keyframes jsn-mark { 0% { opacity:.2; scale:.65 } 64% { opacity:1; scale:1.14 } to { opacity:1; scale:1 } }
+@keyframes jsn-find { 0% { rotate:-116deg; opacity:.2 } 82% { rotate:7deg; opacity:1 } to { rotate:0deg; opacity:1 } }
+@keyframes jsn-target-found { 0%,to { fill:#fff } 45%,70% { fill:#f5bd13 } }
+@keyframes jsn-draw { from { stroke-dasharray:0 1 } to { stroke-dasharray:1 1 } }
+@keyframes jsn-strike {
+  0%,25% { translate:95px -62px; opacity:0 }
+  60% { opacity:1 }
+  90% { translate:-5px 3px }
+  to { translate:0 0; opacity:1 }
+}
+@keyframes jsn-impact { 0% { opacity:1; scale:.33 } to { opacity:0; scale:2.55 } }
+@keyframes jsn-route { from { stroke-dashoffset:82 } to { stroke-dashoffset:0 } }
+@keyframes jsn-travel {
+  0% { transform:translate(24px,278px); opacity:0 }
+  11%,19% { transform:translate(87px,149px); opacity:1 }
+  40% { transform:translate(177px,119px); opacity:1 }
+  50%,56% { transform:translate(274px,198px); opacity:1 }
+  66% { transform:translate(399px,251px); opacity:1 }
+  78%,85% { transform:translate(484px,227px); opacity:1 }
+  to { transform:translate(525px,212px); opacity:0 }
+}
+@keyframes jsn-station { 0%,to { fill:#f5bd13 } 40% { fill:#ae373a; scale:1.08 } }
+@keyframes jsn-film-frames { 0% { translate:0 0 } 33.333% { translate:172px 0 } 66.667%,to { translate:344px 0 } }
+@keyframes jsn-countdown { from { rotate:0deg } to { rotate:180deg } }
+@keyframes jsn-progress { 0% { opacity:1; stroke-dasharray:0 1 } 96% { opacity:1; stroke-dasharray:1 1 } to { opacity:0; stroke-dasharray:1 1 } }
+@keyframes jsn-pop { 0%,to { scale:1 } 41% { scale:1.25 } 75% { scale:.94 } }
+@keyframes jsn-hearts { 0% { translate:0 16px; opacity:0; scale:.2 } 36% { opacity:1; scale:1.15 } 67% { opacity:1 } to { translate:12px -55px; opacity:0; scale:.8 } }
+@keyframes jsn-send { 0%,to { translate:0 0; opacity:1 } 58% { translate:31px -27px; opacity:.48 } 61% { translate:-12px 9px; opacity:0 } }

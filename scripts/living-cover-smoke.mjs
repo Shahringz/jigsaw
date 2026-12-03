@@ -31,8 +31,8 @@ for(const [engine,launcher] of engines){
       }else if(mode==='fallback'){
        await page.waitForFunction(()=>document.querySelector('[data-living-cover]').dataset.renderer==='vector');
        check(await cover.locator('canvas').count()===0,'unexpected GPU canvas');
-       const lock=cover.locator('.lc-lock-layer'),profile=cover.locator('.lc-profile-layer');
-       check(await lock.evaluate(e=>getComputedStyle(e).animationName)==='lc-lock','lock animation missing');
+       const lock=cover.locator('.lc-shackle'),profile=cover.locator('.lc-profile-layer');
+       check(await lock.evaluate(e=>getComputedStyle(e).animationName)==='lc-shackle','hinged shackle animation missing');
        check(await profile.evaluate(e=>getComputedStyle(e).animationName)==='lc-profile','profile animation missing');
        if(route==='fa/blog/')await area.screenshot({path:'journal-screenshots/living-cover-fallback-'+engine+'.png'});
       }
