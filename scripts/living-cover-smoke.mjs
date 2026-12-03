@@ -39,6 +39,13 @@ for(const [engine,launcher] of engines){
       const button=page.locator('[data-jj-motion],[data-article-motion]');await button.click();
       await page.waitForFunction(()=>document.querySelector('[data-living-cover]').dataset.playing==='false');
       check(await button.getAttribute('aria-pressed')==='true','pause state');
+      if(mode==='fallback'){
+       const shackle=cover.locator('.lc-shackle');
+       const held=await shackle.evaluate(e=>({time:e.getAnimations()[0]?.currentTime,state:getComputedStyle(e).animationPlayState}));
+       check(held.state==='paused'&&Number.isFinite(held.time),'fallback pause removed the current lock pose');
+       await page.waitForTimeout(100);
+       check(await shackle.evaluate(e=>e.getAnimations()[0]?.currentTime)===held.time,'fallback lock moved while paused');
+      }
       await button.click();
       await area.scrollIntoViewIfNeeded();
       await page.waitForFunction(()=>document.querySelector('[data-living-cover]').dataset.playing==='true');
