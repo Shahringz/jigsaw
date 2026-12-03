@@ -27,14 +27,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: |
-          npm ci
-          npm install --no-save --package-lock=false lighthouse@12 playwright@1.56.1
-          npx playwright install --with-deps chromium
+      - name: Install only Lighthouse and Chromium tools
+        shell: bash
+        env:
+          NPM_CONFIG_FETCH_RETRIES: "3"
+          NPM_CONFIG_FETCH_RETRY_MINTIMEOUT: "2000"
+          NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT: "15000"
+          NPM_CONFIG_FETCH_TIMEOUT: "90000"
+        run: |
+          tool_dir="$RUNNER_TEMP/jigsaw-lighthouse"
+          mkdir -p "$tool_dir"
+          # The live audit does not build Astro; don't install the site dependencies.
+          npm install --prefix "$tool_dir" --no-save --package-lock=false --no-audit --no-fund lighthouse@12.8.2 chrome-launcher@1.2.1 playwright@1.56.1
+          "$tool_dir/node_modules/.bin/playwright" install --with-deps chromium
+          cp scripts/lighthouse-seo.mjs "$tool_dir/"
       - name: Measure each canonical page (minimum SEO 95)
         env:
           AUDIT_LOCALE: ${{ matrix.lang }}
-        run: node scripts/lighthouse-seo.mjs
+        run: node "$RUNNER_TEMP/jigsaw-lighthouse/lighthouse-seo.mjs"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

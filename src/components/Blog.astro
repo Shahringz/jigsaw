@@ -36,7 +36,7 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
         <div class="jj-intro"><p>{tr('از طراحی و استراتژی تا هوش مصنوعی؛ تجربه‌ها و تحلیل‌هایی که به کار برندها میاد.','Design, strategy and AI. Real studio perspectives and practical ideas for brands.','من التصميم والاستراتيجية إلى الذكاء الاصطناعي؛ تجارب وأفكار عملية تفيد العلامات التجارية.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
       </div>
       {featured && <div class="jj-feature">
-        <a data-astro-reload class="jj-feature-link" href={href(featured.id)}>
+        <a data-astro-reload data-astro-prefetch="false" class="jj-feature-link" href={href(featured.id)}>
           <div class="jj-feature-stage">
             <div class="jj-feature-label"><span><i></i>{tr('انتخاب استودیو','THE STUDIO PICK','اختيار الاستوديو')}</span></div>
             <JournalArt kind={featured.data.category} slug={featured.id.split('/')[1]} image={featured.data.image} alt={featured.data.imageAlt} eager={true}/>
@@ -58,7 +58,7 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
     </div>
     <div class="jj-grid" data-jj-grid>
       {posts.map((post,n)=><article class="jj-card" data-box-text-reveal data-box-beat={n%3} data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
-        <a data-astro-reload href={href(post.id)}><JournalArt kind={post.data.category} slug={post.id.split('/')[1]} image={post.data.image} alt={post.data.imageAlt}/>
+        <a data-astro-reload data-astro-prefetch="false" href={href(post.id)}><JournalArt kind={post.data.category} slug={post.id.split('/')[1]} image={post.data.image} alt={post.data.imageAlt}/>
           <div class="jj-card-meta"><span>{blogCategories[post.data.category][i]}</span><span dir="ltr">{num(String(n+1).padStart(2,'0'))}</span></div>
           <h3 data-box-line="title"><span>{post.data.title}</span></h3><p data-box-line="lead"><span>{post.data.description}</span></p>
           <div class="jj-card-foot"><time datetime={post.data.date.toISOString().slice(0,10)}>{displayDate(post.data.date,lang)}</time><span class="jj-read-time">{minuteLabel(readTime(post.body))}</span><span class="jj-arrow" aria-hidden="true">↗</span></div>
