@@ -324,7 +324,7 @@ export function StudioContent({
                 {id:"team",title:tr("همکاری با تیم جیگزا","Join our team","انضموا إلى فريقنا"),text:tr("جای آدم‌های خلاق کنار ما خالیه.","Creative minds are always welcome.","نحب نتعرّف على المبدعين."),href:"#contact-form"},
                 {id:"partner",title:tr("پیشنهاد شراکت","Become a partner","اقترحوا شراكة"),text:tr("ببینیم چه چیز جالبی می‌تونیم با هم بسازیم.","Let’s build something great together.","خلّونا نشوف إيش نقدر ننجز مع بعض."),href:"#contact-form"}
               ].map((item,n)=>{
-                const inside=<><span className="connection-route-index locale-number" dir="ltr">{num(String(n + 1).padStart(2,"0"))}</span><span className={"connection-route-art route-"+item.id} aria-hidden="true"><i/><b/></span><div><h3 lang={item.id==="whatsapp"?"en":language} dir={item.id==="whatsapp"?"ltr":undefined}>{item.title}</h3><p><EditorialText language={language} text={item.text}/></p></div><span className="connection-route-tail">{item.href?"↗":tr("به‌زودی","Coming soon","قريباً")}</span></>;
+                const inside=<><span className="connection-route-index locale-number" dir="ltr">{num(String(n + 1).padStart(2,"0"))}</span><span className={"connection-route-art route-"+item.id} aria-hidden="true"><i/><b/></span><div data-box-text-reveal data-box-beat={n%2}><h3 data-box-line="title" lang={item.id==="whatsapp"?"en":language} dir={item.id==="whatsapp"?"ltr":undefined}><span>{item.title}</span></h3><p data-box-line="lead"><span><EditorialText language={language} text={item.text}/></span></p></div><span className="connection-route-tail">{item.href?"↗":tr("به‌زودی","Coming soon","قريباً")}</span></>;
                 const className="connection-route connection-route-"+item.id;
                 return item.href?<a key={item.id} className={className} href={item.href} data-open-quiz={item.id==="partner"?"partnership":item.id==="team"?"careers":""} data-contact-reveal>{inside}</a>:<div key={item.id} className={className+" is-pending"} data-contact-reveal>{inside}</div>;
               })}
@@ -336,10 +336,10 @@ export function StudioContent({
               <h2 id="connection-form-title" data-section-heading-reveal><span>{tr("از ایده‌تون بگید.","Tell us your story.","حدّثونا عن فكرتكم.")}</span></h2>
               <p><EditorialText language={language} text={tr("لازم نیست همه‌چیز از قبل مشخص باشه. از همون جایی که هستید شروع کنیم.","You don’t need to have it all figured out. Let’s start where you are.","مو لازم تكون كل التفاصيل جاهزة. نبدأ من الفكرة اللي عندكم.")}/></p>
             </div>
-            <div className="connection-brief-card" data-contact-reveal>
+            <div className="connection-brief-card" data-contact-reveal data-box-text-reveal>
               <span className="connection-brief-number locale-number" dir="ltr">{num("01 — 03")}</span>
-              <h3>{tr("سه قدم تا آشنایی.","Three steps to break the ice.","ثلاث خطوات ونتعارف.")}</h3>
-              <p><EditorialText language={language} text={tr("اول ببینیم چه کمکی ازمون برمیاد، بعد بیشتر با هم آشنا بشیم.","Tell us what you need, a bit about yourself and what you have in mind.","قولوا لنا كيف نقدر نساعدكم، وعرّفونا عليكم وعلى فكرتكم.")}/></p>
+              <h3 data-box-line="title"><span>{tr("سه قدم تا آشنایی.","Three steps to break the ice.","ثلاث خطوات ونتعارف.")}</span></h3>
+              <p data-box-line="lead"><span><EditorialText language={language} text={tr("اول ببینیم چه کمکی ازمون برمیاد، بعد بیشتر با هم آشنا بشیم.","Tell us what you need, a bit about yourself and what you have in mind.","قولوا لنا كيف نقدر نساعدكم، وعرّفونا عليكم وعلى فكرتكم.")}/></span></p>
               <a className="connection-primary" href="#contact-form" data-open-quiz="">{tr("بزن بریم!","Let’s get started!","يلا نبدأ!")} <span aria-hidden="true">↗</span></a>
               <p className="connection-brief-note"><EditorialText language={language} text={tr("نسخه آزمایشی: پاسخ‌ها فقط به‌صورت فایل دانلود می‌شن و هنوز برای جیگزا ارسال نمی‌شن.","Preview: responses can be downloaded, but are not yet sent to JIGSAW.","نسخة تجريبية: يمكن تنزيل الإجابات، ولا تُرسل إلى جيغسو بعد.")}/></p>
               <noscript>{tr("برای باز کردن پرسش‌نامه، جاوااسکریپت را فعال کنید.","Enable JavaScript to open the questionnaire.","فعّلوا جافاسكريبت لفتح الاستبيان.")}</noscript>
