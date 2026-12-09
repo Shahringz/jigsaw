@@ -124,6 +124,7 @@ export function SiteHeader({ language, page, alternates }: HeaderProps) {
               >
                 <span />
                 <span />
+                <span />
               </summary>
               {navigation("dropdown")}
             </details>
