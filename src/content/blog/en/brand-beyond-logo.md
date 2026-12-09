@@ -9,18 +9,16 @@ modified: 2026-12-09
 
 Put a social post, a page from your site and a piece of packaging side by side. Cover the logo. Do they still look and sound like the same brand? Look for the colours, shapes and turns of phrase a customer might remember.
 
-## The no-logo test
+## Review the work as a team first
 
-Take three pieces of your brand: a social post, a web page and some packaging or a brochure. Cover the logo. Do they still feel like they belong together? If not, identify the details that are pulling in different directions.
+Once the logos are covered, mark what recurs across the three pieces. Packaging might have a steady voice while the feed looks like a different business every week. Work out what is missing: the photography, the way headlines sound, or where the product name appears. A palette change alone doesn’t tell you the answer.
 
-## Build a small system
+## Give the team rules, not a single template
 
-Choose two type weights, a core palette and spacing rules. Use them to make several different compositions. The goal is not sameness; it is a family resemblance.
+Imagine a tea brand that uses natural light, paper backdrops and plain descriptions of flavour. Keep those cues while changing the crop, layout and subject. Try a product announcement and a brewing guide. The two can look like they come from the same studio without looking like duplicates.
 
-## Research perspective
+## Ask customers what gave it away
 
-IPA’s trust-building analysis also considers distinctive brand assets. The no-logo exercise is a qualitative diagnostic; use appropriately designed audience research before drawing conclusions about actual recognition.
+Show a few people from your actual audience an unbranded example alongside other work. Ask which they recognise and why, without naming the cues you expect. Use their answers to decide what to test next, not to estimate recognition across the whole market.
 
-## References & further reading
-
-- [IPA — Trust-building advertising delivers stronger business growth](https://pre.ipa.co.uk/news/trust-building-advertising-works/)
+Further reading: [Jenni Romaniuk on distinctive brand assets](https://ebims.emdev.au/brands-of-distinction/) explains why a cue needs to be both recognisable and associated with your brand rather than a competitor.
