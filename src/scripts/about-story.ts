@@ -11,7 +11,7 @@ function init(){
   const method=get('.ab-method'), crew=get('.ab-crew');
   const line=[...root.querySelectorAll<SVGPathElement>('.ab-line')];
   const seam=root.querySelector<SVGPathElement>('.ab-seam path')!;
-  const pieces=[...root.querySelectorAll<SVGGElement>('.ab-art g')];
+  const pieces=[...root.querySelectorAll<SVGGElement>('.ab-piece-back,.ab-piece-front')];
   const cards=[...root.querySelectorAll<HTMLElement>('.ab-steps li')];
   const portraits=[...root.querySelectorAll<HTMLElement>('.ab-slot')];
   const copies=[get('.ab-intro .ab-copy'),get('.ab-method .ab-copy'),get('.ab-crew .ab-copy')];

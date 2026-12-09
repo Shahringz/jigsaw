@@ -1,5 +1,6 @@
 ---
 import data from '../data/copy.json';
+import { studioPuzzlePath } from '../data/studio-shapes';
 import { languages, pageHref, translator, type Locale } from '../i18n';
 import '../styles/about-story.css';
 const {lang}=Astro.props as {lang:Locale};
@@ -25,12 +26,18 @@ const portrait=T('جای عکس','Photo to come','الصورة قريباً');
         <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[0]} /><path class="ab-line" pathLength="1" d={paths[0]} /></svg>
         <div class="ab-art" aria-hidden="true">
           <svg viewBox="0 0 520 355">
-            <defs><linearGradient id="ab-gold" x2=".95" y2="1"><stop stop-color="#ffe787"/><stop offset="1" stop-color="#f9ad0b"/></linearGradient><pattern id="ab-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#222218" /></pattern></defs>
-            <circle cx="265" cy="178" r="142" fill="none" stroke="#f4cb55" stroke-dasharray="2 7" opacity=".62"/>
-            <circle cx="265" cy="178" r="117" fill="none" stroke="#f4cb55" opacity=".24"/>
-            <g class="ab-piece-back"><path d="M37 67h68c-6-18 6-33 24-33 17 0 31 16 24 33h73v62c-18-6-34 7-34 24s16 31 34 24v64h-68c6-18-7-33-24-33s-30 15-24 33H37v-64c-18 6-34-7-34-24s16-30 34-24Z" transform="translate(134 54) rotate(13 114 130)" fill="url(#ab-dots)" stroke="#ffdf82" stroke-width="1"/></g>
-            <g class="ab-piece-front"><path d="M37 67h68c-6-18 6-33 24-33 17 0 31 16 24 33h73v62c-18-6-34 7-34 24s16 31 34 24v64h-68c6-18-7-33-24-33s-30 15-24 33H37v-64c-18 6-34-7-34-24s16-30 34-24Z" transform="translate(150 39) rotate(-13 114 130)" fill="url(#ab-gold)" stroke="#fff1aa" stroke-width="2"/></g>
-            <path d="M53 230h63m-31-31v62M405 81h47m-24-23v46" fill="none" stroke="#ffdb6f" opacity=".75"/>
+            <defs><pattern id="ab-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22221f" /></pattern></defs>
+            <path d="M0 245 520 88v45L0 290z" fill="#fff1b6" opacity=".66"/>
+            <g opacity=".44" stroke="#22221f" fill="none">
+              <circle cx="265" cy="178" r="137" stroke-dasharray="1 9" stroke-width="2"/>
+              <path d="M233 41h64M233 315h64M125 147v62m279-62v62"/>
+            </g>
+            <g class="ab-piece-back"><path d={studioPuzzlePath} transform="translate(134 54) rotate(13 114 130)" fill="url(#ab-dots)" stroke="#22221f" stroke-width="1.5"/></g>
+            <g class="ab-piece-front"><path d={studioPuzzlePath} transform="translate(154 38) rotate(-13 114 130)" fill="#22221f" stroke="#22221f" stroke-width="1.5"/>
+              <path d="M209 166h115m-115 20h60" stroke="#f5bd13" stroke-width="1.3" opacity=".7"/>
+              <circle cx="209" cy="166" r="3" fill="#fff3ba"/>
+            </g>
+            <path d="M54 81v-21h21M465 60h-21m21 0v21M54 274v21h21m390-21v21h-21" fill="none" stroke="#22221f" opacity=".65"/>
           </svg>
         </div>
         <span class="ab-scroll">{T('به پایین اسکرول کن','Scroll to see how we work','كمّل لتشوف كيف نشتغل')}</span>
@@ -59,6 +66,7 @@ const portrait=T('جای عکس','Photo to come','الصورة قريباً');
     </div>
   </div>
   <div class="ab-end">
+    <h2>{T('با هم چی می‌تونیم بسازیم؟','What could we build together?','إيش نقدر نبني مع بعض؟')}</h2>
     <p>{data.about[2].body[i]}</p>
     <p>{T('با کسب‌وکارهای ایران، عمان و امارات همکاری می‌کنیم.','We work with businesses in Iran, Oman and the UAE.','نتعاون مع شركات في إيران وعُمان والإمارات.')}</p>
     <div><a class="button" href={pageHref(lang,'process')}>{T('ببینید چطور با هم کار می‌کنیم','See how we work','شوفوا كيف نشتغل معكم')}</a></div>
