@@ -1,3 +1,5 @@
+import { studioPuzzleCommands } from '../data/studio-shapes';
+
 type Three = typeof import('three');
 type Destination = 'sbc' | 'namshiran' | 'tethonic';
 
@@ -52,13 +54,17 @@ function makeScene(T: Three, host: HTMLElement) {
   });
 
   const puzzle=new T.Shape();
-  puzzle.moveTo(-.64,-.51);puzzle.lineTo(-.23,-.51);
-  puzzle.bezierCurveTo(-.3,-.24,.23,-.24,.18,-.51);puzzle.lineTo(.65,-.51);puzzle.lineTo(.65,-.16);
-  puzzle.bezierCurveTo(.96,-.24,.96,.25,.65,.16);puzzle.lineTo(.65,.52);puzzle.lineTo(.18,.52);
-  puzzle.bezierCurveTo(.26,.86,-.27,.85,-.22,.52);puzzle.lineTo(-.64,.52);puzzle.lineTo(-.64,.17);
-  puzzle.bezierCurveTo(-.3,.24,-.31,-.23,-.64,-.16);puzzle.closePath();
+  const x = (n:number)=>(n-114)/151;
+  const y = (n:number)=>(139-n)/151;
+  for(const [op,...raw] of studioPuzzleCommands){
+    const c=raw as number[];
+    if(op==='M')puzzle.moveTo(x(c[0]),y(c[1]));
+    if(op==='L')puzzle.lineTo(x(c[0]),y(c[1]));
+    if(op==='C')puzzle.bezierCurveTo(x(c[0]),y(c[1]),x(c[2]),y(c[3]),x(c[4]),y(c[5]));
+    if(op==='Z')puzzle.closePath();
+  }
   const block=new T.Mesh(new T.ExtrudeGeometry(puzzle,{depth:.26,bevelEnabled:true,bevelThickness:.038,bevelSize:.038,bevelSegments:4,steps:1,curveSegments:18}),[
-    new T.MeshStandardMaterial({color:0xfcc530,metalness:.24,roughness:.35,emissive:0xffbd20,emissiveIntensity:.13}),
+    new T.MeshStandardMaterial({color:0xffcc31,metalness:.24,roughness:.35,emissive:0xffbd20,emissiveIntensity:.13}),
     new T.MeshStandardMaterial({color:0x9d5416,metalness:.43,roughness:.4}),
   ]);
   const globe=new T.Group();
@@ -74,12 +80,12 @@ function makeScene(T: Three, host: HTMLElement) {
       const height=2*(camera.position.z-z)*Math.tan(camera.fov*Math.PI/360);
       return new T.Vector3((px-.5)*height*camera.aspect,(.5-py)*height,z);
     };
-    const curve=new T.QuadraticBezierCurve3(position(.5,.5,-.35),position(cx,cy,.65),position(x,y,.2));
+    const curve=new T.CubicBezierCurve3(position(.5,.5,-.35),position(.5+(x-.5)*.49,.5-(y-.5)*.27,.1),position(cx,cy+(y-.5)*.42,.65),position(x,y,.2));
     const tube=(width:number,color:number,opacity:number)=>new T.Mesh(
       new T.TubeGeometry(curve,48,width,6,false),new T.MeshBasicMaterial({color,opacity,transparent:true,depthWrite:false})
     );
     const inactive=tube(.011,0xaf8a51,.27);
-    const lit=tube(.021,0xffc42d,.96);
+    const lit=tube(.021,0xffcc31,.96);
     const halo=tube(.05,0xffbd3a,.15);
     const bead=new T.Mesh(new T.SphereGeometry(.052,14,9),new T.MeshBasicMaterial({color:0xfff0b4}));
     const endpoint=new T.Mesh(new T.SphereGeometry(.05,15,10),new T.MeshBasicMaterial({color:0x9b8052}));

@@ -1,5 +1,6 @@
 ---
 import data from '../data/copy.json';
+import { studioPuzzlePath } from '../data/studio-shapes';
 import { languages, pageHref, translator, type Locale } from '../i18n';
 import '../styles/about-story.css';
 const {lang}=Astro.props as {lang:Locale};
@@ -28,8 +29,8 @@ const portrait=T('جای عکس','Photo to come','الصورة قريباً');
             <defs><linearGradient id="ab-gold" x2=".95" y2="1"><stop stop-color="#ffe787"/><stop offset="1" stop-color="#f9ad0b"/></linearGradient><pattern id="ab-dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#222218" /></pattern></defs>
             <circle cx="265" cy="178" r="142" fill="none" stroke="#f4cb55" stroke-dasharray="2 7" opacity=".62"/>
             <circle cx="265" cy="178" r="117" fill="none" stroke="#f4cb55" opacity=".24"/>
-            <g class="ab-piece-back"><path d="M37 67h68c-6-18 6-33 24-33 17 0 31 16 24 33h73v62c-18-6-34 7-34 24s16 31 34 24v64h-68c6-18-7-33-24-33s-30 15-24 33H37v-64c-18 6-34-7-34-24s16-30 34-24Z" transform="translate(134 54) rotate(13 114 130)" fill="url(#ab-dots)" stroke="#ffdf82" stroke-width="1"/></g>
-            <g class="ab-piece-front"><path d="M37 67h68c-6-18 6-33 24-33 17 0 31 16 24 33h73v62c-18-6-34 7-34 24s16 31 34 24v64h-68c6-18-7-33-24-33s-30 15-24 33H37v-64c-18 6-34-7-34-24s16-30 34-24Z" transform="translate(150 39) rotate(-13 114 130)" fill="url(#ab-gold)" stroke="#fff1aa" stroke-width="2"/></g>
+            <g class="ab-piece-back"><path d={studioPuzzlePath} transform="translate(134 54) rotate(13 114 130)" fill="url(#ab-dots)" stroke="#ffdf82" stroke-width="1"/></g>
+            <g class="ab-piece-front"><path d={studioPuzzlePath} transform="translate(150 39) rotate(-13 114 130)" fill="url(#ab-gold)" stroke="#fff1aa" stroke-width="2"/></g>
             <path d="M53 230h63m-31-31v62M405 81h47m-24-23v46" fill="none" stroke="#ffdb6f" opacity=".75"/>
           </svg>
         </div>

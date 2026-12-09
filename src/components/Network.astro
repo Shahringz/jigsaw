@@ -1,4 +1,5 @@
 ---
+import { studioPuzzlePath } from '../data/studio-shapes';
 import { EditorialText } from "./EditorialText";
 import { assetHref, pageHref, networkSections, languages, translator, type Locale } from '../i18n';
 interface Props { lang: Locale; profile: boolean; }
@@ -42,7 +43,7 @@ const options=[
         <div class="nt-scene" data-nt-scene>
       <svg viewBox="0 0 620 545" preserveAspectRatio="none" aria-hidden="true">
         <defs>
-          <linearGradient id="nt-glint" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff5a2"/><stop offset=".42" stop-color="#ffce2d"/><stop offset="1" stop-color="#cf6d09"/></linearGradient>
+          <linearGradient id="nt-glint" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#ffe787"/><stop offset=".60" stop-color="#ffcc31"/><stop offset="1" stop-color="#f9ad0b"/></linearGradient>
           <radialGradient id="nt-halo"><stop stop-color="#e7a42a" stop-opacity=".36"/><stop offset="1" stop-color="#e7a42a" stop-opacity="0"/></radialGradient>
           <pattern id="nt-stars" width="93" height="73" patternUnits="userSpaceOnUse"><circle cx="7" cy="8" r="1.1" fill="#d2c3a3" opacity=".34"/><circle cx="33" cy="36" r=".7" fill="#cec5a1" opacity=".28"/><circle cx="79" cy="58" r="1" fill="#a8986f" opacity=".38"/><circle cx="64" cy="17" r=".65" fill="#e1d7bc" opacity=".38"/></pattern>
         </defs>
@@ -54,14 +55,18 @@ const options=[
           <ellipse rx="142" ry="49" stroke="#bd9b60" opacity=".26"/>
         </g>
         <g class="nt-route-fallback" transform="scale(.62 .545)">
-          <path data-route="sbc" class="nt-live-route" d="M500 500Q675 491 770 250"/>
-          <path data-route="namshiran" d="M500 500Q316 463 190 690"/>
-          <path data-route="tethonic" d="M500 500Q682 490 810 670"/>
+          <path data-route="sbc" class="nt-live-route" d="M500 500C585 504 707 556 770 250"/>
+          <path data-route="namshiran" d="M500 500C352 463 284 520 190 690"/>
+          <path data-route="tethonic" d="M500 500C720 455 704 652 810 670"/>
           <circle data-route="sbc" class="nt-live-route" cx="770" cy="250" r="7"/>
           <circle data-route="namshiran" cx="190" cy="690" r="7"/>
           <circle data-route="tethonic" cx="810" cy="670" r="7"/>
         </g>
-        <g transform="translate(309 268) rotate(-15) scale(1.47)"><path d="M-59 -43H-17c-4-16 5-27 17-27s22 12 17 27h39v33c15-4 26 5 26 17 0 13-11 21-26 17v33H20c3-14-6-24-18-24-11 0-19 10-17 24h-44V23c15 4 25-4 25-16S-44-13-59-10Z" fill="#8a520f" transform="translate(8 11)" stroke="#ffbf3b" stroke-opacity=".6"/><path d="M-59 -43H-17c-4-16 5-27 17-27s22 12 17 27h39v33c15-4 26 5 26 17 0 13-11 21-26 17v33H20c3-14-6-24-18-24-11 0-19 10-17 24h-44V23c15 4 25-4 25-16S-44-13-59-10Z" fill="url(#nt-glint)" stroke="#ffe9a1" stroke-width="2"/></g>
+        <g transform="translate(309 268) rotate(-13) scale(1.02) translate(-114 -139)">
+          <path d={studioPuzzlePath} fill="none" transform="translate(-13 14) rotate(24 114 139)" stroke="#ffdf82" stroke-opacity=".55" stroke-dasharray="2 6" />
+          <path d={studioPuzzlePath} fill="#955816" transform="translate(8 11)" stroke="#d2902e" />
+          <path d={studioPuzzlePath} fill="url(#nt-glint)" stroke="#fff1aa" stroke-width="2" />
+        </g>
 
       </svg>
           <div class="nt-plate nt-mono" aria-hidden="true" lang="en"><strong>NETWORK MAP</strong></div>

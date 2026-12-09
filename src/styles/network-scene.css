@@ -56,3 +56,15 @@
 @media(min-width:801px){.jg-network .nt-scene{align-self:start}}
 @media(max-width:375px){.jg-network .nt-chooser{grid-template-columns:1fr}}
 
+/* Same ink, paper and curved silhouettes as the About story; the controls stay rectangular enough to read. */
+.jg-network{--nt-yellow:#ffcc31;--nt-paper:#f6f1e4;--nt-ink:#191a16;--nt-border:#625620}
+.jg-network .nt-scene{border-radius:clamp(34px,6vw,84px) 7px clamp(26px,4vw,60px) 7px;border-color:#958055;background:radial-gradient(ellipse at 42% 52%,#5a461e 0,#26251a 45%,#161713 79%)}
+.jg-network .nt-inspector{background:#f2edde;color:#29271d;border:1px solid #6b542c;border-inline-start:5px solid var(--nt-yellow);border-start-end-radius:35px;box-shadow:0 10px 24px #12100850}
+.jg-network .nt-inspector h2,.jg-network .nt-inspector a{color:#1b1b16}
+.jg-network .nt-inspector a{border-bottom-color:#815a0a}
+.jg-network .nt-inspector a:focus-visible{outline-color:#78580d}
+.jg-network .nt-status{color:#4b360a;border-color:#a88438;background:#fff3c8}
+.jg-network .nt-pin{border-start-end-radius:14px}
+.jg-network .nt-pin[aria-current=true],.jg-network .nt-cta{background:var(--nt-yellow)}
+.jg-network .nt-cta{border-start-end-radius:clamp(26px,4vw,56px)}
+.jg-network .nt-plate{left:clamp(28px,4vw,48px);top:clamp(16px,2.1vw,28px)}
