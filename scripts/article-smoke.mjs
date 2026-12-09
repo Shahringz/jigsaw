@@ -35,7 +35,8 @@ for(const [engine,launch] of engines){const browser=await launch.launch();try{
       const figure=root.locator('.ja-editorial-figure img');
       check(await figure.count()===1,'missing editorial diagram');
       await figure.scrollIntoViewIfNeeded();
-      check(await figure.evaluate(async e=>{await e.decode();return e.naturalWidth===600 && e.naturalHeight===174 && Boolean(e.alt.trim())}), 'diagram missing or inaccessible');
+      await p.waitForFunction(()=>{const e=document.querySelector('.ja-editorial-figure img');return e?.complete && e.naturalWidth>0},{},{timeout:10000});
+      check(await figure.evaluate(e=>e.naturalWidth===600 && e.naturalHeight===174 && Boolean(e.alt.trim())), 'diagram dimensions or alternative text');
     }
     const headings=root.locator('[data-article-anchor]');if(await headings.count()){await headings.last().click();await p.waitForFunction(()=>Boolean(location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)))));check(await p.evaluate(()=>Boolean(document.getElementById(decodeURIComponent(location.hash.slice(1))))),'TOC click')}
     if(link.includes('instagram-engagement-quality')){const f=root.locator('[data-engagement-input]');await f.nth(4).fill('0');check(await root.locator('[data-engagement-result]').innerText()==='—','zero denominator');await f.nth(4).fill(lang==='fa'?'۱۰۰۰':lang==='ar'?'١٠٠٠':'1000');const expected=lang==='fa'?'۱۲٪':lang==='ar'?'١٢٪':'12%';check(await root.locator('[data-engagement-result]').innerText()===expected,'calculator localization');if(width!==320)await p.screenshot({path:'journal-screenshots/article-'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'})}
