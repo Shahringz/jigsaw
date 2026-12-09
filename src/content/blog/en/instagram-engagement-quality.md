@@ -9,23 +9,20 @@ category: social
 
 Two posts can earn the same number of likes and differ sharply in saves or shares. Before you compare them, separate accounts reached, views and interactions. One person can save a post and comment on it, so interactions aren’t a count of people.
 
-## Define the metric and its limit
+## Calculate engagement by reach
 
-For internal comparison, sum likes, comments, saves and shares, divide by accounts reached and multiply by 100. Later describes this reach-based method; it is not universal across analytics tools. The result is not a share of unique people and can exceed 100%.
+Add likes, comments, saves and shares, divide by the number of accounts the post reached, then multiply by 100. That’s a reporting convention for comparing your own posts, not a universal Instagram metric. One account can interact more than once, so the rate can exceed 100% and doesn’t tell you the share of people who engaged. If reach is zero or unavailable, leave the rate blank.
 
-## A worked example
+## Same reach, different signals
 
-A hypothetical post with 80 likes, 10 comments, 20 saves and 10 shares reaching 2,000 accounts has a rate of 6% by that definition. The calculator on this page accepts your inputs; starting numbers are not JIGSAW account data.
+Say Post A reaches 2,000 accounts and gets 80 likes, 10 comments, 20 saves and 10 shares. That’s 120 interactions, or 6%. Post B reaches the same number of accounts and gets 50 likes, 10 comments, 50 saves and 20 shares: 130 interactions, or 6.5%. These are sample figures; try your own numbers in the calculator below.
 
-## Compare fairly
+If both posts are tutorials you want people to keep handy, the jump from 20 to 50 saves is a better lead for your next post than the drop in likes. A save doesn’t tell you whether anyone came back to the tutorial.
 
-An educational video and a discount announcement may serve different objectives. For video, consider watch time and retention when available. For services, qualified enquiries and lead quality may matter more.
+## Write a report that leads to a decision
 
-## Build a monthly report
+Compare posts with the same format, goal and time since publication; seven days is one possible window. Show reach and the interaction breakdown alongside the rate, and mark missing figures rather than filling them with zeroes. End with a decision: “For the next guide, add a size chart and check saves after seven days.”
 
-Record the definition, period, content type and source. Mark unavailable metrics as missing rather than assuming zero. The point is better decisions, not prettier numbers.
+## Source
 
-## References & further reading
-
-- [Later — Instagram metrics guide](https://later.com/blog/instagram-metrics-to-track/)
-- [Meta — Instagram Reels and Live Insights](https://business.facebook.com/business/news/instagram/introducing-instagram-reels-and-live-insights-tools)
+- [Meta Blueprint: Instagram Insights and content performance](https://eventsmanager.facebook.com/business/learn/lessons/instagram-insights-course)
