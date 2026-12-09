@@ -31,9 +31,9 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
         <div class="jj-edition"><span><i></i>{tr('از دل استودیو','FROM THE STUDIO','من قلب الاستوديو')}</span><button type="button" hidden data-jj-motion aria-pressed="false" data-pause={tr('توقف حرکت','Pause motion','إيقاف الحركة')} data-play={tr('پخش حرکت','Play motion','تشغيل الحركة')}>{tr('توقف حرکت','Pause motion','إيقاف الحركة')}</button></div>
         <div class="jj-title-row">
           <h1 id="jj-heading"><span class="jj-head-line"><span>{tr('ژورنال','JIGSAW','مجلة')}</span></span><span class="jj-head-line jj-head-accent"><span>{tr('جیگزا','JOURNAL','جيغسو')}</span></span></h1>
-          <p class="jj-opening-statement">{tr('خلاقیت، پشت صحنه داره.','Creativity has a backstory.','وراء كل فكرة إبداعية حكاية.')}</p>
+          <p class="jj-opening-statement">{tr('ایده‌هایی که می‌شود امتحان کرد.','Ideas you can put to work.','أفكار تستحق التجربة.')}</p>
         </div>
-        <div class="jj-intro"><p>{tr('از طراحی و استراتژی تا هوش مصنوعی؛ تجربه‌ها و تحلیل‌هایی که به کار برندها میاد.','Design, strategy and AI. Real studio perspectives and practical ideas for brands.','من التصميم والاستراتيجية إلى الذكاء الاصطناعي؛ تجارب وأفكار عملية تفيد العلامات التجارية.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
+        <div class="jj-intro"><p>{tr('تحلیل و راهنمای عملی برای طراحی، تبلیغات و کار با هوش مصنوعی.','Practical guides and analysis on design, marketing and AI.','أدلة وتحليلات عملية في التصميم والتسويق والذكاء الاصطناعي.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
       </div>
       {featured && <div class="jj-feature">
         <a data-astro-reload data-astro-prefetch="false" class="jj-feature-link" href={href(featured.id)}>
@@ -48,13 +48,13 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
     </div>
   </section>
   <section id="jj-archive" class="jj-archive wrap" aria-labelledby="jj-archive-heading">
-    <div class="jj-archive-head"><div><div class="jj-overline">{tr('تازه‌ترین مطالب','LATEST STORIES','أحدث المقالات')}</div><h2 id="jj-archive-heading" data-section-heading-reveal><span>{tr('تازه‌های طراحی و مارکتینگ','The latest in design & marketing','جديد التصميم والتسويق')}</span></h2></div><span class="jj-tally" data-jj-count role="status" aria-live="polite">{num(posts.length)} {countLabel}</span></div>
+    <div class="jj-archive-head"><div><div class="jj-overline">{tr('تازه‌ترین مطالب','LATEST STORIES','أحدث المقالات')}</div><h2 id="jj-archive-heading" data-section-heading-reveal><span>{tr('تازه‌های طراحی و بازاریابی','The latest in design & marketing','جديد التصميم والتسويق')}</span></h2></div><span class="jj-tally" data-jj-count role="status" aria-live="polite">{num(posts.length)} {countLabel}</span></div>
     <div class="jj-controls" data-jj-controls hidden>
       <div class="jj-filter" role="group" aria-label={tr('دسته‌بندی مطالب','Filter stories','تصنيفات المقالات')}>
         <button type="button" data-jj-category="all" aria-pressed="true">{tr('همه مطالب','All stories','كل المقالات')}</button>
         {categories.map(c=><button type="button" data-jj-category={c} aria-pressed="false">{blogCategories[c][i]}</button>)}
       </div>
-      <div class="jj-search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg><input data-jj-query type="search" aria-label={tr('جست‌وجوی مطالب','Search stories','ابحثوا في المقالات')} placeholder={tr('دنبال چی می‌گردید؟','Find something…','إيش تدورون عليه؟')}/></div>
+      <div class="jj-search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg><input data-jj-query type="search" aria-label={tr('جست‌وجوی مطالب','Search stories','ابحثوا في المقالات')} placeholder={tr('جست‌وجو در مطالب','Search articles','ابحث في المقالات')}/></div>
     </div>
     <div class="jj-grid" data-jj-grid>
       {posts.map((post,n)=><article class="jj-card" data-box-text-reveal data-box-beat={n%3} data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
@@ -65,10 +65,10 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
         </a>
       </article>)}
     </div>
-    <div data-jj-empty class="jj-empty" hidden><h3>{tr('این قطعه رو پیدا نکردیم!','That piece is missing!','ما لقينا هالقطعة!')}</h3><p>{tr('یه کلمه دیگه رو امتحان کنید یا همه مطالب رو ببینید.','Try another word or browse all stories.','جرّبوا كلمة ثانية أو شوفوا كل المقالات.')}</p><button type="button" data-jj-reset>{tr('همه مطالب','All stories','كل المقالات')}</button></div>
+    <div data-jj-empty class="jj-empty" hidden><h3>{tr('مطلبی پیدا نشد','No articles found','لم نجد مقالات مطابقة')}</h3><p>{tr('واژهٔ دیگری را امتحان کنید یا همهٔ مطالب را ببینید.','Try another word or browse all stories.','جرّب كلمة أخرى أو تصفّح جميع المقالات.')}</p><button type="button" data-jj-reset>{tr('همه مطالب','All stories','كل المقالات')}</button></div>
   </section>
   <section class="jj-lab wrap" aria-labelledby="jj-lab-heading">
-    <div class="jj-lab-copy" data-box-text-reveal><span class="jj-overline">{tr("آزمایشگاه جیگزا","JIGSAW / LAB","مختبر جيغسو")}</span><h2 id="jj-lab-heading" data-section-heading-reveal><span>{tr('با رنگ بازی کنیم.','Let’s play with colour.','خلّونا نلعب بالألوان.')}</span></h2><p data-box-line="lead"><span>{tr('یه آزمایش کوچیک از دنیای طراحی: ترکیب رنگ رو عوض کنید و ببینید نسبت کنتراست چطور تغییر می‌کنه. عددها از رنگ‌های واقعی جیگزا محاسبه می‌شن.','A little design experiment. Switch the palette and see how the contrast ratio changes. The numbers come from JIGSAW’s actual colours.','تجربة تصميم بسيطة: غيّروا الألوان وشوفوا كيف تتغيّر نسبة التباين. الأرقام محسوبة من ألوان جيغسو الفعلية.')}</span></p>
+    <div class="jj-lab-copy" data-box-text-reveal><span class="jj-overline">{tr("آزمایشگاه جیگزا","JIGSAW / LAB","مختبر جيغسو")}</span><h2 id="jj-lab-heading" data-section-heading-reveal><span>{tr('با رنگ بازی کنیم.','Let’s play with colour.','جرّب تركيبات الألوان.')}</span></h2><p data-box-line="lead"><span>{tr('یه آزمایش کوچیک از دنیای طراحی: ترکیب رنگ رو عوض کنید و ببینید نسبت کنتراست چطور تغییر می‌کنه. عددها از رنگ‌های واقعی جیگزا محاسبه می‌شن.','A little design experiment. Switch the palette and see how the contrast ratio changes. The numbers come from JIGSAW’s actual colours.','غيّر الألوان ولاحظ كيف تتغيّر نسبة التباين. حسبنا النسبة من ألوان جيغسو نفسها.')}</span></p>
       <div class="jj-pairs" data-jj-pairs hidden role="group" aria-label={tr('ترکیب رنگ','Colour combinations','تركيبات الألوان')}>{pairs.map((p,n)=><button type="button" aria-pressed={n===0?'true':'false'} data-jj-pair data-bg={p.bg} data-fg={p.fg} data-ratio={contrast(p.bg,p.fg)}><span class="jj-swatches" aria-hidden="true"><i style={'background:'+p.bg}></i><i style={'background:'+p.fg}></i></span>{p.label}</button>)}</div>
       <div class="jj-ratio"><span>{tr('نسبت کنتراست','Contrast ratio','نسبة التباين')}</span><strong data-jj-ratio dir="ltr" aria-live="polite">{contrastLabel(initialContrast)}</strong></div><div class="jj-meter" role="meter" aria-label={tr('نسبت کنتراست','Contrast ratio','نسبة التباين')} aria-valuemin="1" aria-valuemax="21" aria-valuenow={initialContrast.toFixed(2)}><span data-jj-meter style={'width:'+((initialContrast-1)/20*100)+'%'}></span></div><small>{tr('مقیاس از ۱ تا ۲۱؛ صرفاً نمونه کنتراست رنگ، نه ارزیابی کامل دسترسی‌پذیری.','Scale: 1–21. Colour contrast only, not a complete accessibility audit.','المقياس من ١ إلى ٢١. تباين الألوان فقط، وليس تقييماً شاملاً لإمكانية الوصول.')}</small>
     </div>

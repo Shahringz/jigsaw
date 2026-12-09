@@ -1,13 +1,13 @@
 ---
-title: "What should the first three seconds of a Reel do?"
-description: "Give people a reason to keep watching, not a magic formula."
+title: "The first three seconds of a Reel: give people a reason to stay"
+description: "Try two openings for the same topic and check which makes the value clear, even with the sound off."
 date: 2026-11-29
 author: "JIGSAW Studio"
 category: social
-modified: 2026-11-29
+modified: 2026-12-09
 ---
 
-The first three seconds are not a guarantee of success. They are a chance to show viewers why the rest is worth their time. A useful opening makes the topic and promise clear.
+Open with something the rest of the Reel will deliver: the result, a detail worth seeing or a question the video actually answers. Three seconds are a useful editing constraint, not a guarantee that people will stick around.
 
 ## Start with something to see
 

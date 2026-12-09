@@ -1,13 +1,13 @@
 ---
-title: "Brand positioning on social media: why should people choose you?"
-description: "Connect a defensible promise to distinctive identity and customer experience."
+title: "Give customers a reason to choose your brand on social media"
+description: "Start with a real customer problem, show what makes your offer different and check whether customers see it too."
 date: 2026-11-29
-modified: 2026-11-29
+modified: 2026-12-09
 author: "JIGSAW Studio"
 category: branding
 ---
 
-Positioning means helping people understand why a brand is relevant to a particular problem. It is different from choosing colours or writing a clever bio. Identity should make the difference easier to understand and recognize.
+What would a customer tell a friend about why they chose you? If the answer could describe any competitor, a polished bio won’t fix it. Start with one audience, one problem they recognise and one reason to believe your offer.
 
 ## Make a promise you can support
 

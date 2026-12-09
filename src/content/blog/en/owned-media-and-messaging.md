@@ -1,13 +1,13 @@
 ---
-title: "Telegram, WhatsApp or your own website? Build owned media"
-description: "Why durable content and social distribution belong together."
+title: "Your website, Telegram or WhatsApp: what belongs where?"
+description: "Decide what to keep on your own site and what to share through social and messaging, so customers can still find you if a platform changes."
 date: 2026-11-29
-modified: 2026-11-29
+modified: 2026-12-09
 author: "JIGSAW Studio"
 category: social
 ---
 
-A social profile or messaging channel can be an excellent way to talk to customers, but access is governed by the platform. A website, independent content archive and permission-based contact list give the business more control over the experience.
+If a platform takes your account offline tomorrow, where can customers check your hours or find an answer? Keep the information people rely on somewhere your business controls. Use social and messaging to help people find it and start a conversation.
 
 ## What makes owned media different?
 

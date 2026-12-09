@@ -1,13 +1,13 @@
 ---
-title: "Omnichannel marketing: don’t make customers start over"
-description: "Design a connected journey from discovery to purchase and service."
+title: "Omnichannel marketing: make it easy to pick up where customers left off"
+description: "Connect social discovery, product details and in-store service so customers don’t have to start over at every step."
 date: 2026-11-29
-modified: 2026-11-29
+modified: 2026-12-09
 author: "JIGSAW Studio"
 category: campaigns
 ---
 
-Omnichannel means maintaining a coherent experience across touchpoints. Someone discovering a product on social should find dependable details on the website and receive the same promise in the store.
+A customer finds an item on Instagram, checks your site and then visits the shop. If they have to start over to confirm the price or stock, those channels aren’t really working together. That’s the problem omnichannel marketing is meant to solve.
 
 ## Design from the customer’s viewpoint
 

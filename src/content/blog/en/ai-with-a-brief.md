@@ -1,13 +1,13 @@
 ---
-title: "Where does AI fit into creative work?"
-description: "Before opening a tool, decide what you’re trying to make."
+title: "Where AI helps in the design process"
+description: "How to explore more design directions with AI without losing sight of the audience, message or brand."
 date: 2026-11-29
 author: "JIGSAW Studio"
 category: ai
-modified: 2026-11-29
+modified: 2026-12-09
 ---
 
-AI can help you explore more directions, but it cannot replace a creative decision. Before opening a tool, write down your audience, message and brand constraints.
+AI can give you ten poster ideas before you’ve decided what the poster needs to say. Write down who it’s for, what they should take away and what must stay consistent with your brand. Then use the tool to explore.
 
 ## Explore before you choose
 

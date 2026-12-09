@@ -1,13 +1,13 @@
 ---
-title: "Ask one important question before a campaign"
-description: "A clear objective connects design, message and measurement."
+title: "What’s the one thing your campaign needs to achieve?"
+description: "Pick a primary objective before designing the creative. Then match your message, next step and measurement to it."
 date: 2026-11-29
 author: "JIGSAW Studio"
 category: campaigns
-modified: 2026-11-29
+modified: 2026-12-09
 ---
 
-Before choosing a poster colour or making a video, decide what you want people to do. Discovering a new product, requesting a consultation and buying are different objectives with different journeys.
+A customer seeing your product for the first time needs something different from someone ready to pay. Before you commission a video or design a poster, pick the primary job: introduce the product, earn an enquiry or make a sale.
 
 ## Match the message to the action
 

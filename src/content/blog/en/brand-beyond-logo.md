@@ -1,13 +1,13 @@
 ---
-title: "A brand is more than a logo"
-description: "A practical exercise in recognising a brand beyond its mark."
+title: "Would people recognise your brand without the logo?"
+description: "A three-piece test using a social post, a web page and packaging to see what makes your brand recognisable."
 date: 2026-11-29
 author: "JIGSAW Studio"
 category: branding
-modified: 2026-11-29
+modified: 2026-12-09
 ---
 
-A logo is often the first piece that comes to mind, but identity lives in a collection of choices. Colour, shape, voice and presentation should add up to a recognisable personality.
+Put a social post, a page from your site and a piece of packaging side by side. Cover the logo. Do they still look and sound like the same brand? Look for the colours, shapes and turns of phrase a customer might remember.
 
 ## The no-logo test
 
