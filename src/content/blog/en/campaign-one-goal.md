@@ -9,18 +9,12 @@ modified: 2026-12-09
 
 A customer seeing your product for the first time needs something different from someone ready to pay. Before you commission a video or design a poster, pick the primary job: introduce the product, earn an enquiry or make a sale.
 
-## Match the message to the action
+## Try the next step before you make the ad
 
-Write one sentence for the main message and choose a clear action. Follow the path from seeing the ad to reaching the destination. Beautiful design alone cannot fix a broken link or form.
+Say the goal is to book showroom visits this week. “See the fabrics in person” is a message; “Book a visit” is the action. Open the link on a phone, find an available time and follow it to confirmation. If the form asks for lots of detail before showing any times, fix that before buying media.
 
-## Measure something meaningful
+## Report the result that fits the goal
 
-For awareness, reach and viewing can matter. For lead generation, relevant enquiries and lead quality matter more. Define the measure before launch, and be clear about the limits of comparisons.
+For a booking campaign, track completed reservations and, if you can, visits that actually take place. For a new-product introduction, reach within the intended audience fits the job better. Don’t report that number as sales. Write down where the number will come from and what it won’t tell you.
 
-## Research perspective
-
-WARC’s public 2026 playbook emphasizes coordination between brand and performance. Set a shared commercial objective while retaining distinct awareness and conversion measures; one KPI need not serve every stage.
-
-## References & further reading
-
-- [WARC — The Multiplier Playbook 2026](https://www.warc.com/en/the-multiplier-playbook-2026)
+Once your objective is clear, use [the ATL, BTL and TTL guide](../atl-btl-ttl-campaign/) to think through the advertising mix.

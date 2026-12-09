@@ -9,18 +9,14 @@ modified: 2026-12-09
 
 AI can give you ten poster ideas before you’ve decided what the poster needs to say. Write down who it’s for, what they should take away and what must stay consistent with your brand. Then use the tool to explore.
 
-## Explore before you choose
+## One brief, three genuinely different directions
 
-Try three genuinely different directions: composition, viewpoint and lighting. Put the results side by side and ask which makes the message clearer. More images alone do not make better work.
+Say you’re making a poster for a café opening. A useful brief fits in a sentence: “Tell the neighbours we open on Thursday; keep the date legible and the brand blue.” Instead of asking for three versions of the same image, try a type-led poster, a street scene and a close-up of a cup. View each at phone size and see which puts the date where people will notice it.
 
-## Keep the human review
+## Keep a human check before delivery
 
-Check product details, faces, typography, usage rights and factual claims. If an image is a concept or visualisation, do not pass it off as a real product photograph. One considered decision is worth more than ten aimless outputs.
+Check the name, date, small text, product accuracy and rights to any reference images. Label a concept as a concept; don’t present it as a product photograph. Record the reference, tool and approval decision. That record helps explain where the file came from, but it doesn’t prove the image is accurate.
 
-## Research perspective
+## Source
 
-NIST’s synthetic content transparency report examines provenance and labeling methods. In a studio workflow, record the reference, generation tool, usage rights and review decision. A provenance record alone does not guarantee the image is accurate.
-
-## References & further reading
-
-- [NIST — Reducing Risks Posed by Synthetic Content](https://www.nist.gov/publications/reducing-risks-posed-synthetic-content-overview-technical-approaches-digital-content)
+- [NIST: Technical approaches to synthetic content transparency](https://www.nist.gov/publications/reducing-risks-posed-synthetic-content-overview-technical-approaches-digital-content)

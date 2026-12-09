@@ -9,18 +9,14 @@ modified: 2026-12-09
 
 Open with something the rest of the Reel will deliver: the result, a detail worth seeing or a question the video actually answers. Three seconds are a useful editing constraint, not a guarantee that people will stick around.
 
-## Start with something to see
+## Cut two openings for one Reel
 
-Instead of a long introduction, show a striking detail, a genuine customer question or the result you are about to explain. Short, readable captions help viewers who watch without sound.
+Say your Reel shows how to measure your feet before buying shoes online. In one cut, open on the ruler and show the measurement straight away. In the other, put a question on screen: “Between sizes? Take this measurement first.” Keep the rest of the video the same. Watch both without sound to check that the topic is obvious.
 
-## Learn after publishing
+## Look for an edit worth making
 
-Look at watch time, retention and actions that fit the goal alongside views. Try two different openings for the same topic under reasonably similar conditions. One post alone cannot establish that a technique works better.
+Compare watch time or the retention curve, if available, at the same age after publication. If an opening holds attention but people leave just before the demonstration, shorten the gap between what you promise and what you show. One comparison isn’t enough to declare a winner.
 
-## Research perspective
+If Trial Reels is available on your account, you can get an early read from non-followers. Different audiences and distribution can affect the result, so treat it as a clue rather than a controlled experiment.
 
-Meta announced broader access to Trial Reels in 2025, enabling initial sharing with non-followers. If available for your account, use it to explore creative directions; audience and distribution differences prevent causal conclusions from one trial.
-
-## References & further reading
-
-- [Meta — Inspiring Creativity That Brings People Together (2025)](https://about.fb.com/news/2025/06/inspiring-creativity-that-brings-people-together/)
+- [Meta: Expanded access to Trial Reels](https://about.fb.com/news/2025/06/inspiring-creativity-that-brings-people-together/)
