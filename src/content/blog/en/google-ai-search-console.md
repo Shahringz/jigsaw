@@ -6,7 +6,7 @@ author: "Jigsaw Studio"
 category: ai
 ---
 
-Your service page is showing up more often in Google’s AI answers. At the next review, someone asks: why aren’t more people requesting a quote? Answering takes three separate measures: appearing as a link, earning a click and recording an outcome on your own site. The updated Search Console reports help with the first two. The last one needs its own evidence.
+Your service page is showing up more often in Google’s AI answers. At the next review, someone asks: why aren’t more people requesting a quote? Answering takes three separate measures: getting a link shown, getting a click and recording what people do on your site. The updated Search Console reports help with the first two. The last one needs its own evidence.
 
 ## What Google added
 
@@ -14,7 +14,7 @@ On 1 December 2026, Google announced clicks and click-through rate (CTR) alongsi
 
 Impression share and CTR answer different questions. In that card, impression share concerns how often an AI response for a given group includes at least one link to your property. CTR is clicks divided by impressions. For eligible groups, Google shows impression share in bands, not as an exact percentage.
 
-Google also announced reporting for verified platform properties such as YouTube and Instagram. This is about how their content appears on Google, not how it performs inside the platforms. The combined property-group view is a separate, gradual rollout. Check what is available in your own property before promising a dashboard based on it.
+Google also announced reporting for verified platform properties such as YouTube and Instagram. This is about how their content appears on Google, not how it performs inside the platforms. The combined view across properties is rolling out separately. Check what is available in your own property before promising a dashboard based on it.
 
 <figure class="ja-editorial-figure">
   <img src="../../../media/jigsaw-ai-search-measurement-map.svg" alt="Three measurement stages: a Google link impression, a click and a separately measured website outcome." width="600" height="174" loading="lazy" decoding="async" />

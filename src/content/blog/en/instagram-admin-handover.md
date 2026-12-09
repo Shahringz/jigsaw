@@ -6,7 +6,7 @@ author: "Jigsaw Studio"
 category: social
 ---
 
-It is 10 a.m. Your launch post is ready, but the lead Instagram admin is unreachable. The backup has the creative file, not publishing access, and nobody knows who can grant it. Your account has not been hacked or suspended. Your team has discovered a dependency on one person. A short rehearsal should find that gap before launch day.
+It is 10 a.m. Your launch post is ready, but the lead Instagram admin is unreachable. The backup has the creative file, not publishing access, and nobody knows who can grant it. Your account has not been hacked or suspended. The team can’t put a ready post live without one person. A short rehearsal should find that gap before launch day.
 
 ## Separate three responsibilities
 
@@ -31,7 +31,7 @@ It is 10 a.m. Your launch post is ready, but the lead Instagram admin is unreach
 
 ## What counts as a pass?
 
-The team can name the backup, their current permissions, the person responsible for escalation and an alternative customer channel without asking the absent admin for a password. “Someone probably has access” is a finding, not a pass. Give the gap a named owner and a review date. The drill cannot establish that Meta will restore an account.
+The team can name the backup, their current permissions, the person responsible for escalation and an alternative customer channel without asking the absent admin for a password. If the answer is “someone probably has access,” record who will check and when. The drill cannot establish that Meta will restore an account.
 
 Meta recommends two-factor authentication, business notifications and regular permissions review. Add one operational habit: when a colleague leaves, make reviewing and removing their access a named task that day. Keep shared passwords and third-party recovery promises out of the plan.
 

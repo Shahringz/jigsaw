@@ -11,7 +11,7 @@ imageAlt: "JIGSAW illustration of a phone with a stop symbol and red lock, along
 
 Imagine opening Instagram in the morning and seeing a suspension notice instead of your business profile. Years of content, customer conversations and a sales channel are suddenly inaccessible. This is a hypothetical scenario, but the business risk is real.
 
-## The latest reporting on automated enforcement
+## What the November reporting established
 
 On 25 November 2026, The Guardian reported concerns among Meta employees about AI moderation errors and reduced human review capacity. Meta says its newer systems perform better in tests. The reporting does not establish that every suspension is wrongful.
 
@@ -21,7 +21,7 @@ In March 2026, Meta announced an AI support assistant and more advanced enforcem
 
 **Suspension or disablement:** The platform restricts access following an enforcement decision. Check the official notice and review options.
 
-**Account compromise:** A password, email or recovery detail may have been changed without permission. The compromised-account process differs from an enforcement appeal.
+**Suspected hacking:** A password, email or recovery detail may have been changed without permission. The compromised-account process differs from an enforcement appeal.
 
 **Follower loss:** A falling follower count alone does not mean your account has been suspended. People may unfollow, or inactive accounts may be removed.
 
@@ -34,9 +34,9 @@ As of 30 November 2026, the sources reviewed do not establish a reliable global 
 3. Never share passwords, one-time codes, recovery codes or administrative access with recovery intermediaries. Nobody can guarantee reinstatement.
 4. Keep customers informed through your website and trusted alternative channels, using only contact data you are permitted to hold and use.
 
-## The JIGSAW perspective: build beyond rented reach
+## Give customers another way to find you
 
-Even a compliant brand faces concentration risk when it relies on a single platform. Followers are not a substitute for permission-based customer relationships, an independent website or a content archive.
+Even if your account follows the rules, don’t keep your only public contact details on Instagram. Followers are not a substitute for permission-based customer relationships, an independent website or a content archive.
 
 Use authenticator-based two-factor authentication, securely stored recovery codes, limited admin permissions, periodic account-status checks and regular backups of original content. These measures reduce risk; they do not guarantee immunity from enforcement.
 
