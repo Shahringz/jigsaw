@@ -1,7 +1,7 @@
 ---
 featured: true
-title: "When your Instagram account disappears overnight"
-description: "What recent reporting reveals about Meta’s AI enforcement, how to distinguish suspension from hacking and follower loss, and how brands can prepare."
+title: "When your Instagram account disappears overnight: what to check first"
+description: "Tell a suspension apart from a compromise or follower drop, find the official recovery route and plan how to stay in touch with customers."
 date: 2026-11-30
 author: "JIGSAW Studio"
 category: social

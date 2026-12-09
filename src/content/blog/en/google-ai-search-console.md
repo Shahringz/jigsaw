@@ -1,6 +1,6 @@
 ---
-title: "Google’s new AI search reports: more visibility, more customers?"
-description: "How to read Search Console’s AI search impressions, clicks and CTR without mistaking exposure for new customer enquiries."
+title: "Google’s AI search reports: does more visibility bring more customers?"
+description: "Read impressions, clicks and click-through rate in Search Console, and learn what to check on your own site before drawing a conclusion."
 date: 2026-12-09
 author: "Jigsaw Studio"
 category: ai

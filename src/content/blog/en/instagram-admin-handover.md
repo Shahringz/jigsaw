@@ -1,6 +1,6 @@
 ---
-title: "If your Instagram admin is unavailable, who keeps the brand running?"
-description: "A 15-minute tabletop drill for brand teams: delegated permissions, official Instagram recovery and continuity without shared passwords."
+title: "If your Instagram admin is away, who keeps your account running?"
+description: "Run a 15-minute handover drill: name a backup, check permissions and agree who handles recovery, without sharing passwords."
 date: 2026-12-09
 author: "Jigsaw Studio"
 category: social

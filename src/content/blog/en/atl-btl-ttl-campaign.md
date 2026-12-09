@@ -1,35 +1,37 @@
 ---
-title: "ATL, BTL and TTL advertising: which fits your campaign?"
-description: "From demand creation to conversion: three advertising roles and how to measure effectiveness in 2026."
+title: "ATL, BTL or TTL advertising: which fits your campaign goal?"
+description: "Learn when to build awareness, when to drive action and how to measure what your ads actually add, with a Muscat showroom example."
 date: 2026-11-29
-modified: 2026-11-29
+modified: 2026-12-09
 author: "JIGSAW Studio"
 category: campaigns
 ---
 
-ATL, BTL and TTL describe the jobs advertising can do, not universal budget recipes. One channel can introduce a brand or support a purchase. Start by asking where the customer is in their journey and what the communication offers them.
+Should your ads get more people to remember your name, or give people who already know you a reason to book this week? Answer that before you buy media. ATL, BTL and TTL are useful shorthand for planning those jobs and measuring them separately.
 
-## ATL: build demand
+## ATL: get the brand noticed
 
-Broad-reach activity, such as outdoor placements or widely distributed video, can support familiarity and recall. Choose measures consistent with that purpose: reach, recall and, where feasible, changes in awareness among the intended audience. Clicks alone do not capture the value of this stage.
+If few people in your market know you, put one memorable message in front of more of the right people. Outdoor ads on well-travelled routes and a broadly distributed video are two options. Check reach within your intended audience and, where possible, whether more people remember the brand. Clicks alone won't tell you whether this part worked.
 
-## BTL: invite a specific action
+## BTL: give people a clear next step
 
-A local offer, product demonstration or email to opted-in customers are examples of targeted communication. Relevant enquiries, completion rates and acquisition cost become useful measures. Direct activity is not necessarily inexpensive or easy to measure.
+If people know you but haven't acted, make the next step specific and easy. Invite them to try the product or book a visit. Send the offer to people for whom it is relevant, such as customers who opted in to hear from you. Track qualified enquiries, completed bookings and customer acquisition cost rather than counting every click.
 
-## TTL: connect the two jobs
+## TTL: connect the ad to the sale
 
-Imagine a furniture showroom opening in Muscat. Outdoor creative, a lifestyle film and a showroom booking page could all share one proposition. The destination, sales conversation and advertising should deliver the same promise. This is a hypothetical scenario, not a documented campaign result.
+Say you're opening a furniture showroom in Muscat. A billboard tells people they can see the fabrics in person. A video shows how the textures differ. A booking page lists available visits, and the showroom has the same swatches ready. It's a hypothetical example, but the planning test is real: does each step deliver on the first promise?
 
-## What effectiveness means today
+## How to tell what the ads added
 
-WARC’s public overview of its 2026 Multiplier Playbook highlights fragmented brand and performance teams. Our recommendation is to give both teams a shared commercial objective while retaining stage-specific measures. Where practical, use incrementality experiments rather than assuming attributed revenue was caused by advertising.
+In a hypothetical randomised test, 70 out of 1,000 people assigned to receive the ad book a visit, compared with 50 out of 1,000 in the control group. That difference of 20 bookings is the initial estimate of what the ads added, not all 70 bookings. Check the uncertainty before drawing a conclusion. These numbers illustrate the method; they aren't campaign results.
 
-## Before you launch
+If you can't run a comparison, report bookings attributed to the ad as attributed bookings. The attribution figure doesn't show how many would have happened anyway.
 
-Define one message, primary action, destination and measurement plan. Avoid a universal budget split; brand maturity, market conditions, buying cycle and sales capacity should shape the mix you test.
+## Before you commit the budget
 
-## References & further reading
+Write one sentence naming the audience and the action you want. Decide which part will introduce people to the brand, which part will make it easy to act, and how you'll judge each one. The answers give you a reason to choose your channels and budget split.
 
-- [WARC — The Multiplier Playbook 2026](https://www.warc.com/en/the-multiplier-playbook-2026)
-- [WARC — Facing ROAS reality (2025)](https://www.warc.com/en/content/article/warc-talks/facing-roas-reality-a-measurement-deep-dive/en-gb/162026)
+## Sources
+
+- [WARC: The Multiplier Playbook 2026](https://www.warc.com/en/the-multiplier-playbook-2026)
+- [Google Ads: How Conversion Lift studies work](https://support.google.com/google-ads/answer/12003020)

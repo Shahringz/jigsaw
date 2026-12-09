@@ -1,13 +1,13 @@
 ---
-title: "Instagram engagement rate: more likes are not always better"
-description: "A reach-based definition, worked example and useful reporting method."
+title: "How to calculate Instagram engagement rate, and what likes leave out"
+description: "Use a worked example to calculate engagement by reach, then compare likes, saves and shares against the purpose of the post."
 date: 2026-11-29
-modified: 2026-11-29
+modified: 2026-12-09
 author: "JIGSAW Studio"
 category: social
 ---
 
-Engagement rate alone cannot tell you whether a story succeeded. First distinguish views, accounts reached and interactions. One person can both save and comment on a post.
+Two posts can earn the same number of likes and differ sharply in saves or shares. Before you compare them, separate accounts reached, views and interactions. One person can save a post and comment on it, so interactions aren’t a count of people.
 
 ## Define the metric and its limit
 
