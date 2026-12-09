@@ -16,7 +16,7 @@ const notes:Record<string,[string,string,string][]> = {
 'connected-customer-journey':[['کشف در شبکه اجتماعی','Discover on social','الاكتشاف عبر السوشال'],['بررسی در سایت','Explore on the website','التصفّح في الموقع'],['خرید و پیگیری','Purchase & follow-up','الشراء والمتابعة']],
 'first-seconds':[['جزئیات دیدنی','A visual hook','بداية بصرية'],['وعده روشن','A clear promise','وعد واضح'],['بررسی نگهداشت','Review retention','مراجعة استمرار المشاهدة']],
 'owned-media-and-messaging':[['محتوای ماندگار در سایت','Own the content','المحتوى في موقعكم'],['گفت‌وگو در پیام‌رسان','Start a conversation','الحوار في تطبيقات المحادثة'],['مسیر قابل سنجش','Measure the journey','قياس الرحلة']],
-'atl-btl-ttl-campaign':[['آگاهی گسترده','Broad awareness (ATL)','وعي واسع (ATL)'],['ارتباط هدفمند','Targeted action (BTL)','تواصل موجّه (BTL)'],['مسیر هماهنگ','Connected journey (TTL)','مسار متكامل (TTL)']]
+'atl-btl-ttl-campaign':[['شناساندن برند','Build brand awareness (ATL)','التعريف بالعلامة (ATL)'],['دعوت به اقدام','Prompt an action (BTL)','دعوة الجمهور لاتخاذ خطوة (BTL)'],['پیوند تبلیغ و خرید','Connect the ad and the sale (TTL)','ربط الإعلان بالشراء (TTL)']]
 };
 const actions:Record<string,[string,string,string][]>={
 "google-ai-search-console":[["یک صفحه و اقدام ارزشمندش را کنار هم بنویسید.","Name one page and one meaningful outcome.","دوّنوا صفحة واحدة والإجراء المهم فيها."],["دو بازهٔ هم‌طول را مقایسه کنید؛ اگر دادهٔ لازم را ندارید، ثبتش کنید.","Compare two equal windows; record any data gaps.","قارنوا فترتين متساويتين وسجّلوا أي فجوة في البيانات."],["یک تغییر قابل آزمون را انتخاب کنید و تاریخ مرور بگذارید.","Pick one testable change and schedule a review.","اختاروا تعديلاً قابلاً للاختبار وحدّدوا موعد المراجعة."]],
@@ -180,15 +180,15 @@ const steps=notes[slug];const calculator=slug==='instagram-engagement-quality';
 ---
 {(steps||calculator)&&<section class="ja-insight" data-practice={slug} aria-labelledby="ja-insight-title">
   <span class="ja-kicker"><i></i>{tr('از مقاله تا عمل','TAKE IT INTO PRACTICE','من المقال إلى التطبيق')}</span>
-  <h2 id="ja-insight-title">{calculator?tr('نرخ تعامل رو حساب کنیم','Calculate engagement','خلّونا نحسب التفاعل'):tr('از خوندن تا انجام دادن','Put the idea to work','من الفكرة إلى التطبيق')}</h2>
+  <h2 id="ja-insight-title">{calculator?tr('نرخ تعامل رو حساب کنیم','Calculate engagement','احسب معدل التفاعل'):tr('تمرین عملی','Put the idea to work','من الفكرة إلى التطبيق')}</h2>
   {slug==='instagram-account-suspensions-2026' && <RecoveryArtwork />}
   {calculator?<div data-engagement>
     <p>{tr('یک مثال تمرینی بر اساس تعریف داخلی مقاله؛ اعداد نمونه هستند، نه آمار واقعی حساب جیگزا.','A practice example based on the article’s internal metric. Sample numbers, not JIGSAW account statistics.','مثال تدريبي حسب تعريف المقال. الأرقام افتراضية وليست إحصاءات حساب جيغسو.')}</p>
     <div class="ja-calc-fields">
-      {[[tr('لایک','Likes','الإعجابات'),80],[tr('کامنت','Comments','التعليقات'),10],[tr('ذخیره','Saves','الحفظ'),20],[tr('اشتراک‌گذاری','Shares','المشاركات'),10],[tr('حساب‌های رسیده','Accounts reached','الحسابات التي وصلها المحتوى'),2000]].map(([label,value],i)=><label>{label}<input data-engagement-input={i} inputmode="numeric" type="text" value={n(value as number)} maxlength="12" disabled/></label>)}
+      {[[tr('لایک','Likes','الإعجابات'),80],[tr('کامنت','Comments','التعليقات'),10],[tr('ذخیره','Saves','الحفظ'),20],[tr('اشتراک‌گذاری','Shares','المشاركات'),10],[tr('حساب‌هایی که محتوا را دیده‌اند','Accounts reached','الحسابات التي وصلها المحتوى'),2000]].map(([label,value],i)=><label>{label}<input data-engagement-input={i} inputmode="numeric" type="text" value={n(value as number)} maxlength="12" disabled/></label>)}
     </div>
     <div class="ja-result"><span>{tr('نرخ تعامل','Engagement rate','معدل التفاعل')}</span><output data-engagement-result dir="ltr" aria-live="polite">{n(6)}{lang==='en'?'%':'٪'}</output></div>
     <div class="ja-chart" aria-hidden="true"><span data-engagement-bar style="width:6%"></span></div>
-    <small>{tr('مجموع تعامل‌ها ÷ حساب‌های رسیده × ۱۰۰. نوار تا ۱۰۰٪ نمایش داده می‌شه؛ نرخ واقعی ممکنه بالاتر باشه.','Total interactions ÷ accounts reached × 100. The bar caps at 100%; the calculated rate can be higher.','مجموع التفاعلات ÷ الحسابات التي وصلها المحتوى × ١٠٠. الشريط يصل إلى ١٠٠٪، لكن النسبة قد تكون أعلى.')}</small>
-  </div>:<div><p class="ja-practice-intro">{tr('هر قطعه رو باز کنید و تمرین مربوط به اون رو ببینید.','Open each piece for a practical prompt.','افتحوا كل قطعة وشوفوا التمرين العملي.')}</p><ol class="ja-diagram">{steps.map((s,i)=><li><details data-practice-step><summary><span class="ja-step-index" dir="ltr">{n(String(i+1).padStart(2,'0'))}</span><strong>{tr(...s)}</strong><span class="ja-step-arrow" aria-hidden="true">+</span></summary><p>{tr(...actions[slug][i])}</p></details></li>)}</ol></div>}
+    <small>{tr('مجموع تعامل‌ها ÷ حساب‌هایی که محتوا را دیده‌اند × ۱۰۰. نوار تا ۱۰۰٪ نمایش داده می‌شه؛ نرخ واقعی ممکنه بالاتر باشه.','Total interactions ÷ accounts reached × 100. The bar caps at 100%; the calculated rate can be higher.','مجموع التفاعلات ÷ الحسابات التي وصلها المحتوى × ١٠٠. الشريط يصل إلى ١٠٠٪، لكن النسبة قد تكون أعلى.')}</small>
+  </div>:<div><p class="ja-practice-intro">{tr('هر مرحله را باز کنید و تمرین آن را ببینید.','Open each step for a practical exercise.','افتح كل خطوة للاطّلاع على التمرين.')}</p><ol class="ja-diagram">{steps.map((s,i)=><li><details data-practice-step><summary><span class="ja-step-index" dir="ltr">{n(String(i+1).padStart(2,'0'))}</span><strong>{tr(...s)}</strong><span class="ja-step-arrow" aria-hidden="true">+</span></summary><p>{tr(...actions[slug][i])}</p></details></li>)}</ol></div>}
 </section>}
