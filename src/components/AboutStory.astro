@@ -10,8 +10,11 @@ const roles=[
   T('برنامه‌ریز محتوا','Content planner','مخطط المحتوى'),T('توسعه‌دهنده','Developer','المطوّر'),
   T('عکاس','Photographer','المصوّر'),T('تدوینگر','Editor','المونتير'),
 ];
-const steps=[T('مسئله رو دقیق می‌کنیم','Get clear on the problem','نحدّد المشكلة'),T('نمونه می‌سازیم','Build a prototype','نبني نموذجاً'),T('امتحان و اصلاح می‌کنیم','Test and refine','نجرّب ونحسّن')];
-const paths=['M-60 660 C 75 728 52 430 185 492 S 290 748 430 546','M-60 546 C 65 500 60 704 178 645 S 300 464 430 573','M-60 573 C 83 700 162 693 225 594 S 330 520 425 365'];
+const paths=['M-45 675 C85 704 6 450 198 490 S343 592 445 367','M445 361 C268 329 452 680 230 605 S130 712 -45 696','M-45 696 C103 707 135 448 251 513 S356 466 445 343'];
+const scenes=[
+  {label:T('آدم‌های جیگزا','The Jigsaw team','فريق جيغسو'),lead:T('هرکسی','Every one of us','كل واحد منّا'),end:T('یه تکه.','is a piece.','قطعة.'),desc:T('از فکر اول تا اجرا، آدم‌های مختلف کار رو کامل می‌کنن.','From the first idea to the finished work, different people bring the pieces together.','من أول فكرة لين التنفيذ، كل شخص يكمّل الشغل بطريقته.'),offset:0},
+  {label:T('آدم‌های جیگزا','The Jigsaw team','فريق جيغسو'),lead:T('کنار هم،','Together,','ومع بعض،'),end:T('کامل‌تریم.','we make it whole.','تكتمل الصورة.'),desc:T('هر پروژه تیم خودش رو داره. از اول می‌دونید چه کسی کار رو باهاتون جلو می‌بره.','Every project has its own team. You’ll know who’s working with you from day one.','لكل مشروع فريقه. ومن أول يوم تعرفون من يتابع الشغل معكم.'),offset:3},
+];
 const portrait=T('جای عکس','Photo to come','الصورة قريباً');
 ---
 <div class="about-story" data-about-story aria-label={T('دربارهٔ جیگزا','About Jigsaw','عن جيغسو')}>
@@ -20,53 +23,38 @@ const portrait=T('جای عکس','Photo to come','الصورة قريباً');
       <section class="ab-scene ab-intro" aria-labelledby="ab-title">
         <div class="ab-copy">
           <span class="ab-label">{T('دربارهٔ جیگزا','About Jigsaw','عن جيغسو')}</span>
-          <h1 id="ab-title">{T('چرا اسممون جیگزاست؟','Why Jigsaw?','ليش اسمنا جيغسو؟')}</h1>
-          <p>{data.about[0].body[i]}</p>
+          <h1 id="ab-title">{T('ما','We are','نحن')}<br/>{T('جیگزاییم.','Jigsaw.','جيغسو.')}</h1>
+          <p>{T('ایده رو برمی‌داریم و با هم تبدیلش می‌کنیم به چیزی که بشه دید، لمس کرد یا ازش استفاده کرد.','We take an idea and make it into something you can see, touch or use.','نأخذ الفكرة ونشتغل عليها معكم لين تصير شي تقدرون تشوفونه أو تلمسونه أو تستخدمونه.')}</p>
         </div>
         <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[0]} /><path class="ab-line" pathLength="1" d={paths[0]} /></svg>
-        <div class="ab-art" aria-hidden="true">
-          <svg viewBox="0 0 520 355">
-            <defs><pattern id="ab-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22221f" /></pattern></defs>
-            <path d="M0 245 520 88v45L0 290z" fill="#fff1b6" opacity=".66"/>
-            <g opacity=".44" stroke="#22221f" fill="none">
-              <circle cx="265" cy="178" r="137" stroke-dasharray="1 9" stroke-width="2"/>
-              <path d="M233 41h64M233 315h64M125 147v62m279-62v62"/>
-            </g>
-            <g class="ab-piece-back"><path d={studioPuzzlePath} transform="translate(134 54) rotate(13 114 130)" fill="url(#ab-dots)" stroke="#22221f" stroke-width="1.5"/></g>
-            <g class="ab-piece-front"><path d={studioPuzzlePath} transform="translate(154 38) rotate(-13 114 130)" fill="#22221f" stroke="#22221f" stroke-width="1.5"/>
-              <path d="M209 166h115m-115 20h60" stroke="#f5bd13" stroke-width="1.3" opacity=".7"/>
-              <circle cx="209" cy="166" r="3" fill="#fff3ba"/>
-            </g>
-            <path d="M54 81v-21h21M465 60h-21m21 0v21M54 274v21h21m390-21v21h-21" fill="none" stroke="#22221f" opacity=".65"/>
-          </svg>
-        </div>
-        <span class="ab-scroll">{T('به پایین اسکرول کن','Scroll to see how we work','كمّل لتشوف كيف نشتغل')}</span>
+        <svg class="ab-art" viewBox="0 0 340 333" aria-hidden="true">
+          <defs><pattern id="ab-grain" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#22221f" opacity=".55"/></pattern></defs>
+          <circle cx="180" cy="172" r="138" fill="url(#ab-grain)"/>
+          <g transform="translate(49 10) rotate(-17 114 130)">
+            <g class="ab-piece-back"><path transform="translate(11 16)" class="ab-figure-outline" d={studioPuzzlePath}/></g>
+            <g class="ab-piece-front"><path class="ab-figure-face" d={studioPuzzlePath}/><path d="M58 90h70m-70 8h49M159 208h39" stroke="#26251d" stroke-width="2"/></g>
+          </g>
+          <path d="M268 66h35m-17-18v36M46 257h25m-13-13v26" stroke="#ae373a" stroke-width="2"/>
+        </svg>
+        <span class="ab-scroll">{T('به پایین اسکرول کن','Scroll to meet the team','مرّر لتتعرّف على الفريق')}</span>
       </section>
-      <section class="ab-scene ab-method" aria-labelledby="ab-how">
+      {scenes.map(({label,lead,end,desc,offset},n)=><section class:list={['ab-scene','ab-crew',n===1&&'ab-crew-next']} aria-labelledby={n===0?'ab-team':'ab-team-next'}>
         <div class="ab-copy">
-          <span class="ab-label">{T('شیوهٔ کار','How we work','طريقة العمل')}</span>
-          <h2 id="ab-how">{T('اول ببینیم چی باید حل بشه.','First, get clear on the problem.','أول شي، نفهم وش نحتاج نحل.')}</h2>
-          <p>{data.about[1].body[i]}</p>
+          <span class="ab-label">{label}</span>
+          <h2 id={n===0?'ab-team':'ab-team-next'}>{lead}<br/>{end}</h2>
+          <p>{desc}</p>
         </div>
-        <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[1]} /><path class="ab-line" pathLength="1" d={paths[1]} /></svg>
-        <ol class="ab-steps">{steps.map((step,n)=><li><span class="ab-step-number" aria-hidden="true">{i===0?['۰۱','۰۲','۰۳'][n]:i===2?['٠١','٠٢','٠٣'][n]:'0'+(n+1)}</span><strong>{step}</strong></li>)}</ol>
-      </section>
-      <section class="ab-scene ab-crew" aria-labelledby="ab-team">
-        <div class="ab-copy">
-          <span class="ab-label">{T('تیم جیگزا','The Jigsaw team','فريق جيغسو')}</span>
-          <h2 id="ab-team">{T('آدم‌های پشت کار','The people behind the work','الناس وراء الشغل')}</h2>
-          <p>{T('هر پروژه تیم خودش رو داره. طراحی، محتوا و اجرا رو کنار هم می‌ذاریم و از اول مشخصه با کی در ارتباطید.','We build the right team for each project, bringing design, content and production together. You’ll know who to talk to from day one.','نجمّع الفريق على حسب كل مشروع، من التصميم والمحتوى لين التنفيذ. ومن أول يوم تعرفون من يتابع معكم.')}</p>
-        </div>
-        <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[2]} /><path class="ab-line" pathLength="1" d={paths[2]} /></svg>
+        <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[n+1]} /><path class="ab-line" pathLength="1" d={paths[n+1]} /></svg>
         <ul class="ab-portraits" aria-label={T('نقش‌های تیم','Team roles','أدوار الفريق')}>
-          {roles.map((role)=><li class="ab-slot"><div aria-hidden="true" class="ab-photo"><span>{portrait}</span><svg width="26" viewBox="0 0 26 26" fill="none" stroke="currentColor"><path d="M2 9V2h7m8 0h7v7m0 8v7h-7m-8 0H2v-7"/></svg></div><strong>{role}</strong></li>)}
+          {roles.slice(offset,offset+3).map((role,j)=><li class:list={['ab-slot','ab-slot-'+j]}><div class="ab-photo" aria-hidden="true"><span>{portrait}</span></div><strong>{role}</strong></li>)}
         </ul>
-      </section>
+      </section>)}
       <svg class="ab-seam" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
     </div>
   </div>
   <div class="ab-end">
     <h2>{T('با هم چی می‌تونیم بسازیم؟','What could we build together?','إيش نقدر نبني مع بعض؟')}</h2>
+    <p>{data.about[0].body[i]}</p>
     <p>{data.about[2].body[i]}</p>
     <p>{T('با کسب‌وکارهای ایران، عمان و امارات همکاری می‌کنیم.','We work with businesses in Iran, Oman and the UAE.','نتعاون مع شركات في إيران وعُمان والإمارات.')}</p>
     <div><a class="button" href={pageHref(lang,'process')}>{T('ببینید چطور با هم کار می‌کنیم','See how we work','شوفوا كيف نشتغل معكم')}</a></div>

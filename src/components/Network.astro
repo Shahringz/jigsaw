@@ -1,5 +1,4 @@
 ---
-import { studioPuzzlePath } from '../data/studio-shapes';
 import { EditorialText } from "./EditorialText";
 import { assetHref, pageHref, networkSections, languages, translator, type Locale } from '../i18n';
 interface Props { lang: Locale; profile: boolean; }
@@ -36,38 +35,27 @@ const options=[
     <div class="nt-wrap">
       <section class="nt-hero" aria-labelledby="nt-title">
         <div class="nt-story">
-          <div class="nt-kicker">{tr('همکاری و توسعه','Partners & ventures','الشركاء والمشاريع')}</div>
-          <h1 class="nt-title" id="nt-title">{lang==='fa' ? <>شبکهٔ <em>جیگزا</em></> : lang==='ar' ? <>شبكة <em>جيغسو</em></> : <>The Jigsaw <em>Network</em></>}</h1>
+          <div class="nt-kicker">{tr('شبکهٔ جیگزا','Jigsaw Network','شبكة جيغسو')}</div>
+          <h1 class="nt-title" id="nt-title">{lang==='fa' ? <>تنها<br/><em>نمی‌سازیم.</em></> : lang==='ar' ? <>لا نبني<br/><em>وحدنا.</em></> : <>We don’t<br/><em>build alone.</em></>}</h1>
           <p class="nt-lead"><EditorialText language={lang} text={tr('اینجا می‌بینی با چه تیم‌هایی کار می‌کنیم و چه برندهایی رو داریم می‌سازیم.','Meet the teams we work with and the brands we’re building.','تعرّفوا على الفرق التي نعمل معها والعلامات التي نطوّرها.')}/></p>
         </div>
         <div class="nt-scene" data-nt-scene>
-      <svg viewBox="0 0 620 545" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="nt-glint" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#f8d45c"/><stop offset=".60" stop-color="#f5bd13"/><stop offset="1" stop-color="#e6a51a"/></linearGradient>
-          <pattern id="nt-stars" width="93" height="73" patternUnits="userSpaceOnUse"><circle cx="7" cy="8" r="1.1" fill="#d2c3a3" opacity=".34"/><circle cx="33" cy="36" r=".7" fill="#cec5a1" opacity=".28"/><circle cx="79" cy="58" r="1" fill="#a8986f" opacity=".38"/><circle cx="64" cy="17" r=".65" fill="#e1d7bc" opacity=".38"/></pattern>
-        </defs>
-        <rect width="620" height="545" fill="url(#nt-stars)"/>
-        <g transform="translate(310 272) rotate(-23)" fill="none">
-          <ellipse rx="235" ry="106" stroke="#d8d6cf" stroke-dasharray="2 7" opacity=".28"/>
-          <ellipse rx="182" ry="69" stroke="#c5c2b7" opacity=".31"/>
-          <ellipse rx="142" ry="49" stroke="#d7d0bc" opacity=".26"/>
-        </g>
-        <g class="nt-route-fallback" transform="scale(.62 .545)">
-          <path data-route="sbc" class="nt-live-route" d="M500 500C585 504 707 556 770 250"/>
-          <path data-route="namshiran" d="M500 500C352 463 284 520 190 690"/>
-          <path data-route="tethonic" d="M500 500C720 455 704 652 810 670"/>
-          <circle data-route="sbc" class="nt-live-route" cx="770" cy="250" r="7"/>
-          <circle data-route="namshiran" cx="190" cy="690" r="7"/>
-          <circle data-route="tethonic" cx="810" cy="670" r="7"/>
-        </g>
-        <g transform="translate(309 268) rotate(-13) scale(1.02) translate(-114 -139)">
-          <path d={studioPuzzlePath} fill="none" transform="translate(-13 14) rotate(24 114 139)" stroke="#d8d6cf" stroke-opacity=".38" stroke-dasharray="2 6" />
-          <path d={studioPuzzlePath} fill="#a47820" transform="translate(8 11)" stroke="#c99127" />
-          <path d={studioPuzzlePath} fill="url(#nt-glint)" stroke="#fff1aa" stroke-width="2" />
-        </g>
-
-      </svg>
-          <div class="nt-plate nt-mono" aria-hidden="true"><strong>{tr('نقشهٔ شبکه','Network map','خريطة الشبكة')}</strong></div>
+          <svg viewBox="0 0 390 315" preserveAspectRatio="none" aria-hidden="true">
+            <g class="nt-routes">
+              <path data-route="sbc" class="nt-live-route" pathLength="1" d="M-22 274C55 252 137 238 177 177S246 58 340 63"/>
+              <path data-route="namshiran" pathLength="1" d="M-22 274C65 191 178 243 222 211S260 148 345 176"/>
+              <path data-route="tethonic" pathLength="1" d="M-22 274C87 221 126 284 184 264S291 277 345 275"/>
+              <circle data-route="sbc" class="nt-live-route" cx="340" cy="63" r="5"/>
+              <circle data-route="namshiran" cx="345" cy="176" r="5"/>
+              <circle data-route="tethonic" cx="345" cy="275" r="5"/>
+            </g>
+            <path class="nt-diamond" d="M163 182l17-26 20 24-21 25Z"/>
+          </svg>
+          <div class="nt-map-labels" aria-hidden="true">
+            {options.map(option=>(
+              <a class="nt-map-label" data-nt-map-node={option.id} data-id={option.id} href={'#network-detail-'+option.id} tabindex="-1"><bdi>{option.name}</bdi></a>
+            ))}
+          </div>
           <button class="nt-pause" type="button" aria-pressed="false" hidden data-pause={tr('توقف حرکت','Pause animation','إيقاف الحركة')} data-play={tr('پخش حرکت','Play animation','تشغيل الحركة')}>{tr('توقف حرکت','Pause animation','إيقاف الحركة')}</button>
         </div>
         <div class="nt-chooser">
