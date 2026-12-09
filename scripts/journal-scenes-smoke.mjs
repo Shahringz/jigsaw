@@ -4,6 +4,8 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'google-ai-search-console': ['.jsn-ai-measure-beam','.jsn-ai-measure-token'],
+ 'instagram-admin-handover': ['.jsn-handover-first','.jsn-handover-signal','.jsn-handover-backup'],
  'ai-with-a-brief': ['.jsn-brief-piece', '.jsn-brief-color', '.jsn-brief-lines path', '.jsn-output-3'],
  'atl-btl-ttl-campaign': ['.jsn-wave', '.jsn-target-needle'],
  'brand-beyond-logo': ['.jsn-brand-mark', '.jsn-brand-box'],
@@ -29,7 +31,7 @@ for(const [name, engine] of Object.entries({chromium, firefox, webkit})){
    const living=page.locator('[data-living-cover]');
    await living.waitFor();
    assert.equal(await living.locator('.lc-shackle').count(),1,'vector fallback needs a separate hinged part');
-   assert.equal(await page.locator('[data-jj-card] [data-editorial-scene]').count(),9,'nine active archive motion scenes');
+   assert.equal(await page.locator('[data-jj-card] [data-editorial-scene]').count(),Object.keys(scenes).length,'registered archive motion scenes');
    for(const [slug, selectors] of Object.entries(scenes)) {
     const cover=page.locator(`[data-jj-card] [data-cover-id="${slug}"]`).first();
     await cover.scrollIntoViewIfNeeded();

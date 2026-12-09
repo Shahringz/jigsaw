@@ -109,9 +109,10 @@ for(const [engine,launcher] of engines){
       await navigate(normal,url);await normal.locator('[data-jj-motion]').waitFor({state:'visible'});
       check(await normal.locator('[data-jj-motion]').getAttribute('aria-pressed')==='false','motion initial state');
       check(await normal.locator('.jj-head-line>span').first().evaluate(e=>getComputedStyle(e).animationName!=='none'),'motion absent');
-      const scene=normal.locator('[data-editorial-scene]').first();const art=scene.locator('.jsn-brief-piece').first();
+      const sceneSelector='[data-editorial-scene="ai-with-a-brief"]';
+      const scene=normal.locator(sceneSelector);const art=scene.locator('.jsn-brief-piece').first();
       await scene.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-      await normal.waitForFunction(()=>{const el=document.querySelector('[data-editorial-scene]');return el&&el.hasAttribute('data-art-arrived')&&!el.classList.contains('jj-offscreen')&&el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0});
+      await normal.waitForFunction(selector=>{const el=document.querySelector(selector);return el&&el.hasAttribute('data-art-arrived')&&!el.classList.contains('jj-offscreen')&&el.getBoundingClientRect().top<innerHeight&&el.getBoundingClientRect().bottom>0},sceneSelector);
       const motionName=await art.evaluate(e=>getComputedStyle(e).animationName);check(motionName.startsWith('jsn-'),'wrong editorial animation: '+motionName);
       await normal.locator('[data-jj-motion]').click();
       check(await art.evaluate(el=>getComputedStyle(el).animationName==='none'),'editorial scene pause failed');

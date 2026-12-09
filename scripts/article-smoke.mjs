@@ -31,6 +31,14 @@ for(const [engine,launch] of engines){const browser=await launch.launch();try{
     check(await root.locator('[data-article-body] a[href*="joorchin.co"]').count()===0,'old discovery source link');
     check(await root.locator('[data-article-body] a[href^="https://"]').count()>0,'missing independent reference');
     if(!link.includes('instagram-engagement-quality')){const step=root.locator('[data-practice-step]').first();check(await step.count()===1,'practice prompt missing');await step.locator('summary').click();check(await step.evaluate(e=>e.open),'practice disclosure failed');check(await step.locator('p').isVisible(),'practice content hidden');await step.locator('summary').press('Enter');check(await step.evaluate(e=>!e.open),'keyboard disclosure failed');}
+    if(/\/(google-ai-search-console|instagram-admin-handover)\//.test(link)) {
+      const figure=root.locator('.ja-editorial-figure img');
+      check(await figure.count()===1,'missing editorial diagram');
+      await figure.scrollIntoViewIfNeeded();
+      await p.waitForFunction(()=>{const e=document.querySelector('.ja-editorial-figure img');return e?.complete && e.naturalWidth>0},{},{timeout:10000});
+      const size=await figure.evaluate(e=>{const box=e.getBoundingClientRect();return {width:box.width,height:box.height,authoredWidth:e.getAttribute('width'),authoredHeight:e.getAttribute('height'),alt:e.alt.trim().length,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight}});
+      check(size.alt>0 && size.authoredWidth==='600' && size.authoredHeight==='174' && size.width>0 && size.naturalHeight>0 && Math.abs(size.height/size.width-174/600)<0.02,'diagram proportions or alternative text: '+JSON.stringify(size));
+    }
     const headings=root.locator('[data-article-anchor]');if(await headings.count()){await headings.last().click();await p.waitForFunction(()=>Boolean(location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)))));check(await p.evaluate(()=>Boolean(document.getElementById(decodeURIComponent(location.hash.slice(1))))),'TOC click')}
     if(link.includes('instagram-engagement-quality')){const f=root.locator('[data-engagement-input]');await f.nth(4).fill('0');check(await root.locator('[data-engagement-result]').innerText()==='—','zero denominator');await f.nth(4).fill(lang==='fa'?'۱۰۰۰':lang==='ar'?'١٠٠٠':'1000');const expected=lang==='fa'?'۱۲٪':lang==='ar'?'١٢٪':'12%';check(await root.locator('[data-engagement-result]').innerText()===expected,'calculator localization');if(width!==320)await p.screenshot({path:'journal-screenshots/article-'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'})}
     check(!errors.length,'uncaught JavaScript: '+errors.join('; '));
