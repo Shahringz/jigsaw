@@ -16,9 +16,10 @@ It is 10 a.m. Your launch post is ready, but the lead Instagram admin is unreach
 
 **Coordinate official recovery.** Assign a person who knows which official route to use and how the brand controls its registered recovery channels where the platform allows. Delegated Business Suite permissions are not the same as the ability to recover an Instagram login or overturn a suspension. Document names and contact routes, never passwords, backup codes or one-time codes.
 
-![Three separate roles: publishing, managing permissions and coordinating official account recovery.](../../../media/jigsaw-instagram-continuity-roles.svg)
-
-*A role map for an Instagram business account. The three roles carry different permissions. Left to right: publishing, access management, recovery coordination.*
+<figure class="ja-editorial-figure">
+  <img src="../../../media/jigsaw-instagram-continuity-roles.svg" alt="Three separate roles: publishing, managing permissions and coordinating official account recovery." width="600" height="174" loading="lazy" decoding="async" />
+  <figcaption>A role map for an Instagram business account. The three roles carry different permissions. Left to right: publishing, access management, recovery coordination.</figcaption>
+</figure>
 
 ## Run a 15-minute drill without changing the account
 

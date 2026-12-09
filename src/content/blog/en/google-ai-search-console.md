@@ -16,9 +16,10 @@ Impression share and CTR answer different questions. In that card, impression sh
 
 Google also announced reporting for verified platform properties such as YouTube and Instagram. This is about how their content appears on Google, not how it performs inside the platforms. The combined property-group view is a separate, gradual rollout. Check what is available in your own property before promising a dashboard based on it.
 
-![Three measurement stages: a Google link impression, a click and a separately measured website outcome.](../../../media/jigsaw-ai-search-measurement-map.svg)
-
-*Jigsaw’s measurement map. This is a schematic, not the Google interface. Left to right: impression, click, site outcome.*
+<figure class="ja-editorial-figure">
+  <img src="../../../media/jigsaw-ai-search-measurement-map.svg" alt="Three measurement stages: a Google link impression, a click and a separately measured website outcome." width="600" height="174" loading="lazy" decoding="async" />
+  <figcaption>Jigsaw’s measurement map. This is a schematic, not the Google interface. Left to right: impression, click, site outcome.</figcaption>
+</figure>
 
 ## Fictional example: twice the impressions, the same clicks
 

@@ -31,3 +31,7 @@ html[dir=rtl] .ja .ja-diagram summary{padding:15px 14px 15px 31px}
 .ja [data-practice="connected-customer-journey"] .ja-diagram summary{min-height:86px;flex-direction:row;align-items:center;justify-content:start;padding-inline:18px 40px;gap:18px}
 .ja [data-practice="connected-customer-journey"] .ja-diagram li+li{margin-top:8px}
 @media(max-width:700px){.ja .ja-diagram summary{min-height:84px}.ja .ja-diagram details>p{font-size:1rem}}
+
+.ja .ja-editorial-figure { margin:2em 0; max-width:600px }
+.ja .ja-editorial-figure img { width:100%; display:block }
+.ja .ja-editorial-figure figcaption { margin-top:.65em; color:var(--ja-muted); font-size:.86em; line-height:1.55 }
