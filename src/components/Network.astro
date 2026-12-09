@@ -1,16 +1,25 @@
 ---
 import { EditorialText } from "./EditorialText";
-import { assetHref, pageHref, networkSections, navigationLabels, languages, translator, type Locale } from '../i18n';
+import { assetHref, pageHref, networkSections, languages, translator, type Locale } from '../i18n';
 interface Props { lang: Locale; profile: boolean; }
 const { lang, profile } = Astro.props;
 const tr = translator(lang);
 const i = languages[lang].index;
 const profileUrl = pageHref(lang, 'network/sbc');
 const partnerIntro = tr('تیم SBC در مسقط برای کسب‌وکارها نرم‌افزار می‌سازه؛ از سامانه‌های مدیریت شرکت تا وب‌سایت و اپلیکیشن.', 'Based in Muscat, SBC builds software for businesses, from management systems to websites and mobile apps.', 'فريق SBC في مسقط يطوّر حلول برمجية للشركات، من أنظمة الإدارة إلى المواقع وتطبيقات الجوال.');
+import '../styles/network-scene.css';
+const networkHome=pageHref(lang,'network');
+const partnershipUrl=pageHref(lang,'contact')+'?interest=partnership';
+const options=[
+ {id:'sbc',name:'SBC',status:tr('شریک فعال','Active partner','شريك حالي'),description:tr('همکار جیگزا در مسقط برای توسعهٔ وب‌سایت، اپلیکیشن و نرم‌افزار سازمانی.','Our partner in Muscat for websites, apps and business software.','شريك جيغسو في مسقط لتطوير المواقع والتطبيقات وبرامج إدارة الأعمال.')},
+ {id:'namshiran',name:tr('نمشیران','Namshiran','نمشيران'),status:tr('در حال توسعه','In development','قيد التطوير'),description:tr('پروژه‌ای برای تجربهٔ خرید آنلاین مد و پوشاک به زبان فارسی.','An online fashion shopping experience for Persian speakers.','تجربة تسوّق إلكترونية للأزياء باللغة الفارسية.')},
+ {id:'tethonic',name:tr('تتونیک','Tethonic','تِثونيك'),status:tr('در حال توسعه','In development','قيد التطوير'),description:tr('پروژه‌ای در حوزهٔ خدمات دارایی دیجیتال برای بازار خلیج فارس.','A digital asset services project for the Gulf market.','مشروع لخدمات الأصول الرقمية في أسواق الخليج.')}
+];
 ---
-<div class="wrap inner network-page">
-  {profile ? <>
-    <a class="textlink" href={pageHref(lang, 'network') + '#partners'}>{networkSections.partners[i]}</a>
+
+{profile ? (
+  <div class="wrap inner network-page">
+    <a class="textlink" href={networkHome + '#partners'}>{networkSections.partners[i]}</a>
     <div class="profile-heading">
       <img width="80" height="80" src={assetHref('media/sbc.svg')} alt="" />
       <div><h1 lang="en" dir="ltr">Senior Block Chain LLC</h1><p><EditorialText language={lang} text={tr('شریک تجاری جیگزا در عمان', 'Our business partner in Oman', 'شريك جيغسو في عُمان')}/></p></div>
@@ -20,38 +29,78 @@ const partnerIntro = tr('تیم SBC در مسقط برای کسب‌وکارها
       <p><EditorialText language={lang} text={tr('یکی از محصولاتشون SBC ERP هست. با این نرم‌افزار، بخش‌هایی مثل مالی، منابع انسانی و انبار می‌تونن توی یک سیستم مشترک کار کنن.', 'One of their products is SBC ERP. It brings finance, HR and inventory into a shared system so teams can work with the same information.', 'من منتجاتهم SBC ERP، نظام يجمع المالية والموارد البشرية والمخزون في مكان واحد، عشان الفرق تشتغل على نفس المعلومات.')}/></p>
       <a class="textlink" href="https://sbc.om/">{tr('وب‌سایت رسمی SBC', 'Visit the SBC website', 'موقع SBC الرسمي')} · <bdi>sbc.om</bdi></a>
     </div>
-  </> : <>
-    <div class="intro"><h1>{navigationLabels.network[i]}</h1>
-      <p><EditorialText language={lang} text={tr('بعضی کارها از یک همکاری شروع می‌شن، بعضی‌ها از ایده‌ای که توی استودیو شکل می‌گیره. اینجا می‌تونید هر دو رو دنبال کنید.', 'Some projects start with a partnership. Others begin as an idea inside the studio. You can follow both here.', 'بعض المشاريع تبدأ بشراكة، وبعضها بفكرة من داخل الاستوديو. هنا تقدرون تتابعون الاثنين.')}/></p>
-    </div>
-    <nav class="section-links" aria-label={navigationLabels.network[i]}>
-      {Object.entries(networkSections).map(([id, label]) => <a href={'#' + id}>{label[i]}</a>)}
-    </nav>
-    <section class="network-row" id="partners">
-      <h2>{networkSections.partners[i]}</h2>
-      <a class="partner-card" href={profileUrl}>
-        <div class="partner-brand" dir="ltr"><img src={assetHref('media/sbc.svg')} width="56" height="56" alt="" /><strong>SBC</strong></div>
-        <div><h3 lang="en" dir="ltr">Senior Block Chain LLC</h3>
-          <p><EditorialText language={lang} text={tr('شریک فعال جیگزا در مسقط، عمان', 'Active partner in Muscat, Oman', 'شريكنا الحالي في مسقط، عُمان')}/></p>
-          <span class="textlink">{tr('آشنایی با SBC', 'Meet SBC', 'تعرّفوا إلى SBC')}</span>
+  </div>
+) : (
+  <div class="jg-network" data-network-scene lang={lang}>
+    <div class="nt-wrap">
+      <section class="nt-hero" aria-labelledby="nt-title">
+        <div class="nt-story">
+          <div class="nt-kicker"><span class="nt-mono" lang="en" aria-hidden="true">JIGSAW STUDIO</span></div>
+          <h1 class="nt-title" id="nt-title">{lang==='fa' ? <>شبکهٔ <em>جیگزا</em></> : lang==='ar' ? <>شبكة <em>جيغسو</em></> : <>The Jigsaw <em>Network</em></>}</h1>
+          <p class="nt-lead"><EditorialText language={lang} text={tr('اینجا می‌بینی با چه تیم‌هایی کار می‌کنیم و چه برندهایی رو داریم می‌سازیم.','Meet the teams we work with and the brands we’re building.','تعرّفوا على الفرق التي نعمل معها والعلامات التي نطوّرها.')}/></p>
         </div>
-      </a>
-    </section>
-    <section class="network-row" id="ventures">
-      <h2>{networkSections.ventures[i]}</h2>
-      <ul class="venture-list">
-        <li><div><h3>{tr('نمشیران', 'Namshiran', 'نمشيران')}</h3>{lang !== 'en' && <bdi>Namshiran</bdi>}
-          <p><EditorialText language={lang} text={tr('یه تجربه خرید آنلاین فارسی برای مد و پوشاک.', 'A Persian-language online fashion shopping experience.', 'تجربة تسوّق إلكترونية للأزياء باللغة الفارسية.')}/></p></div>
-          <span class="venture-status">{tr('در حال توسعه', 'In development', 'قيد التطوير')}</span></li>
-        <li><div><h3>{tr('تتونیک', 'Tethonic', 'تِثونيك')}</h3>{lang !== 'en' && <bdi>Tethonic</bdi>}
-          <p><EditorialText language={lang} text={tr('پروژه‌ای در زمینه خدمات دارایی دیجیتال برای بازار خلیج فارس.', 'A digital asset services project for the Gulf market.', 'مشروع لخدمات الأصول الرقمية في أسواق الخليج.')}/></p></div>
-          <span class="venture-status">{tr('در حال توسعه', 'In development', 'قيد التطوير')}</span></li>
-      </ul>
-    </section>
-    <section class="network-row partnership" id="partnership">
-      <h2>{tr('با هم چی می‌تونیم بسازیم؟', 'What could we build together?', 'إيش نقدر نبني مع بعض؟')}</h2>
-      <div><p><EditorialText language={lang} text={tr('اگه کاری توی ذهنتونه که تخصص شما و جیگزا کنار هم به دردش می‌خوره، دوست داریم درباره‌ش بیشتر بدونیم.', 'Have something in mind that could use both your expertise and ours? We’d love to hear what you’re thinking.', 'عندكم فكرة تجمع خبرتكم مع خبرتنا؟ نحب نسمع عنها أكثر.')}/></p>
-      <a class="button" href={pageHref(lang, 'contact') + '?interest=partnership'}>{tr('دربارهٔ شراکت صحبت کنیم', 'Let’s talk about a partnership', 'خلّونا نتكلم عن الشراكة')}</a></div>
-    </section>
-  </>}
-</div>
+        <div class="nt-scene" data-nt-scene>
+      <svg viewBox="0 0 620 545" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="nt-glint" x1="0%" x2="100%" y1="0%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#fff5a2"/><stop offset=".42" stop-color="#ffce2d"/><stop offset="1" stop-color="#cf6d09"/></linearGradient>
+          <radialGradient id="nt-halo"><stop stop-color="#e7a42a" stop-opacity=".36"/><stop offset="1" stop-color="#e7a42a" stop-opacity="0"/></radialGradient>
+          <pattern id="nt-stars" width="93" height="73" patternUnits="userSpaceOnUse"><circle cx="7" cy="8" r="1.1" fill="#d2c3a3" opacity=".34"/><circle cx="33" cy="36" r=".7" fill="#cec5a1" opacity=".28"/><circle cx="79" cy="58" r="1" fill="#a8986f" opacity=".38"/><circle cx="64" cy="17" r=".65" fill="#e1d7bc" opacity=".38"/></pattern>
+        </defs>
+        <rect width="620" height="545" fill="url(#nt-stars)"/>
+        <ellipse cx="309" cy="272" rx="226" ry="180" fill="url(#nt-halo)"/>
+        <g transform="translate(310 272) rotate(-23)" fill="none">
+          <ellipse rx="235" ry="106" stroke="#958165" stroke-dasharray="2 7" opacity=".28"/>
+          <ellipse rx="182" ry="69" stroke="#b48a49" opacity=".31"/>
+          <ellipse rx="142" ry="49" stroke="#bd9b60" opacity=".26"/>
+        </g>
+        <g class="nt-route-fallback" transform="scale(.62 .545)">
+          <path data-route="sbc" class="nt-live-route" d="M500 500Q675 491 770 250"/>
+          <path data-route="namshiran" d="M500 500Q316 463 190 690"/>
+          <path data-route="tethonic" d="M500 500Q682 490 810 670"/>
+          <circle data-route="sbc" class="nt-live-route" cx="770" cy="250" r="7"/>
+          <circle data-route="namshiran" cx="190" cy="690" r="7"/>
+          <circle data-route="tethonic" cx="810" cy="670" r="7"/>
+        </g>
+        <g transform="translate(309 268) rotate(-15) scale(1.47)"><path d="M-59 -43H-17c-4-16 5-27 17-27s22 12 17 27h39v33c15-4 26 5 26 17 0 13-11 21-26 17v33H20c3-14-6-24-18-24-11 0-19 10-17 24h-44V23c15 4 25-4 25-16S-44-13-59-10Z" fill="#8a520f" transform="translate(8 11)" stroke="#ffbf3b" stroke-opacity=".6"/><path d="M-59 -43H-17c-4-16 5-27 17-27s22 12 17 27h39v33c15-4 26 5 26 17 0 13-11 21-26 17v33H20c3-14-6-24-18-24-11 0-19 10-17 24h-44V23c15 4 25-4 25-16S-44-13-59-10Z" fill="url(#nt-glint)" stroke="#ffe9a1" stroke-width="2"/></g>
+
+      </svg>
+          <div class="nt-plate nt-mono" aria-hidden="true" lang="en"><strong>NETWORK MAP</strong></div>
+          <button class="nt-pause" type="button" aria-pressed="false" hidden data-pause={tr('توقف حرکت','Pause animation','إيقاف الحركة')} data-play={tr('پخش حرکت','Play animation','تشغيل الحركة')}>{tr('توقف حرکت','Pause animation','إيقاف الحركة')}</button>
+        </div>
+        <div class="nt-chooser">
+          <section class="nt-group" id="partners" aria-labelledby="nt-partner-label">
+            <h2 id="nt-partner-label">{networkSections.partners[i]}</h2>
+            <div><a class="nt-pin" data-id="sbc" href="#network-detail-sbc"><bdi>SBC</bdi></a></div>
+          </section>
+          <section class="nt-group" id="ventures" aria-labelledby="nt-venture-label">
+            <h2 id="nt-venture-label">{networkSections.ventures[i]}</h2>
+            <div>{options.slice(1).map(option=>
+              <a class="nt-pin" data-id={option.id} href={'#network-detail-'+option.id}><bdi>{option.name}</bdi></a>
+            )}</div>
+          </section>
+        </div>
+        <div class="nt-inspectors">
+          {options.map(option=>(
+            <article class="nt-inspector" id={'network-detail-'+option.id} data-detail={option.id} aria-labelledby={'network-detail-heading-'+option.id}>
+              <h2 id={'network-detail-heading-'+option.id}><bdi>{option.name}</bdi> <span class="nt-status">{option.status}</span></h2>
+              <p><EditorialText language={lang} text={option.description}/></p>
+              {option.id==='sbc' && <a href={profileUrl}>{tr('آشنایی با شریک ما در عمان','Meet our partner in Oman','تعرّفوا على شريكنا في عُمان')}</a>}
+            </article>
+          ))}
+          <div class="nt-access-status" data-nt-announcer role="status" aria-atomic="true"></div>
+        </div>
+      </section>
+      <section class="nt-cta" id="partnership" aria-labelledby="nt-partnership-label">
+        <div>
+          <h2 id="nt-partnership-label">{networkSections.partnership[i]}</h2>
+          <p><EditorialText language={lang} text={tr('اگه ایده‌ای داری که تخصص‌هامون رو کنار هم می‌ذاره، دوست داریم بیشتر درباره‌ش بدونیم.','If you have an idea that brings our skills together, we’d love to hear it.','إذا كانت لديكم فكرة تجمع خبرتكم بخبرتنا، نودّ أن نسمعها.')}/></p>
+        </div>
+        <a href={partnershipUrl}>{tr('دربارهٔ شراکت حرف بزنیم','Discuss a partnership','لنتحدّث عن الشراكة')}</a>
+      </section>
+    </div>
+  </div>
+)}
+
+<script>
+  import '../scripts/network-scene';
+</script>
