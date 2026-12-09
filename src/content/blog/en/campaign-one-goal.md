@@ -18,3 +18,5 @@ Say the goal is to book showroom visits this week. “See the fabrics in person�
 For a booking campaign, track completed reservations and, if you can, visits that actually take place. For a new-product introduction, reach within the intended audience fits the job better. Don’t report that number as sales. Write down where the number will come from and what it won’t tell you.
 
 Once your objective is clear, use [the ATL, BTL and TTL guide](../atl-btl-ttl-campaign/) to think through the advertising mix.
+
+If you use Google Ads, its [guide to campaign objectives](https://support.google.com/google-ads/answer/7450050?hl=en) explains how the objective shapes the options you see when setting up a campaign.

@@ -20,3 +20,5 @@ Imagine a tea brand that uses natural light, paper backdrops and plain descripti
 ## Ask customers what gave it away
 
 Show a few people from your actual audience an unbranded example alongside other work. Ask which they recognise and why, without naming the cues you expect. Use their answers to decide what to test next, not to estimate recognition across the whole market.
+
+Further reading: [Jenni Romaniuk on distinctive brand assets](https://ebims.emdev.au/brands-of-distinction/) explains why a cue needs to be both recognisable and associated with your brand rather than a competitor.
