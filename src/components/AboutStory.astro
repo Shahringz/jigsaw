@@ -10,7 +10,7 @@ const roles=[
   T('برنامه‌ریز محتوا','Content planner','مخطط المحتوى'),T('توسعه‌دهنده','Developer','المطوّر'),
   T('عکاس','Photographer','المصوّر'),T('تدوینگر','Editor','المونتير'),
 ];
-const paths=['M0 400 H390','M445 361 C268 329 452 680 230 605 S130 712 -45 696','M-45 696 C103 707 135 448 251 513 S356 466 445 343'];
+const paths=['M445 361 C268 329 452 680 230 605 S130 712 -45 696','M-45 696 C103 707 135 448 251 513 S356 466 445 343'];
 const scenes=[
   {label:T('آدم‌های جیگزا','The Jigsaw team','فريق جيغسو'),lead:T('هرکسی','Every one of us','كل واحد منّا'),end:T('یه تکه.','is a piece.','قطعة.'),desc:T('از فکر اول تا اجرا، آدم‌های مختلف کار رو کامل می‌کنن.','From the first idea to the finished work, different people bring the pieces together.','من أول فكرة لين التنفيذ، كل شخص يكمّل الشغل بطريقته.'),offset:0},
   {label:T('آدم‌های جیگزا','The Jigsaw team','فريق جيغسو'),lead:T('کنار هم،','Together,','ومع بعض،'),end:T('کامل‌تریم.','we make it whole.','تكتمل الصورة.'),desc:T('هر پروژه تیم خودش رو داره. از اول می‌دونید چه کسی کار رو باهاتون جلو می‌بره.','Every project has its own team. You’ll know who’s working with you from day one.','لكل مشروع فريقه. ومن أول يوم تعرفون من يتابع الشغل معكم.'),offset:3},
@@ -40,7 +40,6 @@ const portrait=T('جای عکس','Photo to come','الصورة قريباً');
         </svg>
           </figure>
           <div class="ab-scroll"><span>{T('با تیم آشنا شو','Meet the team','تعرّف على الفريق')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
-          <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[0]} /><path class="ab-line" pathLength="1" d={paths[0]} /></svg>
         </div>
       </section>
       {scenes.map(({label,lead,end,desc,offset},n)=><section class:list={['ab-scene','ab-crew',n===1&&'ab-crew-next']} aria-labelledby={n===0?'ab-team':'ab-team-next'}>
@@ -50,7 +49,7 @@ const portrait=T('جای عکس','Photo to come','الصورة قريباً');
           <h2 id={n===0?'ab-team':'ab-team-next'}>{lead}{' '}<span>{end}</span></h2>
           <p>{desc}</p>
         </div>
-        <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[n+1]} /><path class="ab-line" pathLength="1" d={paths[n+1]} /></svg>
+        <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[n]} /><path class="ab-line" pathLength="1" d={paths[n]} /></svg>
         <ul class="ab-portraits" aria-label={T('نقش‌های تیم','Team roles','أدوار الفريق')}>
           {roles.slice(offset,offset+3).map((role,j)=><li class:list={['ab-slot','ab-slot-'+j]}><div class="ab-photo" aria-hidden="true"><svg viewBox="0 0 236 248"><path d={studioPuzzlePath}/></svg><span>{portrait}</span></div><div class="ab-role"><strong>{role}</strong><small aria-hidden="true">{numeral.format(offset+j+1)}</small></div></li>)}
         </ul>
