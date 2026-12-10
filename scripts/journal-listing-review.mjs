@@ -21,31 +21,40 @@ for (const name of names) {
         const title = [...document.querySelectorAll('.jj-head-line')].map(e=>e.getBoundingClientRect());
         const h = box('#jj-heading');
         const heading = box('#jj-archive-heading'), archiveHead = box('.jj-archive-head');
+        const total = box('[data-jj-count]'), search = box('.jj-search'), filter = box('.jj-filter');
+        const rtl = document.documentElement.dir === 'rtl';
+        const wide = q('[data-jj-card]');
+        const wideCopy = box('[data-jj-card] .jj-card-copy');
+        const meta = Array.from(wide.querySelectorAll('.jj-card-meta :is(.jj-card-category,time,.jj-read-time)')).map(v=>v.getBoundingClientRect());
         const date = box('.jj-feature-meta time'), dateBand = box('.jj-feature-meta');
         const arrow = box('.jj-feature-arrow'), duration = box('.jj-read small');
         const appArt = box('[data-jj-card] [data-cover-id=most-used-apps-2026]');
         const lockArt = box('[data-jj-lock-listing]');
         const phone = box('.jj-lock-phone');
         return {
-          archiveCentered:Math.abs((heading.left+heading.right)-(archiveHead.left+archiveHead.right))<4,
+          archiveAligned: Math.abs(heading.bottom-total.bottom)<15 &&
+            (rtl ? Math.abs(heading.right-archiveHead.right)<2 && Math.abs(total.left-archiveHead.left)<2 :
+              Math.abs(heading.left-archiveHead.left)<2 && Math.abs(total.right-archiveHead.right)<2),
+          toolsAligned: innerWidth<=700 ? search.bottom <= filter.top+1 :
+            (rtl ? search.right <= filter.left+1 : filter.right<=search.left+1),
+          coverAboveCopy: appArt.bottom<=wideCopy.top+2 && Math.abs(appArt.width-wideCopy.width)<3,
+          sameMetadataRow: meta.every(v=>Math.abs(v.y-meta[0].y)<3),
           inline:Math.abs(title[0].y-title[1].y)<4 && title.every(t=>t.left>=h.left-1&&t.right<=h.right+1),
           dateReady:document.documentElement.dir==='rtl' ? Math.abs(date.left-dateBand.left)<2 : Math.abs(date.right-dateBand.right)<2,
           minuteReady:Math.abs(arrow.x-duration.x)<duration.width+arrow.width+18 && arrow.top<duration.top && duration.bottom<arrow.bottom,
-          fittedApp:Math.abs(appArt.width/appArt.height-1.5)<.03,
+          fittedApp:Math.abs(appArt.width/appArt.height-(innerWidth>620?1.88:1.5))<.04,
           fittedLock:phone.top>lockArt.top && phone.bottom<lockArt.bottom && phone.left>lockArt.left && phone.right<lockArt.right,
           overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
         };
       });
-      assert(measured.archiveCentered && measured.inline && measured.dateReady && measured.minuteReady && measured.fittedApp && measured.fittedLock && measured.overflow<=2, locale+' '+width+' '+JSON.stringify(measured));
-      const studio = page.locator('[data-jj-studio-pick]');
-      assert.equal(await studio.getAttribute('href'),await page.locator('.jj-feature-link').getAttribute('href'));
-      assert((await page.request.get(new URL(await studio.getAttribute('href'),base).href)).ok());
-      const topic = page.locator('[data-jj-topic]');
-      const category = await topic.getAttribute('data-jj-topic');
+      assert(measured.archiveAligned && measured.toolsAligned && measured.coverAboveCopy && (width<900 || measured.sameMetadataRow) && measured.inline && measured.dateReady && measured.minuteReady && measured.fittedApp && measured.fittedLock && measured.overflow<=2, locale+' '+width+' '+JSON.stringify(measured));
+      assert.equal(await page.locator('.jj-feature-link .jj-feature-pick').count(),1);
+      assert.equal(await page.locator('.jj-editorial-links,.jj-edition').count(),0);
+      const topic = page.locator('[data-jj-category="social"]');
+      const category = await topic.getAttribute('data-jj-category');
       await topic.click();
-      assert.equal(await page.locator('[data-jj-category="'+category+'"]').getAttribute('aria-pressed'),'true');
+      assert.equal(await topic.getAttribute('aria-pressed'),'true');
       assert.equal(await page.locator('[data-jj-card]:visible').count(),await page.locator('[data-jj-card][data-category="'+category+'"]').count());
-      assert.equal(new URL(page.url()).hash,'#jj-archive');
       assert(await page.locator('[data-jj-motion]').isHidden(), 'respect the system motion preference without an inactive toggle');
       assert.equal(await page.locator('.jj-lock-shackle').evaluate(e=>getComputedStyle(e).animationName),'none');
       await page.close();
@@ -53,6 +62,12 @@ for (const name of names) {
 
     const page = await browser.newPage({viewport:{width:390,height:844},reducedMotion:'no-preference',hasTouch:true});
     await navigate(page,base+'/fa/blog/');
+    const button = page.locator('[data-jj-motion]');
+    assert.equal(await page.locator('.jj-feature > [data-jj-motion]').count(),1);
+    assert.equal(await page.locator('.jj-feature-link [data-jj-motion]').count(),0);
+    assert.match(await button.innerText(), /توقف انیمیشن/);
+    const art = await page.locator('.jj-feature-stage').boundingBox(), control = await button.boundingBox();
+    assert(control && art && control.height >= 44 && control.x>=art.x && control.x+control.width<=art.x+art.width && control.y>=art.y && control.y+control.height<=art.y+art.height);
     const sceneSelector = '[data-jj-card] [data-cover-id=most-used-apps-2026]';
     const scene = page.locator(sceneSelector), card = page.locator('[data-jj-card]').first();
     await scene.scrollIntoViewIfNeeded();
@@ -63,6 +78,18 @@ for (const name of names) {
       const cover = document.querySelector(sel);
       return Number(cover?.dataset.jjReplay)>0 && [...cover.querySelector('.jsn-app-install').getAnimations()].some(a=>a.currentTime<1200);
     },sceneSelector,{timeout:10000});
+    const firstReplay = Number(await scene.getAttribute('data-jj-replay'));
+    const repeatGap = await scene.evaluate((cover, first) => new Promise((resolve,reject) => {
+      const start = performance.now();
+      const timeout = setTimeout(()=>{listener.disconnect();reject(new Error('cover did not replay'))},4800);
+      const listener = new MutationObserver(() => {
+        if(Number(cover.dataset.jjReplay)>first){
+          clearTimeout(timeout); listener.disconnect(); resolve(performance.now()-start);
+        }
+      });
+      listener.observe(cover,{attributes:true,attributeFilter:['data-jj-replay']});
+    }), firstReplay);
+    assert(repeatGap >= 2000 && repeatGap <= 4200, 'cover holds briefly after the full reveal; got '+repeatGap);
     const oldLoop = await scene.getAttribute('data-jj-replay');
     await page.evaluate(()=>window.scrollTo(0,0));
     await scene.locator('xpath=self::*[contains(@class,"jj-offscreen")]').waitFor();
@@ -78,6 +105,6 @@ for (const name of names) {
     await page.emulateMedia({reducedMotion:'no-preference'});
     await page.locator('[data-jj-motion]').waitFor({state:'visible'});
     await page.close();
-    console.log('PASS listing layout, topic navigation, reveals, visible cover replay and pause:',name);
+    console.log('PASS listing layout, category filtering, staggered reveals, cover replay and pause:',name);
   } finally { await browser.close(); }
 }

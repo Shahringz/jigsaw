@@ -33,7 +33,6 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
   <section class="jj-masthead wrap" aria-labelledby="jj-heading" data-jj-opening>
     <div class="jj-opening-grid">
       <div class="jj-opening-copy">
-        <div class="jj-edition"><span><i></i>{tr('از دل استودیو','FROM THE STUDIO','من قلب الاستوديو')}</span><button type="button" hidden data-jj-motion aria-pressed="false" data-pause={tr('توقف حرکت','Pause motion','إيقاف الحركة')} data-play={tr('ادامهٔ حرکت','Resume motion','استئناف الحركة')}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path class="jj-icon-pause" d="M7 5v10m6-10v10"/><path class="jj-icon-play" d="m7 4 9 6-9 6Z"/></svg><span data-jj-motion-label>{tr('توقف حرکت','Pause motion','إيقاف الحركة')}</span></button></div>
         <div class="jj-title-row">
           <h1 id="jj-heading"><span class="jj-head-line"><span>{tr('ژورنال','JIGSAW','مجلة')}</span></span>{' '}<span class="jj-head-line jj-head-accent"><span>{tr('جیگزا','Journal','جيغسو')}</span></span></h1>
           <p class="jj-opening-statement">{tr('ایده‌هایی که می‌شود امتحان کرد.','Ideas you can put to work.','أفكار تستحق التجربة.')}</p>
@@ -41,12 +40,13 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
         <div class="jj-intro"><p>{tr('تحلیل و راهنمای عملی برای طراحی، تبلیغات و کار با هوش مصنوعی.','Practical guides and analysis on design, marketing and AI.','أدلة وتحليلات عملية في التصميم والتسويق والذكاء الاصطناعي.')}</p><a class="jj-jump" href="#jj-archive">{tr('بریم سراغ مطالب','Explore the journal','تصفّحوا المجلة')} <span aria-hidden="true">↓</span></a></div>
       </div>
       {featured && <div class="jj-feature">
+        <button type="button" class="jj-feature-motion" hidden data-jj-motion aria-pressed="false" data-pause={tr('توقف انیمیشن‌ها','Pause animations','إيقاف الرسوم المتحركة')} data-play={tr('ادامهٔ انیمیشن‌ها','Resume animations','استئناف الرسوم المتحركة')}><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="18" height="18" aria-hidden="true"><path class="jj-icon-pause" d="M7 5v10m6-10v10"/><path class="jj-icon-play" d="m7 4 9 6-9 6Z"/></svg><span data-jj-motion-label>{tr('توقف انیمیشن‌ها','Pause animations','إيقاف الرسوم المتحركة')}</span></button>
         <a data-astro-reload data-astro-prefetch="false" class="jj-feature-link" href={href(featured.id)}>
           <div class="jj-feature-stage">
             <JournalArt kind={featured.data.category} slug={featured.id.split('/')[1]} image={featured.data.image} alt={featured.data.imageAlt} eager={true}/>
           </div>
           <div class="jj-feature-copy" data-box-text-reveal>
-            <div class="jj-feature-meta"><time datetime={featured.data.date.toISOString().slice(0,10)}>{displayDate(featured.data.date,lang)}</time></div>
+            <div class="jj-feature-meta"><span class="jj-feature-pick">{tr('انتخاب استودیو','Studio pick','اختيار الاستوديو')}</span><time datetime={featured.data.date.toISOString().slice(0,10)}>{displayDate(featured.data.date,lang)}</time></div>
             <h2 data-box-line="title"><span>{featured.data.title}</span></h2>
             <p data-box-line="lead"><span>{featuredDeck}</span></p>
             <div class="jj-read">
@@ -58,33 +58,28 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
         </a>
       </div>}
     </div>
-    {featured && <nav class="jj-editorial-links" aria-label={tr('دربارهٔ مطلب برگزیده','About the featured story','عن المقال المختار')}>
-      <a href={href(featured.id)} class="jj-editorial-link" data-jj-studio-pick>
-        <span class="jj-editorial-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22"><path d="M7 3h10v17l-5-3-5 3V3Z"/><path d="M10 8h4m-2-2v4"/></svg></span>
-        <span><strong>{tr('انتخاب استودیو','Studio pick','اختيار الاستوديو')}</strong><small>{tr('مطلبی که تیم جیگزا برای شروع پیشنهاد می‌ده.','Our recommended story to start with.','مقال ينصح فريق جيغسو بالبدء به.')}</small></span>
-      </a>
-      <a href="#jj-archive" class="jj-editorial-link" data-jj-topic={featured.data.category}>
-        <span class="jj-editorial-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="22" height="22"><path d="M3 5h18v12H10l-5 4v-4H3V5Z"/><path d="M7 10h10m-10 3h7"/></svg></span>
-        <span><strong>{blogCategories[featured.data.category][i]}</strong><small>{tr('مطالب بیشتری از همین موضوع ببین.','Browse more articles on this topic.','تصفّح المزيد من المقالات في هذا الموضوع.')}</small></span>
-      </a>
-    </nav>}
   </section>
   <section id="jj-archive" class="jj-archive wrap" aria-labelledby="jj-archive-heading">
     <div class="jj-archive-head"><h2 id="jj-archive-heading" tabindex="-1" data-section-heading-reveal><span>{tr('تازه‌ترین مطالب','Latest articles','أحدث المقالات')}</span></h2><span class="jj-tally" data-jj-count role="status" aria-live="polite">{num(posts.length)} {countLabel}</span></div>
     <div class="jj-controls" data-jj-controls hidden>
+      <div class="jj-search" data-jj-reveal><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg><input data-jj-query type="search" aria-label={tr('جست‌وجوی مطالب','Search stories','ابحثوا في المقالات')} placeholder={tr('جست‌وجو در مطالب','Search articles','ابحث في المقالات')}/></div>
       <div class="jj-filter" data-jj-reveal role="group" aria-label={tr('دسته‌بندی مطالب','Filter stories','تصنيفات المقالات')}>
         <button type="button" data-jj-category="all" aria-pressed="true">{tr('همه مطالب','All stories','كل المقالات')}</button>
         {categories.map(c=><button type="button" data-jj-category={c} aria-pressed="false">{blogCategories[c][i]}</button>)}
       </div>
-      <div class="jj-search" data-jj-reveal><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15 15 6 6" stroke="currentColor" stroke-width="2"/></svg><input data-jj-query type="search" aria-label={tr('جست‌وجوی مطالب','Search stories','ابحثوا في المقالات')} placeholder={tr('جست‌وجو در مطالب','Search articles','ابحث في المقالات')}/></div>
     </div>
     <div class="jj-grid" data-jj-grid>
       {posts.map((post,n)=><article class="jj-card" data-box-text-reveal data-box-beat={n%3} data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
         <a data-astro-reload data-astro-prefetch="false" href={href(post.id)}><JournalArt kind={post.data.category} slug={post.id.split('/')[1]} image={post.data.image} alt={post.data.imageAlt} listing={true}/>
           <div class="jj-card-copy">
-          <div class="jj-card-meta"><span>{blogCategories[post.data.category][i]}</span><span dir="ltr">{num(String(n+1).padStart(2,'0'))}</span></div>
+          <div class="jj-card-meta">
+            <span class="jj-card-category">{blogCategories[post.data.category][i]}</span>
+            <time datetime={post.data.date.toISOString().slice(0,10)}>{displayDate(post.data.date,lang)}</time>
+            <span class="jj-read-time">{minuteLabel(readTime(post.body))}</span>
+            <span class="jj-card-number" dir="ltr">{num(String(n+1).padStart(2,'0'))}</span>
+          </div>
           <h3 data-box-line="title"><span>{post.data.title}</span></h3><p data-box-line="lead"><span>{post.data.description}</span></p>
-          <div class="jj-card-foot"><time datetime={post.data.date.toISOString().slice(0,10)}>{displayDate(post.data.date,lang)}</time><span class="jj-read-time">{minuteLabel(readTime(post.body))}</span><span class="jj-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+          <div class="jj-card-foot" aria-hidden="true"><span class="jj-arrow"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
           </div>
         </a>
       </article>)}
