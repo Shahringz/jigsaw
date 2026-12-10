@@ -22,6 +22,14 @@ const featuredDeck = featured?.id.endsWith('/instagram-account-suspensions-2026'
 const countLabel = tr('مطلب','stories','مقالات');
 const readTime = (body: string | undefined) => Math.max(1,Math.ceil((body??'').trim().split(/\s+/).length/180));
 const minuteLabel = (n: number) => tr(num(n)+' دقیقه مطالعه',num(n)+' min read',num(n)+' دقيقة قراءة');
+function listingTitle(id: string, title: string) {
+  // Break at the editorial phrase boundary in these two Persian cards.
+  // Titles on article pages and the searchable metadata stay unchanged.
+  const mark = lang==='fa' && id.endsWith('/social-platforms-for-business') ? '؟'
+    : lang==='fa' && id.endsWith('/most-used-apps-2026') ? '؛' : '';
+  const split = mark ? title.indexOf(mark) : -1;
+  return split >= 0 ? [title.slice(0,split+1),title.slice(split+1).trim()] : [title,''];
+}
 const pairs = [{bg:'#f5bd13',fg:'#22221f',label:tr('زرد و زغالی','Yellow & charcoal','أصفر وفحمي')},{bg:'#22221f',fg:'#ffffff',label:tr('زغالی و سفید','Charcoal & white','فحمي وأبيض')},{bg:'#ffffff',fg:'#ae373a',label:tr('سفید و قرمز','White & red','أبيض وأحمر')}];
 function luminance(hex:string){const rgb=hex.slice(1).match(/../g)!.map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
 function contrast(bg:string,fg:string){const a=luminance(bg),b=luminance(fg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
@@ -69,20 +77,18 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
       </div>
     </div>
     <div class="jj-grid" data-jj-grid>
-      {posts.map((post,n)=><article class="jj-card" data-box-text-reveal data-box-beat={n%3} data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
+      {posts.map((post,n)=>{const [lead,continuation]=listingTitle(post.id,post.data.title); return <article class="jj-card" data-box-text-reveal data-box-beat={n%3} data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
         <a data-astro-reload data-astro-prefetch="false" href={href(post.id)}><JournalArt kind={post.data.category} slug={post.id.split('/')[1]} image={post.data.image} alt={post.data.imageAlt} listing={true}/>
           <div class="jj-card-copy">
           <div class="jj-card-meta">
             <span class="jj-card-category">{blogCategories[post.data.category][i]}</span>
-            <time datetime={post.data.date.toISOString().slice(0,10)}>{displayDate(post.data.date,lang)}</time>
-            <span class="jj-read-time">{minuteLabel(readTime(post.body))}</span>
-            <span class="jj-card-number" dir="ltr">{num(String(n+1).padStart(2,'0'))}</span>
+            <span class="jj-card-number" dir="ltr" aria-hidden="true">{num(String(n+1).padStart(2,'0'))}</span>
           </div>
-          <h3 data-box-line="title"><span>{post.data.title}</span></h3><p data-box-line="lead"><span>{post.data.description}</span></p>
-          <div class="jj-card-foot" aria-hidden="true"><span class="jj-arrow"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+          <h3 data-box-line="title"><span>{lead}{continuation && <><br class="jj-title-break"/>{' '}{continuation}</>}</span></h3><p data-box-line="lead"><span>{post.data.description}</span></p>
+          <div class="jj-card-foot"><time datetime={post.data.date.toISOString().slice(0,10)}>{displayDate(post.data.date,lang)}</time><span class="jj-read-time">{minuteLabel(readTime(post.body))}</span><span class="jj-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
           </div>
         </a>
-      </article>)}
+      </article>})}
     </div>
     <div data-jj-empty class="jj-empty" hidden><h3>{tr('مطلبی پیدا نشد','No articles found','لم نجد مقالات مطابقة')}</h3><p>{tr('واژهٔ دیگری را امتحان کنید یا همهٔ مطالب را ببینید.','Try another word or browse all stories.','جرّب كلمة أخرى أو تصفّح جميع المقالات.')}</p><button type="button" data-jj-reset>{tr('همه مطالب','All stories','كل المقالات')}</button></div>
   </section>

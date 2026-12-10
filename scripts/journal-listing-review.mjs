@@ -25,7 +25,23 @@ for (const name of names) {
         const rtl = document.documentElement.dir === 'rtl';
         const wide = q('[data-jj-card]');
         const wideCopy = box('[data-jj-card] .jj-card-copy');
-        const meta = Array.from(wide.querySelectorAll('.jj-card-meta :is(.jj-card-category,time,.jj-read-time)')).map(v=>v.getBoundingClientRect());
+        const allCards = Array.from(document.querySelectorAll('[data-jj-card]'));
+        const rows = new Map();
+        for (const card of allCards) {
+          const key = Math.round(card.getBoundingClientRect().top);
+          const arrow = card.querySelector('.jj-card-foot .jj-arrow').getBoundingClientRect();
+          const divider = card.querySelector('.jj-card-foot').getBoundingClientRect();
+          const group = rows.get(key) || [];
+          group.push({arrow:arrow.top, divider:divider.top, bottom:card.getBoundingClientRect().bottom});
+          rows.set(key,group);
+        }
+        const foot = wide.querySelector('.jj-card-foot');
+        const dateBox = foot.querySelector('time').getBoundingClientRect();
+        const minuteBox = foot.querySelector('.jj-read-time').getBoundingClientRect();
+        const arrowBox = foot.querySelector('.jj-arrow').getBoundingClientRect();
+        const footBox = foot.getBoundingClientRect();
+        const number = wide.querySelector('.jj-card-number').getBoundingClientRect();
+        const metaBox = wide.querySelector('.jj-card-meta').getBoundingClientRect();
         const date = box('.jj-feature-meta time'), dateBand = box('.jj-feature-meta');
         const arrow = box('.jj-feature-arrow'), duration = box('.jj-read small');
         const appArt = box('[data-jj-card] [data-cover-id=most-used-apps-2026]');
@@ -38,7 +54,10 @@ for (const name of names) {
           toolsAligned: innerWidth<=700 ? search.bottom <= filter.top+1 :
             (rtl ? search.right <= filter.left+1 : filter.right<=search.left+1),
           coverAboveCopy: appArt.bottom<=wideCopy.top+2 && Math.abs(appArt.width-wideCopy.width)<3,
-          sameMetadataRow: meta.every(v=>Math.abs(v.y-meta[0].y)<3),
+          rowsAligned: [...rows.values()].every(row=>row.every(v=>Object.keys(v).every(key=>Math.abs(v[key]-row[0][key])<2))),
+          footAligned: rtl ? Math.abs(dateBox.right-footBox.right)<2 && Math.abs(arrowBox.left-footBox.left)<2 && Math.abs(number.left-metaBox.left)<2:
+            Math.abs(dateBox.left-footBox.left)<2 && Math.abs(arrowBox.right-footBox.right)<2 && Math.abs(number.right-metaBox.right)<2,
+          minuteNearArrow: (rtl ? minuteBox.left-arrowBox.right : arrowBox.left-minuteBox.right) < 14,
           inline:Math.abs(title[0].y-title[1].y)<4 && title.every(t=>t.left>=h.left-1&&t.right<=h.right+1),
           dateReady:document.documentElement.dir==='rtl' ? Math.abs(date.left-dateBand.left)<2 : Math.abs(date.right-dateBand.right)<2,
           minuteReady:Math.abs(arrow.x-duration.x)<duration.width+arrow.width+18 && arrow.top<duration.top && duration.bottom<arrow.bottom,
@@ -47,8 +66,14 @@ for (const name of names) {
           overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
         };
       });
-      assert(measured.archiveAligned && measured.toolsAligned && measured.coverAboveCopy && (width<900 || measured.sameMetadataRow) && measured.inline && measured.dateReady && measured.minuteReady && measured.fittedApp && measured.fittedLock && measured.overflow<=2, locale+' '+width+' '+JSON.stringify(measured));
+      assert(measured.archiveAligned && measured.toolsAligned && measured.coverAboveCopy && measured.rowsAligned && measured.footAligned && measured.minuteNearArrow && measured.inline && measured.dateReady && measured.minuteReady && measured.fittedApp && measured.fittedLock && measured.overflow<=2, locale+' '+width+' '+JSON.stringify(measured));
       assert.equal(await page.locator('.jj-feature-link .jj-feature-pick').count(),1);
+      const breaks = await page.locator('[data-jj-card] h3 .jj-title-break').count();
+      assert.equal(breaks,locale==='fa'?2:0);
+      if(locale==='fa') for(const [slug,mark] of [['most-used-apps-2026','؛'],['social-platforms-for-business','؟']]){
+        const title=page.locator('.jj-card a[href$="/'+slug+'/"] h3 .jj-title-break');
+        assert(await title.evaluate((node,punctuation)=>node.previousSibling?.textContent.endsWith(punctuation),mark));
+      }
       assert.equal(await page.locator('.jj-editorial-links,.jj-edition').count(),0);
       const topic = page.locator('[data-jj-category="social"]');
       const category = await topic.getAttribute('data-jj-category');
