@@ -7,7 +7,9 @@ const tr = translator(lang);
 const i = languages[lang].index;
 const profileUrl = pageHref(lang, 'network/sbc');
 const partnerIntro = tr('تیم SBC در مسقط برای کسب‌وکارها نرم‌افزار می‌سازه؛ از سامانه‌های مدیریت شرکت تا وب‌سایت و اپلیکیشن.', 'Based in Muscat, SBC builds software for businesses, from management systems to websites and mobile apps.', 'فريق SBC في مسقط يطوّر حلول برمجية للشركات، من أنظمة الإدارة إلى المواقع وتطبيقات الجوال.');
-import '../styles/network-scene.css';
+import '../styles/network-editorial.css';
+import storefrontSvg from '../../public/media/network-namshiran-editorial.svg?raw';
+import paymentsSvg from '../../public/media/network-tethonic-editorial.svg?raw';
 const networkHome=pageHref(lang,'network');
 const partnershipUrl=pageHref(lang,'contact')+'?interest=partnership';
 const options=[
@@ -31,67 +33,74 @@ const options=[
     </div>
   </div>
 ) : (
-  <div class="jg-network" data-network-scene lang={lang}>
-    <div class="nt-wrap">
-      <section class="nt-hero" aria-labelledby="nt-title">
-        <div class="nt-story">
-          <div class="nt-kicker">{tr('شبکهٔ جیگزا','Jigsaw Network','شبكة جيغسو')}</div>
-          <h1 class="nt-title" id="nt-title">{lang==='fa' ? <>تنها<br/><em>نمی‌سازیم.</em></> : lang==='ar' ? <>لا نبني<br/><em>وحدنا.</em></> : <>We don’t<br/><em>build alone.</em></>}</h1>
-          <p class="nt-lead"><EditorialText language={lang} text={tr('اینجا می‌بینی با چه تیم‌هایی کار می‌کنیم و چه برندهایی رو داریم می‌سازیم.','Meet the teams we work with and the brands we’re building.','تعرّفوا على الفرق التي نعمل معها والعلامات التي نطوّرها.')}/></p>
-        </div>
-        <div class="nt-scene" data-nt-scene>
-          <svg viewBox="0 0 390 315" preserveAspectRatio="none" aria-hidden="true">
-            <g class="nt-routes">
-              <path data-route="sbc" class="nt-live-route" pathLength="1" d="M-22 274C55 252 137 238 177 177S246 58 340 63"/>
-              <path data-route="namshiran" pathLength="1" d="M-22 274C65 191 178 243 222 211S260 148 345 176"/>
-              <path data-route="tethonic" pathLength="1" d="M-22 274C87 221 126 284 184 264S291 277 345 275"/>
-              <circle data-route="sbc" class="nt-live-route" cx="340" cy="63" r="5"/>
-              <circle data-route="namshiran" cx="345" cy="176" r="5"/>
-              <circle data-route="tethonic" cx="345" cy="275" r="5"/>
-            </g>
-            <path class="nt-diamond" d="M163 182l17-26 20 24-21 25Z"/>
-          </svg>
-          <div class="nt-map-labels" aria-hidden="true">
-            {options.map(option=>(
-              <a class="nt-map-label" data-nt-map-node={option.id} data-id={option.id} href={'#network-detail-'+option.id} tabindex="-1"><bdi>{option.name}</bdi></a>
-            ))}
-          </div>
-          <button class="nt-pause" type="button" aria-pressed="false" hidden data-pause={tr('توقف حرکت','Pause animation','إيقاف الحركة')} data-play={tr('پخش حرکت','Play animation','تشغيل الحركة')}>{tr('توقف حرکت','Pause animation','إيقاف الحركة')}</button>
-        </div>
-        <div class="nt-chooser">
-          <section class="nt-group" id="partners" aria-labelledby="nt-partner-label">
-            <h2 id="nt-partner-label">{networkSections.partners[i]}</h2>
-            <div><a class="nt-pin" data-id="sbc" href="#network-detail-sbc"><bdi>SBC</bdi></a></div>
-          </section>
-          <section class="nt-group" id="ventures" aria-labelledby="nt-venture-label">
-            <h2 id="nt-venture-label">{networkSections.ventures[i]}</h2>
-            <div>{options.slice(1).map(option=>
-              <a class="nt-pin" data-id={option.id} href={'#network-detail-'+option.id}><bdi>{option.name}</bdi></a>
-            )}</div>
-          </section>
-        </div>
-        <div class="nt-inspectors">
-          {options.map(option=>(
-            <article class="nt-inspector" id={'network-detail-'+option.id} data-detail={option.id} aria-labelledby={'network-detail-heading-'+option.id}>
-              <h2 id={'network-detail-heading-'+option.id}><bdi>{option.name}</bdi> <span class="nt-status">{option.status}</span></h2>
-              <p><EditorialText language={lang} text={option.description}/></p>
-              {option.id==='sbc' && <a href={profileUrl}>{tr('آشنایی با شریک ما در عمان','Meet our partner in Oman','تعرّفوا على شريكنا في عُمان')}</a>}
-            </article>
-          ))}
-          <div class="nt-access-status" data-nt-announcer role="status" aria-atomic="true"></div>
-        </div>
-      </section>
-      <section class="nt-cta" id="partnership" aria-labelledby="nt-partnership-label">
+<div class="nx" lang={lang} data-nx>
+    <section class="nx-hero" aria-labelledby="nx-title">
+      <div class="wrap nx-hero-grid">
         <div>
-          <h2 id="nt-partnership-label">{networkSections.partnership[i]}</h2>
-          <p><EditorialText language={lang} text={tr('اگه ایده‌ای داری که تخصص‌هامون رو کنار هم می‌ذاره، دوست داریم بیشتر درباره‌ش بدونیم.','If you have an idea that brings our skills together, we’d love to hear it.','إذا كانت لديكم فكرة تجمع خبرتكم بخبرتنا، نودّ أن نسمعها.')}/></p>
+          <p class="nx-label">{tr('شبکهٔ جیگزا','Jigsaw Network','شبكة جيغسو')}</p>
+          <h1 id="nx-title">{tr('با هم چی می‌سازیم؟','What can we build together?','ماذا نبني معًا؟')}</h1>
+          <p class="nx-intro">{tr('تیم‌هایی که کنارشان کار می‌کنیم و پروژه‌هایی که داریم می‌سازیم.','Meet the teams we work with and the projects we’re building.','فرق نعمل معها ومشاريع نطوّرها.')}</p>
+          <a class="nx-jump" href="#partners">{tr('آشنایی با شبکه','Explore the network','تعرّف على الشبكة')} <span aria-hidden="true">↓</span></a>
         </div>
-        <a href={partnershipUrl}>{tr('دربارهٔ شراکت حرف بزنیم','Discuss a partnership','لنتحدّث عن الشراكة')}</a>
-      </section>
+        <div class="nx-brand" aria-hidden="true">
+          <div class="nx-marque" dir="ltr"><img src={assetHref('media/mark.webp')} alt="" /><strong>JIGSAW</strong></div>
+          <span class="nx-mark" aria-hidden="true">+</span>
+        </div>
+      </div>
+    </section>
+    <div class="wrap nx-index" aria-label={tr('بخش‌های صفحه','On this page','في هذه الصفحة')}>
+      <a href="#partners">{networkSections.partners[i]}</a>
+      <a href="#ventures">{networkSections.ventures[i]}</a>
+      <a href="#partnership">{networkSections.partnership[i]}</a>
     </div>
+    <section class="nx-partner" id="partners" aria-labelledby="network-detail-heading-sbc" data-nx-partner>
+      <div class="wrap nx-grid" id="network-detail-sbc">
+        <div class="nx-copy">
+          <p class="nx-label">{tr('همکاری در عمان','Collaboration in Oman','تعاون في عُمان')}</p>
+          <h2 id="network-detail-heading-sbc">{tr('جیگزا و SBC','Jigsaw and SBC','جيغسو وSBC')}</h2>
+          <p>{options[0].description}</p>
+          <a class="nx-text-link" href={profileUrl}>{tr('آشنایی با تیم SBC','Meet the SBC team','تعرّف على فريق SBC')} <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="nx-join" aria-hidden="true">
+          <div class="nx-join-stage">
+            <div class="nx-join-wire"></div>
+            <div class="nx-tile nx-tile-brand"><img src={assetHref('media/mark.webp')} alt="" /></div>
+            <div class="nx-tile nx-tile-partner"><img src={assetHref('media/sbc.svg')} alt="" /></div>
+          </div>
+          <span class="nx-artnote">JIGSAW / MUSCAT</span>
+        </div>
+      </div>
+    </section>
+    <section class="nx-ventures wrap" id="ventures" aria-labelledby="nx-ventures-label">
+      <div class="nx-ventures-head">
+        <p class="nx-label">{tr('پروژه‌های جیگزا','Jigsaw projects','مشاريع جيغسو')}</p>
+        <h2 id="nx-ventures-label">{networkSections.ventures[i]}</h2>
+      </div>
+      {options.slice(1).map((option, ix) => (
+        <article class:list={['nx-grid','nx-project','nx-project-'+option.id]} id={'network-detail-'+option.id} aria-labelledby={'network-detail-heading-'+option.id}>
+          <div class="nx-copy">
+            <p class="nx-label">{option.status}</p>
+            <h3 id={'network-detail-heading-'+option.id}><bdi>{option.name}</bdi></h3>
+            <p>{option.description}</p>
+          </div>
+          <figure class="nx-art">
+            <div class="nx-illustration" aria-hidden="true" set:html={ix===0?storefrontSvg:paymentsSvg} />
+            <figcaption class="nx-artnote">{ix===0?'NAMSHIRAN / FASHION':'TETHONIC / DIGITAL ASSETS'}</figcaption>
+          </figure>
+        </article>
+      ))}
+    </section>
+    <section class="nx-close" id="partnership" aria-labelledby="nx-partnership-title">
+      <div class="wrap nx-close-grid">
+        <div>
+          <p class="nx-label">{networkSections.partnership[i]}</p>
+          <h2 id="nx-partnership-title">{tr('با هم روی ایده‌ات کار کنیم؟','Want to build something together?','هل نبني شيئًا معًا؟')}</h2>
+        </div>
+        <a class="nx-jump" href={partnershipUrl}>{tr('دربارهٔ همکاری حرف بزنیم','Talk about a partnership','لنتحدّث عن الشراكة')} <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
   </div>
-)}
-
+)}}
 <script>
-  import '../scripts/network-scene';
+  import '../scripts/network-editorial';
 </script>
