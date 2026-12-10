@@ -19,8 +19,6 @@ const numeral=new Intl.NumberFormat(lang,{minimumIntegerDigits:2});
 const portrait=T('جای عکس','Photo to come','الصورة قريباً');
 ---
 <div class="about-story" data-about-story aria-label={T('دربارهٔ جیگزا','About Jigsaw','عن جيغسو')}>
-  <div class="ab-reel">
-    <div class="ab-stage">
       <section class="ab-scene ab-intro" aria-labelledby="ab-title">
         <div class="ab-frame ab-opening wrap">
           <div class="ab-copy">
@@ -39,31 +37,28 @@ const portrait=T('جای عکس','Photo to come','الصورة قريباً');
           <path d="M268 66h35m-17-18v36M46 257h25m-13-13v26" stroke="#ae373a" stroke-width="2"/>
         </svg>
           </figure>
-          <div class="ab-scroll"><span>{T('با تیم آشنا شو','Meet the team','تعرّف على الفريق')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <a class="ab-scroll" href="#ab-team"><span>{T('با تیم آشنا شو','Meet the team','تعرّف على الفريق')}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-5-5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
         </div>
       </section>
       {scenes.map(({label,lead,end,desc,offset},n)=><section class:list={['ab-scene','ab-crew',n===1&&'ab-crew-next']} aria-labelledby={n===0?'ab-team':'ab-team-next'}>
         <div class="ab-frame ab-team-frame wrap">
-        <div class="ab-copy">
+        <div class="ab-copy" data-ab-enter>
           <span class="ab-label">{label}</span>
           <h2 id={n===0?'ab-team':'ab-team-next'}>{lead}{' '}<span>{end}</span></h2>
           <p>{desc}</p>
         </div>
         <svg class="ab-ribbon" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path class="ab-rail" d={paths[n]} /><path class="ab-line" pathLength="1" d={paths[n]} /></svg>
         <ul class="ab-portraits" aria-label={T('نقش‌های تیم','Team roles','أدوار الفريق')}>
-          {roles.slice(offset,offset+3).map((role,j)=><li class:list={['ab-slot','ab-slot-'+j]}><div class="ab-photo" aria-hidden="true"><svg viewBox="0 0 236 248"><path d={studioPuzzlePath}/></svg><span>{portrait}</span></div><div class="ab-role"><strong>{role}</strong><small aria-hidden="true">{numeral.format(offset+j+1)}</small></div></li>)}
+          {roles.slice(offset,offset+3).map((role,j)=><li class:list={['ab-slot','ab-slot-'+j]} data-ab-enter style={`--ab-delay:${j*95}ms`}><div class="ab-photo" aria-hidden="true"><svg viewBox="0 0 236 248"><path d={studioPuzzlePath}/></svg><span>{portrait}</span></div><div class="ab-role"><strong>{role}</strong><small aria-hidden="true">{numeral.format(offset+j+1)}</small></div></li>)}
         </ul>
         </div>
       </section>)}
-      <svg class="ab-seam" viewBox="0 0 390 800" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
-    </div>
-  </div>
   <section class="ab-end wrap" aria-labelledby="ab-next">
-    <div class="ab-end-title">
+    <div class="ab-end-title" data-ab-enter>
     <span class="ab-label">{T('شیوهٔ همکاری','How we work','طريقة العمل')}</span>
     <h2 id="ab-next">{T('با هم چی می‌تونیم بسازیم؟','What could we build together?','إيش نقدر نبني مع بعض؟')}</h2>
     </div>
-    <div class="ab-end-copy">
+    <div class="ab-end-copy" data-ab-enter style="--ab-delay:95ms">
     <p>{data.about[0].body[i]}</p>
     <p>{data.about[2].body[i]}</p>
     <p>{T('با کسب‌وکارهای ایران، عمان و امارات همکاری می‌کنیم.','We work with businesses in Iran, Oman and the UAE.','نتعاون مع شركات في إيران وعُمان والإمارات.')}</p>
