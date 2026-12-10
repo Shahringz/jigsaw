@@ -15,7 +15,7 @@ function init(){
   const portraits=[...root.querySelectorAll<HTMLElement>('.ab-slot')];
   const copies=[...root.querySelectorAll<HTMLElement>('.ab-copy')];
   const scroll=get('.ab-scroll');
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), short=matchMedia('(max-width: 839px) and (max-height: 610px)');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), short=matchMedia('(max-height: 619px)');
   const signal=new AbortController();let raf=0;
   function paint(){
     raf=0;
@@ -36,7 +36,8 @@ function init(){
       if(n>0&&n<1)seam.setAttribute('d',`M-8 ${a*8} L398 ${b*8}`);
     };
     seam.removeAttribute('d'); wipe(scenes[0],first,false); wipe(scenes[1],second,true);
-    const strokes=[.42+.58*ease(span(p,0,.24)),.30+.70*ease(span(p,.22,.52)),.3+.7*ease(span(p,.62,.94))];
+    const strokes=[.30+.70*ease(span(p,.22,.52)),.3+.7*ease(span(p,.62,.94))];
+    scroll.style.setProperty('--ab-progress',String(.26+.74*ease(span(p,0,.24))));
     line.forEach((v,n)=>v.style.strokeDashoffset=String(1-strokes[n]));
     pieces[0].style.transform=`translate(${-33*first}px,${36*first}px) rotate(${-12*first}deg)`;
     pieces[1].style.transform=`translate(${40*first}px,${-40*first}px) rotate(${14*first}deg)`;
@@ -47,7 +48,7 @@ function init(){
     portraits.forEach((c,n)=>{
       const j=n%3, group=n>=3?.39:0, a=ease(span(p,.26+group+j*.044,.40+group+j*.041));
       const sign=j%2?1:-1;c.style.opacity=String(clamp(a*1.6));
-      c.style.transform=`translate3d(${(1-a)*sign*(66+j*7)}px,${(1-a)*(58+j*12)}px,0) rotate(calc(var(--angle) + ${sign*(1-a)*19}deg)) scale(${.75+a*.25})`;
+      c.style.transform=`translate3d(${(1-a)*sign*(27+j*6)}px,${(1-a)*(32+j*8)}px,0) rotate(calc(var(--angle) + ${sign*(1-a)*7}deg)) scale(${.92+a*.08})`;
     });
     scroll.style.opacity=String(1-span(p,.03,.13));
   }
