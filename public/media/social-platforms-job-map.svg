@@ -1,0 +1,13 @@
+<svg viewBox="0 0 600 230" role="img" aria-labelledby="jobTitle" xmlns="http://www.w3.org/2000/svg">
+<title id="jobTitle">Four tasks along a customer journey</title>
+<rect width="600" height="230" rx="12" fill="#f7f5ed"/>
+<path d="M75 110h450" fill="none" stroke="#22221f" stroke-width="2" stroke-dasharray="3 7"/>
+<g stroke="#22221f" stroke-width="2"><circle cx="76" cy="110" r="44" fill="#f5bd13"/><circle cx="225" cy="110" r="44" fill="#fff"/><circle cx="375" cy="110" r="44" fill="#f5bd13"/><circle cx="524" cy="110" r="44" fill="#fff"/></g>
+<g fill="none" stroke="#22221f" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M51 111q25-31 50 0-25 31-50 0Z"/><circle cx="76" cy="111" r="7"/>
+<path d="M201 91h20v42h-20zm28 0h20v42h-20zm-24 8h12m-12 8h9m19 4 4 4 8-8"/>
+<path d="M358 92h34v37h-34zm7 23 7 6 13-15M355 99h40"/>
+<path d="M509 97a18 18 0 0 1 31 8m-1 16a18 18 0 0 1-30-8m28-15 4 7 7-5m-38 13-4 0 0 8"/>
+</g>
+<path d="M62 179h28m122 0h28m121 0h28m121 0h28" stroke="#ae373a" stroke-width="3" stroke-linecap="round"/>
+</svg>

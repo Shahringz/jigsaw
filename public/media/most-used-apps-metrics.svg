@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs><pattern id="app-stripes" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v10" stroke="#f8d132" stroke-width="3" stroke-opacity=".2"/></pattern></defs>
+  <rect width="640" height="360" rx="20" fill="#24231e"/>
+  <rect x="10" y="10" width="620" height="340" rx="15" fill="url(#app-stripes)"/>
+  <g fill="#f3efe3" stroke="#f8d132" stroke-width="2"><rect x="40" y="42" width="266" height="124" rx="12"/><rect x="334" y="42" width="266" height="124" rx="12"/><rect x="40" y="194" width="266" height="124" rx="12"/><rect x="334" y="194" width="266" height="124" rx="12"/></g>
+  <g fill="#f8d132" stroke="#24231e" stroke-width="2"><circle cx="173" cy="104" r="40"/><circle cx="467" cy="104" r="40"/><circle cx="173" cy="256" r="40"/><circle cx="467" cy="256" r="40"/></g>
+  <g stroke="#24231e" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M173 82v29m-10-10 10 10 10-10m-30 12v12h40v-12"/>
+    <rect x="454" y="81" width="26" height="46" rx="4"/><path d="M462 120h10m-28-28-5-5m5 17h-7m53-12 5-5m-5 17h7"/>
+    <circle cx="173" cy="257" r="19"/><path d="M173 246v11l8 5m-19-28h22"/>
+    <path d="M446 240h39v9h-39zm0 12h39v9h-39zm0 12h39v9h-39z"/>
+  </g>
+  <g fill="#24231e"><circle cx="480" cy="245" r="1.5"/><circle cx="480" cy="257" r="1.5"/><circle cx="480" cy="269" r="1.5"/></g>
+</svg>

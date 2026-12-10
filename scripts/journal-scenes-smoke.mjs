@@ -4,6 +4,8 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'most-used-apps-2026': ['.jsn-app-install','.jsn-app-use','.jsn-app-indicator'],
+ 'social-platforms-for-business': ['.jsn-social-flip','.jsn-social-pulse','.jsn-social-active-route'],
  'google-ai-search-console': ['.jsn-ai-measure-beam','.jsn-ai-measure-token'],
  'instagram-admin-handover': ['.jsn-handover-first','.jsn-handover-signal','.jsn-handover-backup'],
  'ai-with-a-brief': ['.jsn-brief-piece', '.jsn-brief-color', '.jsn-brief-lines path', '.jsn-output-3'],
