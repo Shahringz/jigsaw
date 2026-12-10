@@ -10,7 +10,7 @@ const slugs=['instagram-account-suspensions-2026','ai-with-a-brief','brand-beyon
 const check=(v,m)=>{if(!v)throw Error(m)};
 await mkdir('journal-screenshots',{recursive:true});
 for(const [engine,launcher] of engines){
-  const browser=await launcher.launch();
+  const browser=await launcher.launch(engine==='chromium'&&process.env.CHROMIUM_BIN?{executablePath:process.env.CHROMIUM_BIN}:{});
   try{
     for(const lang of langs){
       const url=base+'/'+lang+'/blog/'+(revision?'?rev='+revision:'');

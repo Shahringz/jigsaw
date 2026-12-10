@@ -66,3 +66,6 @@ for(const [name, engine] of Object.entries({chromium, firefox, webkit})){
   console.log('PASS title-specific art, viewport pausing, and reduced motion',name);
  } finally { await browser.close() }
 }
+
+// The listing review verifies replayed movement without changing the article animation contract.
+await import('./journal-listing-review.mjs');
