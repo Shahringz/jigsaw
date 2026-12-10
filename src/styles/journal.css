@@ -51,7 +51,7 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
 @media(prefers-reduced-motion:reduce){.jj .jj-cover-float,.jj .jj-cover-flow{animation:none!important;transition:none!important}}
 
 /* Keep each story together. The lead cover spans farther, never beside its text. */
-.jj .jj-grid{align-items:start}
+.jj .jj-grid{align-items:stretch}
 @media(min-width:901px){
  .jj .jj-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
  .jj .jj-card:nth-child(n){grid-column:auto}
@@ -84,18 +84,20 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
  .jj .jj-filter button{flex:none}
  .jj .jj-filter button:focus-visible{outline-offset:-3px}
 }
-.jj .jj-card-copy{display:flex;flex-direction:column;min-width:0}
+.jj .jj-card-copy{display:flex;flex-direction:column;min-width:0;flex:1}
 .jj .jj-card .jj-art{width:100%;min-width:0;background:#f1efe8}
 .jj .jj-card .jj-art>svg{width:100%;height:100%;max-height:100%}
 .jj .jj-card .jj-art[data-jj-lock-listing]{background:#f5bd13}
-.jj .jj-card-meta{justify-content:start;flex-wrap:wrap;column-gap:12px;row-gap:4px}
-.jj .jj-card-meta :is(time,.jj-read-time){font-weight:400;margin:0;color:var(--jj-ink-soft);white-space:nowrap}
-.jj .jj-card-meta .jj-card-number{margin-inline-start:auto}
-.jj .jj-card-foot{justify-content:end;margin-top:0}
-.jj .jj-card h3{max-width:37ch}
+.jj .jj-card-meta{justify-content:space-between;gap:12px}
+.jj .jj-card-foot{justify-content:start;flex-wrap:nowrap;gap:10px;margin-block-start:auto}
+.jj .jj-card-foot :is(time,.jj-read-time){font-weight:400;color:var(--jj-ink-soft);white-space:nowrap}
+.jj .jj-card-foot .jj-read-time{margin-inline-start:auto}
+.jj .jj-card-foot .jj-arrow{flex:none}
+.jj .jj-card h3{max-width:none;text-wrap:balance}
 @media(max-width:620px){
- .jj .jj-card-meta{column-gap:8px;font-size:.81rem}
- .jj .jj-card-meta :is(time,.jj-read-time){font-size:.81rem}
+ .jj .jj-card-meta{font-size:.81rem}
+ .jj .jj-card-foot{column-gap:8px}
+ .jj .jj-card-foot :is(time,.jj-read-time){font-size:.81rem}
 }
 .jj-lock-phone{transform-box:fill-box;transform-origin:center}
 .jj-lock-shackle{transform-box:view-box;transform-origin:-20px 1px}
