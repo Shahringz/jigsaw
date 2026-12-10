@@ -78,7 +78,7 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
 .jj .jj-card-foot .jj-arrow{margin-inline-start:0}
 
 /* Reflow the featured-width entries as an editorial spread rather than stretching or letterboxing artwork. */
-.jj .jj-archive-head{display:grid;text-align:center;justify-items:center;gap:7px}
+.jj .jj-archive-head{display:grid;text-align:center;justify-content:center;justify-items:center;gap:7px}
 .jj .jj-archive-head h2{margin:0}
 .jj .jj-tally{color:var(--jj-ink-soft);font-weight:400;padding:0}
 .jj .jj-controls{justify-content:center}

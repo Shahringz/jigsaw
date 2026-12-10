@@ -20,12 +20,14 @@ for (const name of names) {
         const box = selector => q(selector).getBoundingClientRect();
         const title = [...document.querySelectorAll('.jj-head-line')].map(e=>e.getBoundingClientRect());
         const h = box('#jj-heading');
+        const heading = box('#jj-archive-heading'), archiveHead = box('.jj-archive-head');
         const date = box('.jj-feature-meta time'), dateBand = box('.jj-feature-meta');
         const arrow = box('.jj-feature-arrow'), duration = box('.jj-read small');
         const appArt = box('[data-jj-card] [data-cover-id=most-used-apps-2026]');
         const lockArt = box('[data-jj-lock-listing]');
         const phone = box('.jj-lock-phone');
         return {
+          archiveCentered:Math.abs((heading.left+heading.right)-(archiveHead.left+archiveHead.right))<4,
           inline:Math.abs(title[0].y-title[1].y)<4 && title.every(t=>t.left>=h.left-1&&t.right<=h.right+1),
           dateReady:document.documentElement.dir==='rtl' ? Math.abs(date.left-dateBand.left)<2 : Math.abs(date.right-dateBand.right)<2,
           minuteReady:Math.abs(arrow.x-duration.x)<duration.width+arrow.width+18 && arrow.top<duration.top && duration.bottom<arrow.bottom,
@@ -34,7 +36,7 @@ for (const name of names) {
           overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
         };
       });
-      assert(measured.inline && measured.dateReady && measured.minuteReady && measured.fittedApp && measured.fittedLock && measured.overflow<=2, locale+' '+width+' '+JSON.stringify(measured));
+      assert(measured.archiveCentered && measured.inline && measured.dateReady && measured.minuteReady && measured.fittedApp && measured.fittedLock && measured.overflow<=2, locale+' '+width+' '+JSON.stringify(measured));
       const studio = page.locator('[data-jj-studio-pick]');
       assert.equal(await studio.getAttribute('href'),await page.locator('.jj-feature-link').getAttribute('href'));
       assert((await page.request.get(new URL(await studio.getAttribute('href'),base).href)).ok());
