@@ -76,3 +76,41 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
 .jj .jj-card-meta>span:last-child{font-variant-numeric:tabular-nums;color:var(--jj-ink-soft)}
 .jj .jj-card h3{text-wrap:pretty}
 .jj .jj-card-foot .jj-arrow{margin-inline-start:0}
+
+/* Reflow the featured-width entries as an editorial spread rather than stretching or letterboxing artwork. */
+.jj .jj-archive-head{display:grid;text-align:center;justify-items:center;gap:7px}
+.jj .jj-archive-head h2{margin:0}
+.jj .jj-tally{color:var(--jj-ink-soft);font-weight:400;padding:0}
+.jj .jj-controls{justify-content:center}
+.jj .jj-card-copy{display:flex;flex-direction:column;min-width:0;flex:1}
+.jj .jj-card .jj-art{width:100%;min-width:0}
+.jj .jj-card .jj-art>svg{width:100%;height:auto;max-height:100%}
+.jj .jj-card .jj-art[data-jj-lock-listing]{background:#f5bd13}
+@media(min-width:901px){
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1)>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.7vw,24px);align-items:start}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-art{aspect-ratio:1.5}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-art::before{display:none}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-art>svg{position:static}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-card-copy{min-height:100%}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-card-meta{margin-top:0}
+}
+@media(min-width:621px) and (max-width:900px){
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1)>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1) .jj-art{aspect-ratio:1.5}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1) .jj-card-copy{min-height:100%}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1) .jj-card-meta{margin-top:0}
+}
+.jj-lock-phone{transform-box:fill-box;transform-origin:center}
+.jj-lock-shackle{transform-box:view-box;transform-origin:-20px 1px}
+@media(prefers-reduced-motion:no-preference){
+ .jj[data-motion=playing] [data-jj-lock-listing][data-art-arrived] .jj-lock-phone{animation:jj-lock-drift 6.8s ease-in-out infinite}
+ .jj[data-motion=playing] [data-jj-lock-listing][data-art-arrived] .jj-lock-shackle{animation:jj-lock-open 6.8s ease-in-out infinite}
+ .jj[data-motion=playing] [data-jj-lock-listing][data-art-arrived].jj-offscreen :is(.jj-lock-phone,.jj-lock-shackle){animation-play-state:paused}
+ .jj[data-motion=playing] .jj-arrive:not(.jj-no-arrive){animation:jj-editorial-rise .6s var(--jj-delay,0ms) cubic-bezier(.16,.78,.26,1) both}
+ .jj[data-motion=playing] [data-jj-loop-reset] [class*="jsn-"],.jj[data-motion=playing] [data-jj-loop-reset] .jsn-brief-lines>path{animation:none!important}
+ .jj[data-motion=playing] [data-journal-art].jj-offscreen :is(.jj-art-float,.jj-orbit,.jj-bars,.jj-draw,.jj-cover-flow){animation-play-state:paused!important}
+}
+@keyframes jj-lock-drift{0%,56%,100%{translate:0 0}29%{translate:0 -8px}}
+@keyframes jj-lock-open{0%,14%,60%,100%{rotate:0deg;translate:0 0}30%,44%{rotate:-23deg;translate:0 -3px}}
+@keyframes jj-editorial-rise{from{transform:translateY(17px);opacity:.52}to{transform:none;opacity:1}}
+.jj[data-jj-tab-hidden] :is([data-journal-art] *, [data-journal-art]){animation-play-state:paused!important}

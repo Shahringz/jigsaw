@@ -1,16 +1,18 @@
 ---
-interface Props { kind: string; slug: string; image?: string; alt?: string; eager?: boolean }
-const { kind, slug, image, alt = '', eager = false } = Astro.props;
+interface Props { kind: string; slug: string; image?: string; alt?: string; eager?: boolean; listing?: boolean }
+const { kind, slug, image, alt = '', eager = false, listing = false } = Astro.props;
 import { assetHref } from '../i18n';
 import '../styles/editorial-motion.css';
 import '../styles/journal-scenes.css';
 import InstagramLivingCover from './InstagramLivingCover.astro';
 const living=eager && slug==='instagram-account-suspensions-2026' && Boolean(image);
 const covers=import.meta.glob('../assets/journal/*.svg',{query:'?raw',import:'default',eager:true}) as Record<string,string>;
-const cover=covers['../assets/journal/'+slug+'.svg'];
+import lockListing from '../assets/journal-listing/instagram-lock.svg?raw';
+const archiveLock = listing && slug === 'instagram-account-suspensions-2026';
+const cover=archiveLock ? lockListing : covers['../assets/journal/'+slug+'.svg'];
 ---
-<div class:list={['jj-art', 'jj-art--'+kind]} data-cover-id={slug} data-journal-art="" data-art-kind={kind} data-living-art={living ? "" : undefined} data-editorial-scene={cover ? slug : undefined} aria-hidden={image ? undefined : 'true'}>
-  {image ? <img src={assetHref(image)} alt={alt} width="600" height="800" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" /> : cover ? <Fragment set:html={cover} /> :
+<div class:list={['jj-art', 'jj-art--'+kind]} data-cover-id={slug} data-journal-art="" data-art-kind={kind} data-living-art={living ? "" : undefined} data-editorial-scene={cover && !archiveLock ? slug : undefined} data-jj-lock-listing={archiveLock ? "" : undefined} aria-hidden={image ? undefined : 'true'}>
+  {archiveLock ? <Fragment set:html={lockListing} /> : image ? <img src={assetHref(image)} alt={alt} width="600" height="800" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async" /> : cover ? <Fragment set:html={cover} /> :
     <svg viewBox="0 0 420 280" focusable="false" aria-hidden="true">
       {kind==='ai' ? <>
         <g class="jj-orbit"><circle cx="210" cy="140" r="92" fill="none" stroke="#f5bd13" stroke-width="1.5" stroke-dasharray="4 9"/><ellipse cx="210" cy="140" rx="145" ry="55" fill="none" stroke="#f5bd13" stroke-width="2" transform="rotate(-28 210 140)"/><circle cx="210" cy="48" r="9" fill="#f5bd13"/><circle cx="308" cy="164" r="6" fill="#fff"/></g>
