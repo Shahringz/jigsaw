@@ -16,18 +16,19 @@ export function initJournal(signal){
     count.textContent=displayNumber(n,lang)+' '+root.dataset.countLabel;empty.hidden=n!==0;
   }
   filters.forEach(b=>b.addEventListener('click',()=>{category=b.dataset.jjCategory;update()},{signal}));
-  root.querySelector('[data-jj-topic]')?.addEventListener('click', event => {
-    category = event.currentTarget.dataset.jjTopic;
-    query.value = '';
-    update();
-    // Keep the native jump and also make the filtered archive easy to reach by keyboard.
-    root.querySelector('#jj-archive-heading')?.focus({preventScroll: true});
-  }, {signal});
   query.addEventListener('input',update,{signal});root.querySelector('[data-jj-reset]').addEventListener('click',()=>{category='all';query.value='';update();query.focus()},{signal});
-  function setMotion(){motion.hidden=reduced.matches;root.dataset.motion=paused?'paused':'playing';motion.setAttribute('aria-pressed',String(paused));motion.querySelector('[data-jj-motion-label]').textContent=paused?motion.dataset.play:motion.dataset.pause;if(paused)root.style.setProperty('--jj-cover-shift','0px')}
+  function setMotion(){
+    root.dataset.motion=paused?'paused':'playing';
+    if(motion){
+      motion.hidden=reduced.matches;
+      motion.setAttribute('aria-pressed',String(paused));
+      motion.querySelector('[data-jj-motion-label]').textContent=paused?motion.dataset.play:motion.dataset.pause;
+    }
+    if(paused)root.style.setProperty('--jj-cover-shift','0px')
+  }
   setMotion();
   const opening=root.querySelector('.jj-opening-grid');if(opening&&!paused)opening.classList.add('jj-opening-arrive');
-  motion.addEventListener('click',()=>{paused=!paused;setMotion()},{signal});
+  motion?.addEventListener('click',()=>{paused=!paused;setMotion()},{signal});
   const onReduced=()=>{paused=reduced.matches;setMotion()};
   if(reduced.addEventListener)reduced.addEventListener('change',onReduced,{signal});else if(reduced.addListener){reduced.addListener(onReduced);signal.addEventListener('abort',()=>reduced.removeListener(onReduced),{once:true})}
   const pairs=[...root.querySelectorAll('[data-jj-pair]')],sample=root.querySelector('[data-jj-sample]'),ratio=root.querySelector('[data-jj-ratio]'),meter=root.querySelector('[data-jj-meter]');
@@ -43,7 +44,7 @@ export function initJournal(signal){
         observer.unobserve(target);
       }
     }, {threshold: .10});
-    const reveal = [...cards, ...root.querySelectorAll('[data-jj-category], .jj-search, .jj-editorial-link')];
+    const reveal = [...cards, ...root.querySelectorAll('[data-jj-category], .jj-search')];
     reveal.forEach((item, index) => {
       const beat = cards.includes(item) ? index % 3 : (index - cards.length) % 4;
       item.style.setProperty('--jj-delay', beat * 58 + 'ms');
@@ -59,8 +60,7 @@ export function initJournal(signal){
         target.classList.toggle('jj-offscreen', !isIntersecting);
         if (!target.hasAttribute('data-editorial-scene')) continue;
         if (isIntersecting) {
-          const stagger = art.indexOf(target) % 4;
-          nextReplay.set(target, performance.now() + 6400 + stagger * 530);
+          nextReplay.set(target, {next: null, stagger: art.indexOf(target) % 4});
         } else {
           nextReplay.delete(target);
         }
@@ -76,17 +76,25 @@ export function initJournal(signal){
     const timer = setInterval(() => {
       if (paused || reduced.matches || document.hidden) return;
       const now = performance.now();
-      for (const [item, due] of nextReplay) {
-        if (now < due || !item.hasAttribute('data-art-arrived') || item.closest('[hidden]')) continue;
+      for (const [item, state] of nextReplay) {
+        if (!item.hasAttribute('data-art-arrived') || item.closest('[hidden]')) continue;
+        const tracks = item.getAnimations({subtree:true}).filter(track => track.animationName?.startsWith('jsn-'));
+        if (!tracks.length || tracks.some(track => track.pending || track.playState !== 'finished')) {
+          state.next = null;
+          continue;
+        }
+        // Start the hold after the last visible layer finishes, not from its entrance time.
+        state.next ??= now + 940 + state.stagger * 105;
+        if (now < state.next) continue;
         // Flush the reset before restoring rules, so the same CSS track actually restarts.
         item.setAttribute('data-jj-loop-reset', '');
         const part = item.querySelector('[class*="jsn-"]');
         if (part) void getComputedStyle(part).animationName;
         item.removeAttribute('data-jj-loop-reset');
         item.dataset.jjReplay = String(Number(item.dataset.jjReplay || 0) + 1);
-        nextReplay.set(item, now + 6900 + art.indexOf(item) % 4 * 470);
+        state.next = null;
       }
-    }, 350);
+    }, 125);
     signal.addEventListener('abort', () => {
       observer.disconnect();
       artObserver.disconnect();

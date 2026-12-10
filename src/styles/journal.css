@@ -22,8 +22,6 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
 .jj .jj-feature-copy h2{font-weight:700;line-height:1.4}
 .jj .jj-feature-copy p{font-size:var(--jj-deck);line-height:1.8}
 .jj .jj-feature-copy small,.jj .jj-feature-copy time,.jj .jj-tag{font-size:var(--jj-meta)}
-.jj 
-.jj 
 .jj .jj-card .jj-art{aspect-ratio:1.5;background:#f1efe8}
 .jj .jj-card:nth-child(5n+1) .jj-art{aspect-ratio:1.5}
 .jj .jj-card:nth-child(5n+1) .jj-art svg{width:100%;height:100%;object-fit:contain}
@@ -52,65 +50,64 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
 @media(max-width:620px){.jj{--jj-title:1.48rem;--jj-deck:1rem;--jj-meta:.87rem}.jj .jj-card:nth-child(n){grid-column:auto}.jj .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}.jj .jj-grid{gap:32px}.jj .jj-card-foot{gap:8px}.jj .jj-card-meta{margin-block:13px 9px}.jj .jj-filter button{font-size:.88rem}.jj .jj-archive-head{align-items:end}.jj .jj-tally{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.jj .jj-cover-float,.jj .jj-cover-flow{animation:none!important;transition:none!important}}
 
-/* Editorial rows: equal image heights regardless of the column span. */
+/* Keep each story together. The lead cover spans farther, never beside its text. */
+.jj .jj-grid{align-items:start}
 @media(min-width:901px){
- .jj .jj-grid{--jj-gap:22px;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--jj-gap)}
+ .jj .jj-grid{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:22px}
  .jj .jj-card:nth-child(n){grid-column:auto}
- .jj .jj-card:nth-child(5n+1){grid-column:span 2}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1){grid-column:span 2}
  .jj .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}
- .jj .jj-card:nth-child(5n+1) .jj-art{aspect-ratio:auto;height:auto;min-height:0}
- .jj .jj-card:nth-child(5n+1) .jj-art::before{content:"";display:block;width:100%;padding-top:calc((100% - var(--jj-gap))/3)}
- .jj .jj-card:nth-child(5n+1) .jj-art svg,.jj .jj-card:nth-child(5n+1) .jj-art img{position:absolute;inset:0;margin:auto}
- .jj[data-jj-filtered] .jj-card:nth-child(n){grid-column:auto}
- .jj[data-jj-filtered] .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}
- .jj[data-jj-filtered] .jj-card:nth-child(n) .jj-art::before{display:none}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-art{aspect-ratio:1.88}
 }
 @media(min-width:621px) and (max-width:900px){
  .jj .jj-card:nth-child(n){grid-column:auto}
- .jj .jj-card:nth-child(3n+1){grid-column:span 2}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1){grid-column:span 2}
  .jj .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}
- .jj .jj-card:nth-child(3n+1) .jj-art{aspect-ratio:2.5}
- .jj[data-jj-filtered] .jj-card:nth-child(n){grid-column:auto}
- .jj[data-jj-filtered] .jj-card:nth-child(n) .jj-art{aspect-ratio:1.5}
+ .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1) .jj-art:not([data-jj-lock-listing]){aspect-ratio:1.88}
 }
 .jj .jj-card-meta>span:last-child{font-variant-numeric:tabular-nums;color:var(--jj-ink-soft)}
 .jj .jj-card h3{text-wrap:pretty}
 .jj .jj-card-foot .jj-arrow{margin-inline-start:0}
 
 /* Reflow the featured-width entries as an editorial spread rather than stretching or letterboxing artwork. */
-.jj .jj-archive-head{display:grid;text-align:center;justify-content:center;justify-items:center;gap:7px}
+.jj .jj-archive-head{display:flex;text-align:start;justify-content:space-between;align-items:baseline;gap:12px}
 .jj .jj-archive-head h2{margin:0}
 .jj .jj-tally{color:var(--jj-ink-soft);font-weight:400;padding:0}
-.jj .jj-controls{justify-content:center}
-.jj .jj-card-copy{display:flex;flex-direction:column;min-width:0;flex:1}
-.jj .jj-card .jj-art{width:100%;min-width:0}
-.jj .jj-card .jj-art>svg{width:100%;height:auto;max-height:100%}
-.jj .jj-card .jj-art[data-jj-lock-listing]{background:#f5bd13}
-@media(min-width:901px){
- .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1)>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,1.7vw,24px);align-items:start}
- .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-art{aspect-ratio:1.5}
- .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-art::before{display:none}
- .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-art>svg{position:static}
- .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-card-copy{min-height:100%}
- .jj:not([data-jj-filtered]) .jj-card:nth-child(5n+1) .jj-card-meta{margin-top:0}
+.jj .jj-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,24%);grid-template-areas:"categories search";align-items:center}
+.jj .jj-filter{grid-area:categories}
+.jj .jj-search{grid-area:search;width:100%;min-width:0}
+.jj .jj-search input{width:100%;min-width:0}
+@media(max-width:700px){
+ .jj .jj-archive-head h2{font-size:clamp(1.7rem,7.5vw,2.4rem)}
+ .jj .jj-controls{grid-template-columns:minmax(0,1fr);grid-template-areas:"search" "categories";gap:9px}
+ .jj .jj-filter{flex-wrap:nowrap;overflow-x:auto;min-width:0;padding:4px 3px 6px;scrollbar-width:thin}
+ .jj .jj-filter button{flex:none}
+ .jj .jj-filter button:focus-visible{outline-offset:-3px}
 }
-@media(min-width:621px) and (max-width:900px){
- .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1)>a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
- .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1) .jj-art{aspect-ratio:1.5}
- .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1) .jj-card-copy{min-height:100%}
- .jj:not([data-jj-filtered]) .jj-card:nth-child(3n+1) .jj-card-meta{margin-top:0}
+.jj .jj-card-copy{display:flex;flex-direction:column;min-width:0}
+.jj .jj-card .jj-art{width:100%;min-width:0;background:#f1efe8}
+.jj .jj-card .jj-art>svg{width:100%;height:100%;max-height:100%}
+.jj .jj-card .jj-art[data-jj-lock-listing]{background:#f5bd13}
+.jj .jj-card-meta{justify-content:start;flex-wrap:wrap;column-gap:12px;row-gap:4px}
+.jj .jj-card-meta :is(time,.jj-read-time){font-weight:400;margin:0;color:var(--jj-ink-soft);white-space:nowrap}
+.jj .jj-card-meta .jj-card-number{margin-inline-start:auto}
+.jj .jj-card-foot{justify-content:end;margin-top:0}
+.jj .jj-card h3{max-width:37ch}
+@media(max-width:620px){
+ .jj .jj-card-meta{column-gap:8px;font-size:.81rem}
+ .jj .jj-card-meta :is(time,.jj-read-time){font-size:.81rem}
 }
 .jj-lock-phone{transform-box:fill-box;transform-origin:center}
 .jj-lock-shackle{transform-box:view-box;transform-origin:-20px 1px}
 @media(prefers-reduced-motion:no-preference){
- .jj[data-motion=playing] [data-jj-lock-listing][data-art-arrived] .jj-lock-phone{animation:jj-lock-drift 6.8s ease-in-out infinite}
- .jj[data-motion=playing] [data-jj-lock-listing][data-art-arrived] .jj-lock-shackle{animation:jj-lock-open 6.8s ease-in-out infinite}
+ .jj[data-motion=playing] [data-jj-lock-listing][data-art-arrived] .jj-lock-phone{animation:jj-lock-drift 4.5s ease-in-out infinite}
+ .jj[data-motion=playing] [data-jj-lock-listing][data-art-arrived] .jj-lock-shackle{animation:jj-lock-open 4.5s ease-in-out infinite}
  .jj[data-motion=playing] [data-jj-lock-listing][data-art-arrived].jj-offscreen :is(.jj-lock-phone,.jj-lock-shackle){animation-play-state:paused}
  .jj[data-motion=playing] .jj-arrive:not(.jj-no-arrive){animation:jj-editorial-rise .6s var(--jj-delay,0ms) cubic-bezier(.16,.78,.26,1) both}
  .jj[data-motion=playing] [data-jj-loop-reset] [class*="jsn-"],.jj[data-motion=playing] [data-jj-loop-reset] .jsn-brief-lines>path{animation:none!important}
  .jj[data-motion=playing] [data-journal-art].jj-offscreen :is(.jj-art-float,.jj-orbit,.jj-bars,.jj-draw,.jj-cover-flow){animation-play-state:paused!important}
 }
-@keyframes jj-lock-drift{0%,56%,100%{translate:0 0}29%{translate:0 -8px}}
-@keyframes jj-lock-open{0%,14%,60%,100%{rotate:0deg;translate:0 0}30%,44%{rotate:-23deg;translate:0 -3px}}
+@keyframes jj-lock-drift{0%,68%,100%{translate:0 0}29%{translate:0 -8px}}
+@keyframes jj-lock-open{0%,14%,77%,100%{rotate:0deg;translate:0 0}30%,44%{rotate:-23deg;translate:0 -3px}}
 @keyframes jj-editorial-rise{from{transform:translateY(17px);opacity:.52}to{transform:none;opacity:1}}
 .jj[data-jj-tab-hidden] :is([data-journal-art] *, [data-journal-art]){animation-play-state:paused!important}
