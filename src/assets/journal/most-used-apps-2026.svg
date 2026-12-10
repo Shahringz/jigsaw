@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" fill="none" focusable="false" aria-hidden="true">
+  <defs><pattern id="apps-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#26251e" stroke-opacity=".15"/></pattern></defs>
+  <rect x="37" y="46" width="526" height="308" rx="29" fill="#f3efe3" stroke="#24231e" stroke-width="2"/>
+  <rect x="52" y="61" width="496" height="278" rx="18" fill="url(#apps-grid)"/>
+  <path d="M70 97h42m-42 9h20m398 193h42m-20 9h20" stroke="#24231e" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="526" cy="99" r="11" stroke="#24231e"/><path d="M521 99h10m-5-5v10" stroke="#24231e"/>
+  <circle cx="74" cy="302" r="11" stroke="#24231e"/><path d="M69 302h10m-5-5v10" stroke="#24231e"/>
+  <path d="M122 198h356" stroke="#24231e" stroke-opacity=".4" stroke-dasharray="4 5"/>
+  <rect x="236" y="74" width="144" height="251" rx="26" fill="#24231e"/>
+  <rect x="227" y="68" width="144" height="251" rx="26" fill="#f8d134" stroke="#24231e" stroke-width="3"/>
+  <rect x="238" y="80" width="122" height="226" rx="18" fill="#ffda40" stroke="#24231e" stroke-width="1.5"/>
+  <rect x="278" y="86" width="42" height="7" rx="3.5" fill="#24231e"/>
+  <path d="M260 118h78m-78 9h52m-30 159h34" stroke="#24231e" stroke-width="2" stroke-linecap="round"/>
+  <rect x="116" y="154" width="154" height="89" rx="13" fill="#24231e"/>
+  <rect x="109" y="147" width="154" height="89" rx="13" fill="#ffdf4f" stroke="#24231e" stroke-width="2"/>
+  <path d="M192 174h48m-48 12h32m-32 12h40" stroke="#24231e" stroke-linecap="round" stroke-width="2"/>
+  <path d="M130 198v10h42v-10" stroke="#24231e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g class="jsn-app-install"><path d="M151 166v28m-10-10 10 10 10-10" stroke="#24231e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <rect x="342" y="154" width="154" height="89" rx="13" fill="#24231e"/>
+  <rect x="335" y="147" width="154" height="89" rx="13" fill="#24231e" stroke="#24231e" stroke-width="2"/>
+  <path d="M416 174h48m-48 12h32m-32 12h40" stroke="#ffdf4f" stroke-linecap="round" stroke-width="2"/>
+  <g class="jsn-app-use"><path d="M392 180a18 18 0 1 0 1 21m-1-30v11h-11" stroke="#ffdf4f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <circle class="jsn-app-indicator" cx="376" cy="192" r="4" fill="#ffdf4f"/>
+  <path d="M290 184v17m-4-12h25m-27 7h25" stroke="#24231e" stroke-width="2"/>
+</svg>
