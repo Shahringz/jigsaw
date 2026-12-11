@@ -94,7 +94,7 @@ for (const name of names) {
     const art = await page.locator('.jj-feature-stage').boundingBox(), control = await button.boundingBox();
     assert(control && art && control.height >= 44 && control.x>=art.x && control.x+control.width<=art.x+art.width && control.y>=art.y && control.y+control.height<=art.y+art.height);
     const sceneSelector = '[data-jj-card] [data-cover-id=most-used-apps-2026]';
-    const scene = page.locator(sceneSelector), card = page.locator('[data-jj-card]').filter({has:scene});
+    const scene = page.locator(sceneSelector), card = page.locator('[data-jj-card]').filter({has:page.locator('[data-cover-id=most-used-apps-2026]')});
     await page.locator('[data-jj-category=all]').scrollIntoViewIfNeeded();
     await page.locator('[data-jj-category=all].jj-arrive').waitFor();
     await scene.scrollIntoViewIfNeeded();
