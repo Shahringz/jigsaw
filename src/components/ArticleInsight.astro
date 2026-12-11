@@ -5,6 +5,8 @@ interface Props {slug:string;lang:Locale}
 const {slug,lang}=Astro.props;
 const tr=translator(lang);const n=(v:number|string)=>displayNumber(v,lang);
 const notes:Record<string,[string,string,string][]> = {
+'demand-gen-incremental-sales':[['فروش را تعریف کنید','Define the business outcome','حدّدوا النتيجة التجارية'],['گروه مقایسه را جدا کنید','Set up a comparison group','خصّصوا مجموعة للمقارنة'],['قبل از افزایش بودجه تصمیم بگیرید','Set the budget rule in advance','ضعوا قاعدة الميزانية مسبقاً']],
+'website-motion-performance':[['نسخهٔ ثابت را آزمایش کنید','Test the static version','اختبروا النسخة الثابتة'],['یک حرکت را برگردانید','Restore one animation','أعيدوا حركة واحدة'],['روی دستگاه ضعیف دوباره امتحان کنید','Repeat on a slower device','كرّروا الاختبار على جهاز أبطأ']],
 'social-platforms-for-business':[['کار هر کانال','Give each channel a job','حدّدوا دور كل قناة'],['راه رسیدن به مشتری','Trace the enquiry','تتبّعوا الاستفسار'],['تصمیم بعد از آزمون','Make the next decision','اتخذوا القرار بعد الاختبار']],
 'most-used-apps-2026':[['واحد شمارش','Check what was counted','تحقّقوا من وحدة القياس'],['هدف خودتان','Name your goal','حدّدوا هدفكم'],['یک مقایسهٔ منصفانه','Compare like with like','قارنوا على أساس واحد']],
 
@@ -22,6 +24,16 @@ const notes:Record<string,[string,string,string][]> = {
 'atl-btl-ttl-campaign':[['شناساندن برند','Build brand awareness (ATL)','التعريف بالعلامة (ATL)'],['دعوت به اقدام','Prompt an action (BTL)','دعوة الجمهور لاتخاذ خطوة (BTL)'],['پیوند تبلیغ و خرید','Connect the ad and the sale (TTL)','ربط الإعلان بالشراء (TTL)']]
 };
 const actions:Record<string,[string,string,string][]>={
+'demand-gen-incremental-sales':[
+ ['یک معیار بنویسید: سفارش تحویل‌شده پس از کسر لغو و مرجوعی. گزارش کلیک و مشاهده را جدا از آن نگه دارید.','Pick one outcome: delivered orders net of cancellations and returns. Keep click and view credit in a separate report.','اختاروا نتيجة واحدة: الطلبات المسلّمة بعد استبعاد الإلغاءات والمرتجعات. افصلوا عنها التحويلات المنسوبة إلى النقرات والمشاهدات.'],
+ ['قبل از شروع، گروه کنترل، طول آزمون و همان تعریف سفارش را برای هر دو گروه ثبت کنید. اگر گروه کنترل معتبر ندارید، نتیجه را علّی نخوانید.','Record the holdout, study window and identical order definition before launch. Without a credible control, do not claim a causal effect.','حدّدوا المجموعة الضابطة ومدّة الاختبار وتعريف الطلب نفسه في المجموعتين قبل الإطلاق. من دون مقارنة موثوقة لا تنسبوا الزيادة إلى الحملة.'],
+ ['از همین حالا بنویسید هزینهٔ هر سفارش افزوده تا چه مبلغی برایتان می‌صرفد. نتیجهٔ نامطمئن مجوز افزایش بودجه نیست.','Write down the most you can afford to pay for each additional order. An inconclusive result is not a reason to scale.','حدّدوا مسبقاً أقصى تكلفة مقبولة للطلب الإضافي. النتيجة غير الحاسمة ليست مبرّراً لزيادة الإنفاق.'],
+],
+'website-motion-performance':[
+ ['روی یک گوشی، آدرس و شرایط شبکه را ثابت بگذارید. نسخهٔ بدون موشن را باز کنید و زمان دیدن محتوای اصلی و کارکرد دکمه را یادداشت کنید.','Keep the phone, URL and network conditions fixed. Open the still version and note when the main content appears and whether the button works.','ثبّتوا الهاتف وعنوان الصفحة وظروف الاتصال. افتحوا النسخة الثابتة وسجّلوا وقت ظهور المحتوى الرئيسي وتحقّقوا من عمل الزر.'],
+ ['فقط همان افکت را فعال کنید. نخستین لمس، جای تیتر و روانی اسکرول را با اجرای قبلی مقایسه کنید؛ نه با یک صفحهٔ دیگر.','Turn on just that effect. Compare the first tap, the heading position and scroll smoothness with the previous run, not with another page.','فعّلوا ذلك التأثير وحده، ثم قارنوا أول لمسة وموضع العنوان وسلاسة التمرير بالاختبار السابق، لا بصفحة أخرى.'],
+ ['با اینترنت موبایل و حالت کاهش حرکت هم باز کنید. اگر فهم صفحه یا رسیدن به اقدام اصلی سخت‌تر شد، افکت را ساده یا حذف کنید.','Retest on mobile data and with reduced motion. If the page is harder to understand or the main action is harder to reach, simplify or remove the effect.','أعيدوا الاختبار عبر بيانات الهاتف ومع تفعيل تقليل الحركة. إذا صَعُب فهم الصفحة أو الوصول إلى الإجراء الرئيسي، فبسّطوا التأثير أو احذفوه.'],
+],
 'social-platforms-for-business':[
 ['برای دو کانال دو نقش مکمل بنویسید. اگر هر دو فقط قرار است دیده‌شدن بیاورند، مسیر بعدی مخاطب را مشخص کنید.','Give two channels complementary jobs. If both only drive discovery, spell out what an interested person does next.','أعطوا قناتين دورين متكاملين. إذا كان دورهما الاكتشاف فقط، فحدّدوا الخطوة التالية لمن يهتم.'],
 ['روی موبایل، از محتوای آزمایشی تا فرم یا گفت‌وگو جلو بروید و ثبت منبع را با دادهٔ غیرواقعی امتحان کنید.','On a phone, follow a test post to its form or conversation and use dummy data to see whether the source is captured.','اتبعوا المسار على الهاتف من منشور تجريبي إلى النموذج أو المحادثة، وتحقّقوا ببيانات وهمية من تسجيل المصدر.'],

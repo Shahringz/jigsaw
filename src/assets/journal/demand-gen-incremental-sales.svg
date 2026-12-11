@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" focusable="false" aria-hidden="true">
+ <rect width="600" height="400" fill="#F1EFE8"/>
+ <path d="M0 0h138l462 103v91L0 74z" fill="#AE373A"/>
+ <path d="M0 325 600 252v148H0Z" fill="#F5BD13"/>
+ <path d="M90 321h410" stroke="#22221F" stroke-width="4" stroke-linecap="round"/>
+ <path d="M220 185h-39l-15 44h-50l-15 68h190l-16-68h-50Z" fill="#22221F"/>
+ <path d="M138 267h119v10H138z" fill="#A29F96"/>
+ <g transform="rotate(-8 195 181)">
+  <rect x="101" y="106" width="207" height="136" rx="14" fill="#22221F"/>
+  <rect x="112" y="117" width="185" height="114" rx="8" fill="#F1EFE8"/>
+  <rect x="128" y="141" width="86" height="67" rx="7" fill="#AE373A"/>
+  <path d="m162 158 24 16-24 16z" fill="#F1EFE8"/>
+  <path d="M231 151h44m-44 24h37m-37 24h25" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <path d="M315 186h55" stroke="#22221F" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
+ <path d="m362 175 11 11-11 11" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+ <path d="M381 207h74l12 94h-98Z" fill="#AE373A" stroke="#22221F" stroke-width="4"/>
+ <path d="M399 209v-17a19 19 0 0 1 38 0v17" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+ <g class="jsn-lift-bag">
+  <path d="M430 228h66l13 73h-91Z" fill="#F5BD13" stroke="#22221F" stroke-width="4"/>
+  <path d="M448 228v-13a15 15 0 0 1 30 0v13m-15 20v24m-12-12h24" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+ </g>
+</svg>
