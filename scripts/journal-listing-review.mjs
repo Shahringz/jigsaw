@@ -44,7 +44,7 @@ for (const name of names) {
         const metaBox = wide.querySelector('.jj-card-meta').getBoundingClientRect();
         const date = box('.jj-feature-meta time'), dateBand = box('.jj-feature-meta');
         const arrow = box('.jj-feature-arrow'), duration = box('.jj-read small');
-        const appArt = box('[data-jj-card] [data-cover-id=most-used-apps-2026]');
+        const leadArt = box('[data-jj-card] .jj-art');
         const lockArt = box('[data-jj-lock-listing]');
         const phone = box('.jj-lock-phone');
         return {
@@ -53,7 +53,7 @@ for (const name of names) {
               Math.abs(heading.left-archiveHead.left)<2 && Math.abs(total.right-archiveHead.right)<2),
           toolsAligned: innerWidth<=700 ? search.bottom <= filter.top+1 :
             (rtl ? search.right <= filter.left+1 : filter.right<=search.left+1),
-          coverAboveCopy: appArt.bottom<=wideCopy.top+2 && Math.abs(appArt.width-wideCopy.width)<3,
+          coverAboveCopy: leadArt.bottom<=wideCopy.top+2 && Math.abs(leadArt.width-wideCopy.width)<3,
           rowsAligned: [...rows.values()].every(row=>row.every(v=>Object.keys(v).every(key=>Math.abs(v[key]-row[0][key])<2))),
           footAligned: rtl ? Math.abs(dateBox.right-footBox.right)<2 && Math.abs(arrowBox.left-footBox.left)<2 && Math.abs(number.left-metaBox.left)<2:
             Math.abs(dateBox.left-footBox.left)<2 && Math.abs(arrowBox.right-footBox.right)<2 && Math.abs(number.right-metaBox.right)<2,
@@ -61,12 +61,12 @@ for (const name of names) {
           inline:Math.abs(title[0].y-title[1].y)<4 && title.every(t=>t.left>=h.left-1&&t.right<=h.right+1),
           dateReady:document.documentElement.dir==='rtl' ? Math.abs(date.left-dateBand.left)<2 : Math.abs(date.right-dateBand.right)<2,
           minuteReady:Math.abs(arrow.x-duration.x)<duration.width+arrow.width+18 && arrow.top<duration.top && duration.bottom<arrow.bottom,
-          fittedApp:Math.abs(appArt.width/appArt.height-(innerWidth>620?1.88:1.5))<.04,
+          fittedLead:Math.abs(leadArt.width/leadArt.height-(innerWidth>620?1.88:1.5))<.04,
           fittedLock:phone.top>lockArt.top && phone.bottom<lockArt.bottom && phone.left>lockArt.left && phone.right<lockArt.right,
           overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth
         };
       });
-      assert(measured.archiveAligned && measured.toolsAligned && measured.coverAboveCopy && measured.rowsAligned && measured.footAligned && measured.minuteNearArrow && measured.inline && measured.dateReady && measured.minuteReady && measured.fittedApp && measured.fittedLock && measured.overflow<=2, locale+' '+width+' '+JSON.stringify(measured));
+      assert(measured.archiveAligned && measured.toolsAligned && measured.coverAboveCopy && measured.rowsAligned && measured.footAligned && measured.minuteNearArrow && measured.inline && measured.dateReady && measured.minuteReady && measured.fittedLead && measured.fittedLock && measured.overflow<=2, locale+' '+width+' '+JSON.stringify(measured));
       assert.equal(await page.locator('.jj-feature-link .jj-feature-pick').count(),1);
       const breaks = await page.locator('[data-jj-card] h3 .jj-title-break').count();
       assert.equal(breaks,locale==='fa'?2:0);
@@ -94,11 +94,11 @@ for (const name of names) {
     const art = await page.locator('.jj-feature-stage').boundingBox(), control = await button.boundingBox();
     assert(control && art && control.height >= 44 && control.x>=art.x && control.x+control.width<=art.x+art.width && control.y>=art.y && control.y+control.height<=art.y+art.height);
     const sceneSelector = '[data-jj-card] [data-cover-id=most-used-apps-2026]';
-    const scene = page.locator(sceneSelector), card = page.locator('[data-jj-card]').first();
-    await scene.scrollIntoViewIfNeeded();
-    await card.locator('xpath=self::*[contains(@class,"jj-arrive")]').waitFor();
+    const scene = page.locator(sceneSelector), card = page.locator('[data-jj-card]').filter({has:page.locator('[data-cover-id=most-used-apps-2026]')});
+    await page.locator('[data-jj-category=all]').scrollIntoViewIfNeeded();
     await page.locator('[data-jj-category=all].jj-arrive').waitFor();
     await scene.scrollIntoViewIfNeeded();
+    await card.locator('xpath=self::*[contains(@class,"jj-arrive")]').waitFor();
     await page.waitForFunction(sel => {
       const cover = document.querySelector(sel);
       return Number(cover?.dataset.jjReplay)>0 && [...cover.querySelector('.jsn-app-install').getAnimations()].some(a=>a.currentTime<1200);

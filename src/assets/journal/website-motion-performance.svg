@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" focusable="false" aria-hidden="true">
+  <rect width="600" height="400" fill="#F1EFE8"/>
+  <path d="M0 400V320L600 264V400Z" fill="#22221F"/>
+  <path d="M0 0h600v26L0 108Z" fill="#F5BD13"/>
+  <path d="M35 126H158M17 150H111M45 178h85M23 203h67M31 231h75" fill="none" stroke="#AE373A" stroke-width="8" opacity=".8"/>
+  <path d="M22 326 508 279l69 39-476 51Z" fill="#F5BD13"/>
+  <g transform="rotate(-11 252 192)">
+    <rect x="163" y="58" width="207" height="290" rx="26" fill="#AE373A" stroke="#22221F" stroke-width="4"/>
+    <rect x="153" y="53" width="207" height="285" rx="26" fill="#22221F"/>
+    <rect x="166" y="66" width="181" height="250" rx="14" fill="#F1EFE8"/>
+    <path d="M169 102h175" stroke="#22221F" stroke-width="4"/>
+    <circle cx="185" cy="85" r="4" fill="#AE373A"/><circle cx="199" cy="85" r="4" fill="#F5BD13"/><circle cx="213" cy="85" r="4" fill="#22221F"/>
+    <rect x="181" y="117" width="151" height="101" fill="#F5BD13"/>
+    <path d="M181 218h151v-45l-36-20-42 38-34-12Z" fill="#AE373A"/>
+    <circle cx="284" cy="143" r="13" fill="#F1EFE8"/>
+    <path d="M182 242h120m-120 12h93m-93 12h103" stroke="#22221F" stroke-width="5"/>
+    <rect x="181" y="280" width="62" height="20" rx="4" fill="#22221F"/>
+  </g>
+  <circle cx="452" cy="187" r="76" fill="#AE373A" transform="translate(7 8)"/>
+  <circle cx="452" cy="187" r="76" fill="#F1EFE8" stroke="#22221F" stroke-width="5"/>
+  <path d="M402 204a52 52 0 1 1 100 0" fill="none" stroke="#F5BD13" stroke-width="13"/>
+  <path d="m401 202 8-2m-5-37 8 4m15-27 4 9m21-16v10m25-3-4 9m27 14-8 4m11 35-8-2" stroke="#22221F" stroke-width="3" stroke-linecap="round"/>
+  <path class="jsn-motion-needle" d="m448 183 40-27-31 38Z" fill="#AE373A" stroke="#22221F" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="452" cy="187" r="7" fill="#22221F"/>
+  <path d="M427 225h50" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M545 94v25m-13-12h26M414 72v20m-10-10h20" stroke="#AE373A" stroke-width="3"/>
+</svg>

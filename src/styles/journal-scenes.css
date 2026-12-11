@@ -130,3 +130,16 @@
 @keyframes jsn-app-acquire { from { translate:0 -16px;opacity:.34 } to { translate:0 0;opacity:1 } }
 @keyframes jsn-app-return { 0% { opacity:.28;scale:.88 } 62% { opacity:1;scale:1.04 } to { opacity:1;scale:1 } }
 @keyframes jsn-app-record { from { opacity:0;scale:.2 } to { opacity:1;scale:1 } }
+
+.jsn-lift-bag { --jsn-animation: jsn-lift-add .85s .25s both }
+@keyframes jsn-lift-add {
+  from { translate:-72px 0; opacity:0 }
+  45% { opacity:1 }
+  to { translate:0 0; opacity:1 }
+}
+.jsn-motion-needle { --jsn-animation: jsn-motion-sweep .9s .18s both; transform-box:view-box; transform-origin:452px 187px }
+@keyframes jsn-motion-sweep {
+  from { transform:rotate(-82deg) }
+  75% { transform:rotate(7deg) }
+  to { transform:rotate(0) }
+}
