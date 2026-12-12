@@ -4,6 +4,7 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'instagram-account-suspensions-11-checks': ['.jsn-susp-device', '.jsn-susp-wire', '.jsn-susp-node-3'],
  'instagram-giveaway-fact-check': ['.jsn-giveaway-lens'],
  'journal-roundup-2026-12-12': ['.jsn-roundup-fold'],
  'instagram-search-console': ['.jsn-search-highlight'],
@@ -63,6 +64,20 @@ for(const [name, engine] of Object.entries({chromium, firefox, webkit})){
    await page.waitForFunction(()=>getComputedStyle(document.querySelector('[data-jj-card] .jsn-brief-piece')).animationPlayState==='paused');
    assert.equal(await off.evaluate(e=>getComputedStyle(e).animationPlayState),'paused','offscreen editorial motion');
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'horizontal overflow');
+   assert.deepEqual(errors,[]);
+   assert((await navigate(page,`${base}/${locale}/blog/instagram-account-suspensions-11-checks/`)).ok());
+   const body = page.locator('[data-article-body]');
+   assert.equal(await body.locator('h3').count(),11,'all eleven report checks remain readable');
+   assert.equal(await body.locator('.ja-report-visual').count(),5,'report visual rhythm');
+   const block = body.locator('.ja-report-block').nth(1);
+   const ratio = await block.evaluate(e=>{
+     const x=e.querySelector('.ja-report-visual').getBoundingClientRect();
+     const y=e.querySelector('.ja-report-copy').getBoundingClientRect();
+     return {x:x.x,y:y.x,top:x.top,copyTop:y.top};
+   });
+   if(width>=1000) { assert.notEqual(ratio.x,ratio.y); assert(Math.abs(ratio.top-ratio.copyTop)<5); }
+   else { assert(ratio.top>ratio.copyTop); }
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'report mobile overflow');
    assert.deepEqual(errors,[]);
    await page.close();
   }

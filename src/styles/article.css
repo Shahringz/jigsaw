@@ -35,3 +35,25 @@ html[dir=rtl] .ja .ja-diagram summary{padding:15px 14px 15px 31px}
 .ja .ja-editorial-figure { margin:2em 0; max-width:600px }
 .ja .ja-editorial-figure img { width:100%; display:block }
 .ja .ja-editorial-figure figcaption { margin-top:.65em; color:var(--ja-muted); font-size:.86em; line-height:1.55 }
+
+/* Long-form report: the text maintains reading order in both directions. */
+.ja[data-url*="instagram-account-suspensions-11-checks"] .ja-prose { max-width:none }
+.ja[data-url*="instagram-account-suspensions-11-checks"] .ja-cover .jj-art { background:#22221f }
+.ja .ja-report-block { display:grid; grid-template-columns:minmax(0,1fr); gap:clamp(16px,2.4vw,36px); align-items:start; padding-block:clamp(16px,2.6vw,32px); border-block-start:1px solid #d8d6cf }
+.ja .ja-report-block + .ja-report-block { margin-block-start:clamp(8px,2vw,20px) }
+.ja .ja-report-copy { min-width:0 }
+.ja .ja-report-copy > :first-child { margin-block-start:0 }
+.ja .ja-report-copy > :last-child { margin-block-end:0 }
+.ja .ja-report-copy h3 { margin:.95em 0 .4em; line-height:var(--heading-leading); text-wrap:balance }
+.ja .ja-report-copy h3:first-child { margin-block-start:0 }
+.ja .ja-report-copy p,.ja .ja-report-copy li { overflow-wrap:break-word }
+.ja .ja-report-copy h3 + p { padding-inline-start:.85em; border-inline-start:2px solid #f5bd13 }
+.ja .ja-report-visual { margin:0; min-width:0; align-self:start }
+.ja .ja-report-visual img { display:block; width:100%; height:auto; border:1px solid #d8d6cf; aspect-ratio:8/5 }
+.ja .ja-report-visual figcaption { margin-top:.6em; padding-inline-start:.75em; border-inline-start:3px solid #ae373a; font-size:.88rem; line-height:1.55; color:var(--ja-muted) }
+@media(min-width:1000px){
+  .ja .ja-report-block { grid-template-columns:minmax(0,1fr) minmax(0,.64fr) }
+  .ja .ja-report-block[data-image-side="start"] { grid-template-columns:minmax(0,.64fr) minmax(0,1fr) }
+  .ja .ja-report-block[data-image-side="start"] .ja-report-visual { grid-column:1;grid-row:1 }
+  .ja .ja-report-block[data-image-side="start"] .ja-report-copy { grid-column:2;grid-row:1 }
+}

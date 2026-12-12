@@ -2,6 +2,7 @@
 title: "لماذا تُعطّل حسابات إنستغرام؟ تحقّقنا من ١١ نقطة"
 description: "تقرير استوديو جيغسو عن تعطيل حسابات إنستغرام وتجربتنا في إيران: ١١ نقطة لفهم البلاغات وما يمكنك فعله لاستعادة الحساب."
 date: 2026-12-12
+publishedAt: 2026-12-12T14:46:28Z
 author: "Jigsaw Studio"
 category: research
 image: media/instagram-account-suspensions-11-checks.svg
@@ -14,13 +15,23 @@ imageAlt: "هاتف بإشعار أحمر ومسارات صفراء لمراجع
 
 ## من أين جاءت البلاغات؟
 
+<div class="ja-report-block" data-image-side="end">
+<div class="ja-report-copy">
+
 - **إيران:** واجه فريقنا بنفسه حالة أصبح فيها حساب إنستغرام غير متاح أثناء تقديم خدمات إنستغرام في إيران. لم نتحقّق من السبب الدقيق. ونقل [موقع Gadget News في ٣ ديسمبر](https://gadgetnews.net/1239308/instagram-account-mass-bans-ai-error/) تجارب مستخدمين في إيران؛ وهي لا تكفي لمعرفة حجم المشكلة على مستوى البلد.
 - **الهند وتركيا:** يتضمّن [سجل نوفمبر لمؤسسة حرية الإنترنت في الهند](https://internetfreedom.in/thirty-days-105-takedowns-three-restorations-our-log-for-november-2026/) بلاغات تعطيل لم يعرف أصحابها أي محتوى أدى إلى القرار. وروى [رئيس تحرير Kayseri Haber](https://www.kayserihaber.com/metas-instagram-and-facebook-account-suspensions-when-your-account-is-closed-who-hears-your-appeal) أن الحسابات عادت في ٢٧ نوفمبر ثم وصل إشعار جديد بتعطيلها في اليوم التالي. هذه روايات منفصلة ولا تبيّن سبب جميع الحالات.
 - **كندا وأستراليا:** أعلنت [هيئة الخصوصية الكندية](https://www.priv.gc.ca/en/opc-news/news-and-announcements/2026/nr-c_261203/) التزاماً من ميتا بتحسين معالجة الحسابات المعطّلة أو المخترقة. لم تقتصر الشكاوى على إنستغرام أو هذا الشهر. أما [أرقام ميتا في أستراليا](https://about.fb.com/news/2026/12/one-year-update-on-metas-compliance-with-australias-social-media-ban/) فتتعلق بنحو سنة من تطبيق القيود المحلية لمن هم دون ١٦ عاماً.
 
 حتى ١٢ ديسمبر ٢٠٢٦، لم نجد بيانات عامة موثوقة تؤكّد زيادة عالمية موحّدة في هذا الشهر أو سبباً مشتركاً لهذه الحالات.
 
+</div>
+<figure class="ja-report-visual"><img src="../../../media/jigsaw-suspension-report-1.svg" alt="" width="640" height="400" loading="lazy" decoding="async" /><figcaption>ورود بلاغات من بلدان مختلفة لا يدل على سبب واحد.</figcaption></figure>
+</div>
+
 ## ١١ نقطة تستحق الفحص
+
+<div class="ja-report-block" data-image-side="start">
+<div class="ja-report-copy">
 
 ### ١. صورة حساب مصنوعة بالذكاء الاصطناعي
 **لا دليل على أنها سبب بحد ذاتها.** لم نجد قاعدة عامة تقضي بتعطيل الحساب لمجرد استخدام صورة مولّدة. لكن استخدام صورة توهم الجمهور بأنك شخص أو علامة أخرى يدخل في مسألة انتحال الهوية.
@@ -34,14 +45,28 @@ imageAlt: "هاتف بإشعار أحمر ومسارات صفراء لمراجع
 ### ٤. أكثر من خمسة حسابات على هاتف واحد
 **حدّ التبديل بين الحسابات لا يعني التعطيل.** لم نجد دليلاً على أن تجاوز الرقم خمسة يؤدي بحد ذاته إلى إغلاق الحساب. راجعوا حالة الحساب إذا تعذّرت إضافته إلى التطبيق.
 
+</div>
+<figure class="ja-report-visual"><img src="../../../media/jigsaw-suspension-report-2.svg" alt="" width="640" height="400" loading="lazy" decoding="async" /><figcaption>راجعوا صلاحيات الدخول والأجهزة وبيانات الاسترداد كلّاً على حدة.</figcaption></figure>
+</div>
+
+<div class="ja-report-block" data-image-side="end">
+<div class="ja-report-copy">
+
 ### ٥. بلاغات حقوق النشر، نقطة أضافها فريقنا
-**خطر موثّق.** الصور والموسيقى والفيديو غير المرخّصة قد تُحذف، وتكرار انتهاك حقوق الملكية الفكرية قد يعرّض الحساب للتعطيل. احتفظوا بالتراخيص والملفات الأصلية والإشعارات. [إرشادات إنستغرام للملكية الفكرية](https://help.instagram.com/126382350847838)
+**خطر موثّق.** الصور والموسيقى والفيديو غير المرخّصة قد تُحذف، وتكرار انتهاك حقوق الملكية الفكرية قد يعرّض الحساب للتعطيل. احتفظوا بالتراخيص والملفات الأصلية والإشعارات. [إرشادات إنستغرام للملكية الفكرية](https://www.meta.com/help/policies/3234337743488413/)
 
 ### ٦. تفاصيل الدفع في الرسائل الخمس الأولى
 **لا دليل على قاعدة الرسائل الخمس.** الحديث المعتاد عن الدفع يختلف عن استدراج الأشخاص للحصول على بيانات حساسة. لا تطلبوا بيانات البطاقة أو كلمة المرور أو رمز الدخول في الرسائل الخاصة. استخدموا صفحة الدفع الآمنة المعروفة لعملائكم. [سياسة ميتا لمكافحة الاحتيال](https://transparency.meta.com/policies/community-standards/fraud-scams/)
 
 ### ٧. كلمة يقال إنها ممنوعة في تعليق أو رسالة
 **السياق والسلوك مهمّان.** لم نجد قائمة عامة تؤدي فيها كلمة واحدة تلقائياً إلى تعطيل الحساب. التهديد والتحرّش والاحتيال والرسائل المتكرّرة غير المرغوب فيها مسائل مختلفة. [سياسة ميتا بشأن التحرّش](https://transparency.meta.com/policies/community-standards/bullying-harassment/)
+
+</div>
+<figure class="ja-report-visual"><img src="../../../media/jigsaw-suspension-report-3.svg" alt="" width="640" height="400" loading="lazy" decoding="async" /><figcaption>إشعار حقوق النشر يختلف عن شائعة «الكلمة الممنوعة».</figcaption></figure>
+</div>
+
+<div class="ja-report-block" data-image-side="start">
+<div class="ja-report-copy">
 
 ### ٨. نشر محتوى اصطناعي من دون إفصاح
 **الإفصاح مطلوب لبعض أنواع المحتوى.** تشترط ميتا الإفصاح عن مقاطع فيديو واقعية المظهر أو صوت واقعي صُنع أو عُدّل رقمياً. وقد تترتّب على عدم الإفصاح إجراءات، لكن ذلك ليس حكماً على كل تعديل بالذكاء الاصطناعي. [إرشادات ميتا للإفصاح](https://about.fb.com/news/2026/02/meta-prepares-for-2026-us-midterms/)
@@ -55,11 +80,22 @@ imageAlt: "هاتف بإشعار أحمر ومسارات صفراء لمراجع
 ### ١١. أدوات الرسائل الآلية
 **تحقّقوا من طريقة الربط والسلوك.** لدى إنستغرام مسار رسمي لمراسلة العملاء عبر أدوات الأعمال. تجنّبوا أدوات تطلب كلمة المرور أو ترسل رسائل جماعية غير مرغوب فيها. لا تعتمدوا على وعد البائع بأن الحساب لا يمكن أن يُعطّل. [توثيق مراسلة إنستغرام](https://developers.facebook.com/documentation/business-messaging/instagram-messaging)
 
+</div>
+<figure class="ja-report-visual"><img src="../../../media/jigsaw-suspension-report-4.svg" alt="" width="640" height="400" loading="lazy" decoding="async" /><figcaption>في الرسائل الآلية، تحقّقوا من الصلاحيات وموافقة المتلقي.</figcaption></figure>
+</div>
+
 ## ماذا تفعل عند ظهور إشعار؟
+
+<div class="ja-report-block" data-image-side="end">
+<div class="ja-report-copy">
 
 1. احتفظ بنص الإشعار وتاريخه ورقم الطلب إن وُجد. إذا كان القيد يتعلق بمحتوى أو ميزة، فابدأ من [حالة الحساب](https://help.instagram.com/338481628002750/) متى أمكنك تسجيل الدخول.
 2. إذا تعطّل الحساب، اتبع [مسار طلب المراجعة الرسمي](https://help.instagram.com/366993040048856/). وإذا تغيّر البريد أو كلمة المرور أو نشاط الحساب من دون إذنك، استخدم [مسار الإبلاغ عن اختراق الحساب](https://www.instagram.com/hacked/).
 3. لا تشارك كلمة المرور أو رموز التحقق مع من يعرض استعادة الحساب. وفّر لعملائك وسيلة أخرى للوصول إليك. للمزيد، اقرأ [دليل فريقنا لتشخيص المشكلة واستعادة الحساب](../instagram-account-suspensions-2026/).
+
+</div>
+<figure class="ja-report-visual"><img src="../../../media/jigsaw-suspension-report-5.svg" alt="" width="640" height="400" loading="lazy" decoding="async" /><figcaption>حالة الحساب والاعتراض والاسترداد ثلاثة مسارات منفصلة.</figcaption></figure>
+</div>
 
 ## هل واجهت مشكلة مشابهة؟
 
