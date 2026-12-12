@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" focusable="false" aria-hidden="true">
 <style>
-.jgi-lens{transform-box:fill-box;transform-origin:center}
-@media (prefers-reduced-motion:no-preference){.jgi-lens{animation:jgi-search 7s ease-in-out infinite}@keyframes jgi-search{0%,15%,68%,100%{transform:translate(0,0)}31%,48%{transform:translate(-16px,-9px)}}}
+.jsn-giveaway-lens{--jsn-animation:jsn-giveaway-scan 1.65s .22s both;transform-box:fill-box;transform-origin:center}
+@keyframes jsn-giveaway-scan{0%,100%{transform:translate(0,0)}42%,64%{transform:translate(-16px,-9px)}}
 </style>
 <rect width="600" height="400" fill="#e8e6dd"/>
 <path d="M75 110h450M75 146h450M75 182h450M75 218h450M75 254h450M75 290h450m-424-200v222m54-222v222m54-222v222m54-222v222m54-222v222m54-222v222m54-222v222m54-222v222" stroke="#bab6a9" opacity=".54"/>
@@ -14,7 +14,7 @@
  <path d="M199 163v56m0-56c-35 2-17-35-1-8l1 8m0 0c35 2 17-35 1-8l-1 8" fill="none" stroke="#22221f" stroke-width="4"/>
  <path d="M253 171h84m-84 18h64m-64 18h77" stroke="#a29f96" stroke-width="5" stroke-linecap="round"/>
 </g>
-<g class="jgi-lens">
+<g class="jsn-giveaway-lens">
  <circle cx="357" cy="192" r="54" fill="#fffdf5" fill-opacity=".72" stroke="#22221f" stroke-width="9"/>
  <circle cx="357" cy="192" r="48" fill="none" stroke="#ae373a" stroke-width="6"/>
  <path d="m391 234 43 41" stroke="#22221f" stroke-width="22" stroke-linecap="round"/>
