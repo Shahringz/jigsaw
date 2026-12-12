@@ -4,6 +4,7 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'instagram-search-console': ['.jsn-search-highlight'],
  'youtube-insights-trend-filter': ['.jsn-trend-lens'],
  'enquiry-form-delivery': ['.jsn-form-slip'],
  'website-motion-performance': ['.jsn-motion-needle'],

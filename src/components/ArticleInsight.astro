@@ -5,6 +5,7 @@ interface Props {slug:string;lang:Locale}
 const {slug,lang}=Astro.props;
 const tr=translator(lang);const n=(v:number|string)=>displayNumber(v,lang);
 const notes:Record<string,[string,string,string][]> = {
+'instagram-search-console':[['عبارت جست‌وجو را پیدا کنید','Find the search question','حدّدوا عبارة البحث'],['سه نوع نتیجه را جدا کنید','Separate the three outcomes','افصلوا بين النتائج الثلاث'],['یک پاسخ را بسازید','Film one answer','صوّروا إجابة واحدة']],
 'enquiry-form-delivery':[['کد آزمایشی بسازید','Label a dummy request','ضعوا رمزاً لطلب تجريبي'],['دریافت را در مقصد تأیید کنید','Verify receipt at the destination','تحقّقوا من الوصول إلى الوجهة'],['قطع اتصال را امتحان کنید','Try an interrupted submission','اختبروا انقطاع الاتصال']],
 'youtube-insights-trend-filter':[['سؤال مخاطب را پیدا کنید','Start with an audience question','ابدؤوا بسؤال لدى الجمهور'],['یک پاسخ دیدنی بسازید','Choose what to show','اختاروا ما يمكن عرضه'],['نتیجهٔ آزمایش را مرور کنید','Review the pilot','راجعوا نتيجة التجربة']],
 'demand-gen-incremental-sales':[['فروش را تعریف کنید','Define the business outcome','حدّدوا النتيجة التجارية'],['گروه مقایسه را جدا کنید','Set up a comparison group','خصّصوا مجموعة للمقارنة'],['قبل از افزایش بودجه تصمیم بگیرید','Set the budget rule in advance','ضعوا قاعدة الميزانية مسبقاً']],
@@ -26,6 +27,11 @@ const notes:Record<string,[string,string,string][]> = {
 'atl-btl-ttl-campaign':[['شناساندن برند','Build brand awareness (ATL)','التعريف بالعلامة (ATL)'],['دعوت به اقدام','Prompt an action (BTL)','دعوة الجمهور لاتخاذ خطوة (BTL)'],['پیوند تبلیغ و خرید','Connect the ad and the sale (TTL)','ربط الإعلان بالشراء (TTL)']]
 };
 const actions:Record<string,[string,string,string][]>={
+'instagram-search-console':[
+ ['در گزارش حساب اینستاگرام، سه پست هم‌موضوع را در یک بازه بررسی کنید. عبارت‌های حاوی اسم برند را جدا نگه دارید.','Open the Instagram property and compare three posts on one subject over the same period. Separate branded queries.','قارنوا ثلاثة منشورات عن موضوع واحد وفي الفترة نفسها، وافصلوا عبارات البحث باسم العلامة.'],
+ ['کلیک از گوگل به ریلز، تماشای ریلز و سؤال دربارهٔ محصول را جداگانه یادداشت کنید.','Record clicks to Instagram, watch behaviour and product enquiries separately.','سجّلوا النقرات إلى إنستغرام وسلوك المشاهدة والاستفسارات عن المنتج كلًّا على حدة.'],
+ ['یک سؤال تکرارشونده را انتخاب کنید و یک تفاوت را روی تصویر نشان دهید. پیش از انتشار مشخص کنید چه بازخوردی ارزش ساخت قسمت بعدی را دارد.','Pick one recurring question and demonstrate a difference on camera. Decide in advance what feedback would justify a follow-up.','اختاروا سؤالاً متكرراً وأظهروا فرقاً واحداً أمام الكاميرا. حدّدوا مسبقاً أي ردّ يبرّر إنتاج مقطع آخر.'],
+],
 'enquiry-form-delivery':[
  ['برای هر دستگاه کد تازه و دادهٔ ساختگی بگذارید. ثبت در سایت و رسیدن به صندوق را جداگانه بررسی کنید.','Use a fresh code and dummy data on each device. Check website acceptance and inbox delivery separately.','استخدموا رمزاً جديداً وبيانات وهمية لكل جهاز. تحقّقوا من التسجيل في الموقع ووصوله إلى الصندوق كلًّا على حدة.'],
  ['ببینید چه کسی صاحب درخواست است و بعد از تحویل چه کاری انجام می‌دهد. پیام تأیید را با همان مرحله هماهنگ کنید.','Confirm who owns the request and what they do after delivery. Match the confirmation copy to that stage.','تأكّدوا ممّن يتولّى الطلب وما يفعله بعد وصوله. اجعلوا صياغة التأكيد مطابقة للمرحلة الفعلية.'],

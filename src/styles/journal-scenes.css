@@ -157,3 +157,9 @@
   75% { translate:4px -1px; opacity:1 }
   to { translate:0 0; opacity:1 }
 }
+
+.jsn-search-highlight { --jsn-animation: jsn-search-underline .75s .18s both }
+@keyframes jsn-search-underline {
+ from { stroke-dasharray:0 1; opacity:.2 }
+ to { stroke-dasharray:1 1; opacity:1 }
+}
