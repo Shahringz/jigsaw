@@ -29,7 +29,8 @@ const slug=post.id.split('/')[1];
 const num=(n:number|string)=>displayNumber(n,lang);
 const minutes=Math.max(1,Math.ceil((post.body??'').trim().split(/\s+/).length/180));
 const readTime=(n:number)=>tr(num(n)+' دقیقه مطالعه',num(n)+' min read',num(n)+' دقيقة قراءة');
-const sections=headings.filter(h=>h.depth===2||h.depth===3);
+const reportLayout=slug==='instagram-account-suspensions-11-checks';
+const sections=headings.filter(h=>h.depth===2||(!reportLayout&&h.depth===3));
 const articleUrl=new URL(pageHref(lang,'blog')+slug+'/',Astro.site??Astro.url).href;
 const shareLabel=tr('کپی لینک مقاله','Copy article link','نسخ رابط المقال');
 ---

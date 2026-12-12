@@ -57,3 +57,5 @@ html[dir=rtl] .ja .ja-diagram summary{padding:15px 14px 15px 31px}
   .ja .ja-report-block[data-image-side="start"] .ja-report-visual { grid-column:1;grid-row:1 }
   .ja .ja-report-block[data-image-side="start"] .ja-report-copy { grid-column:2;grid-row:1 }
 }
+
+@media (min-width:1000px){.ja[data-url*="instagram-account-suspensions-11-checks"] .ja-report-visual { position:sticky;top:24px }}
