@@ -143,3 +143,17 @@
   75% { transform:rotate(7deg) }
   to { transform:rotate(0) }
 }
+
+.jsn-form-slip { --jsn-animation: jsn-form-delivers .82s .22s both }
+@keyframes jsn-form-delivers {
+  from { translate:-72px -11px; opacity:0 }
+  46% { opacity:1 }
+  to { translate:0 0; opacity:1 }
+}
+
+.jsn-trend-lens { --jsn-animation: jsn-trend-focus .94s .16s both }
+@keyframes jsn-trend-focus {
+  from { translate:-83px 14px; opacity:.38 }
+  75% { translate:4px -1px; opacity:1 }
+  to { translate:0 0; opacity:1 }
+}

@@ -39,7 +39,7 @@ for(const [engine,launch] of engines){const browser=await launch.launch();try{
       const size=await figure.evaluate(e=>{const box=e.getBoundingClientRect();return {width:box.width,height:box.height,authoredWidth:e.getAttribute('width'),authoredHeight:e.getAttribute('height'),alt:e.alt.trim().length,naturalWidth:e.naturalWidth,naturalHeight:e.naturalHeight}});
       check(size.alt>0 && size.authoredWidth==='600' && size.authoredHeight==='174' && size.width>0 && size.naturalHeight>0 && Math.abs(size.height/size.width-174/600)<0.02,'diagram proportions or alternative text: '+JSON.stringify(size));
     }
-    if(/\/(social-platforms-for-business|most-used-apps-2026|demand-gen-incremental-sales|website-motion-performance)\//.test(link)) {
+    if(/\/(social-platforms-for-business|most-used-apps-2026|demand-gen-incremental-sales|website-motion-performance|enquiry-form-delivery|youtube-insights-trend-filter)\//.test(link)) {
       const figure=root.locator('.ja-editorial-figure img');
       check(await figure.count()===1,'new editorial diagram missing');
       await figure.scrollIntoViewIfNeeded();
