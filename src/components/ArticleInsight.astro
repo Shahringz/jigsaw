@@ -5,6 +5,7 @@ interface Props {slug:string;lang:Locale}
 const {slug,lang}=Astro.props;
 const tr=translator(lang);const n=(v:number|string)=>displayNumber(v,lang);
 const notes:Record<string,[string,string,string][]> = {
+'journal-roundup-2026-12-12':[['دسترسی واقعی را بررسی کنید','Check actual access','تحقّقوا من الإتاحة'],['یک نتیجه را بسنجید','Choose one outcome','اختاروا نتيجة واحدة'],['راه بازگشت را امتحان کنید','Test the way back','اختبروا طريق الرجوع']],
 'instagram-search-console':[['عبارت جست‌وجو را پیدا کنید','Find the search question','حدّدوا عبارة البحث'],['سه نوع نتیجه را جدا کنید','Separate the three outcomes','افصلوا بين النتائج الثلاث'],['یک پاسخ را بسازید','Film one answer','صوّروا إجابة واحدة']],
 'enquiry-form-delivery':[['کد آزمایشی بسازید','Label a dummy request','ضعوا رمزاً لطلب تجريبي'],['دریافت را در مقصد تأیید کنید','Verify receipt at the destination','تحقّقوا من الوصول إلى الوجهة'],['قطع اتصال را امتحان کنید','Try an interrupted submission','اختبروا انقطاع الاتصال']],
 'youtube-insights-trend-filter':[['سؤال مخاطب را پیدا کنید','Start with an audience question','ابدؤوا بسؤال لدى الجمهور'],['یک پاسخ دیدنی بسازید','Choose what to show','اختاروا ما يمكن عرضه'],['نتیجهٔ آزمایش را مرور کنید','Review the pilot','راجعوا نتيجة التجربة']],
@@ -27,6 +28,11 @@ const notes:Record<string,[string,string,string][]> = {
 'atl-btl-ttl-campaign':[['شناساندن برند','Build brand awareness (ATL)','التعريف بالعلامة (ATL)'],['دعوت به اقدام','Prompt an action (BTL)','دعوة الجمهور لاتخاذ خطوة (BTL)'],['پیوند تبلیغ و خرید','Connect the ad and the sale (TTL)','ربط الإعلان بالشراء (TTL)']]
 };
 const actions:Record<string,[string,string,string][]>={
+'journal-roundup-2026-12-12':[
+ ['قبل از برنامه‌ریزی، ببینید قابلیت برای حساب شما فعال است یا هنوز محدود و آزمایشی است.','Before planning, verify access on your account and whether the feature is still experimental.','تحقّقوا من إتاحة الميزة لحسابكم ومن وضعها التجريبي قبل التخطيط.'],
+ ['برای یک آزمایش کوچک، فقط یک معیار مشخص کنید؛ مثلاً زمان آماده‌کردن پیش‌نمایش، نه فروش بدون شاهد.','Pick one outcome for a small trial, such as preview setup time. Do not treat it as sales evidence.','اختاروا مقياساً واحداً لتجربة صغيرة، مثل وقت تجهيز المعاينة، من دون اعتباره دليلاً على المبيعات.'],
+ ['نام مسئول تصمیم و روش برگشت را بنویسید. از هم‌تیمی‌تان بخواهید برگشت به نسخهٔ قبلی را امتحان کند.','Name the decision owner and the rollback method. Have a teammate try restoring the previous version.','حدّدوا المسؤول وطريقة الرجوع، واطلبوا من زميل تجربة استعادة النسخة السابقة.'],
+],
 'instagram-search-console':[
  ['در گزارش حساب اینستاگرام، سه پست هم‌موضوع را در یک بازه بررسی کنید. عبارت‌های حاوی اسم برند را جدا نگه دارید.','Open the Instagram property and compare three posts on one subject over the same period. Separate branded queries.','قارنوا ثلاثة منشورات عن موضوع واحد وفي الفترة نفسها، وافصلوا عبارات البحث باسم العلامة.'],
  ['کلیک از گوگل به ریلز، تماشای ریلز و سؤال دربارهٔ محصول را جداگانه یادداشت کنید.','Record clicks to Instagram, watch behaviour and product enquiries separately.','سجّلوا النقرات إلى إنستغرام وسلوك المشاهدة والاستفسارات عن المنتج كلًّا على حدة.'],
