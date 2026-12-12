@@ -82,7 +82,15 @@ for(const [engine,launcher] of engines){
           await play.click();
           await page.locator('#answers .answer').first().waitFor();
           check(await page.locator('html').getAttribute('lang')===lang,'game locale');
-          check(await page.locator('#answers .answer').count()===4,'playable daily round');
+          check(await page.locator('#answers .answer').count()===4,'playable daily round'); 
+          const sparkFont = {fa:'Digi Hamishe',ar:'IBM Plex Sans Arabic',en:'Manrope'}[lang];
+          check(await page.evaluate(async font => {
+            await document.fonts.ready;
+            return getComputedStyle(document.body).fontFamily.includes(font)
+              && [...document.fonts].some(face => face.family.replace(/["']/g,'')===font && face.status==='loaded');
+          },sparkFont),'site font loads for Spark locale '+lang);
+          check((await page.locator('#type').textContent()).includes('·'),'explicit difficulty in daily');
+
           check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'game overflow');
           const round=await page.locator('#round').textContent();
           await page.locator('#answers .answer').first().focus();
