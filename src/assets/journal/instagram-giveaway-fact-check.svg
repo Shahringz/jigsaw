@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" focusable="false" aria-hidden="true">
+<style>
+.jgi-lens{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){.jgi-lens{animation:jgi-search 7s ease-in-out infinite}@keyframes jgi-search{0%,15%,68%,100%{transform:translate(0,0)}31%,48%{transform:translate(-16px,-9px)}}}
+</style>
+<rect width="600" height="400" fill="#e8e6dd"/>
+<path d="M75 110h450M75 146h450M75 182h450M75 218h450M75 254h450M75 290h450m-424-200v222m54-222v222m54-222v222m54-222v222m54-222v222m54-222v222m54-222v222m54-222v222" stroke="#bab6a9" opacity=".54"/>
+<ellipse cx="296" cy="298" rx="167" ry="15" fill="#22221f" opacity=".13"/>
+<g transform="rotate(-8 260 195)">
+ <rect x="127" y="126" width="257" height="139" rx="10" fill="#22221f"/>
+ <path d="M138 112h232a9 9 0 0 1 9 9v114a9 9 0 0 1-9 9h-49l-25 23v-23H138a9 9 0 0 1-9-9V121a9 9 0 0 1 9-9Z" fill="#fffdf5" stroke="#22221f" stroke-width="4"/>
+ <path d="M152 133h194" stroke="#a29f96" stroke-width="3"/><circle cx="158" cy="124" r="3" fill="#ae373a"/>
+ <path d="M171 177h56v42h-56zM165 163h68v16h-68z" fill="#f5bd13" stroke="#22221f" stroke-width="4"/>
+ <path d="M199 163v56m0-56c-35 2-17-35-1-8l1 8m0 0c35 2 17-35 1-8l-1 8" fill="none" stroke="#22221f" stroke-width="4"/>
+ <path d="M253 171h84m-84 18h64m-64 18h77" stroke="#a29f96" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g class="jgi-lens">
+ <circle cx="357" cy="192" r="54" fill="#fffdf5" fill-opacity=".72" stroke="#22221f" stroke-width="9"/>
+ <circle cx="357" cy="192" r="48" fill="none" stroke="#ae373a" stroke-width="6"/>
+ <path d="m391 234 43 41" stroke="#22221f" stroke-width="22" stroke-linecap="round"/>
+ <path d="m392 233 43 41" stroke="#ae373a" stroke-width="13" stroke-linecap="round"/>
+ <path d="M357 170v24" stroke="#22221f" stroke-width="8" stroke-linecap="round"/>
+ <circle cx="357" cy="208" r="4.5" fill="#22221f"/>
+</g>
+<rect x="465" y="113" width="12" height="12" fill="#ae373a" transform="rotate(12 471 119)"/>
+<circle cx="111" cy="260" r="7" fill="#f5bd13" stroke="#22221f" stroke-width="2"/>
+</svg>
