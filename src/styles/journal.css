@@ -113,3 +113,12 @@ html[dir=rtl] .jj .jj-card h3{line-height:1.48;letter-spacing:0}
 @keyframes jj-lock-open{0%,14%,77%,100%{rotate:0deg;translate:0 0}30%,44%{rotate:-23deg;translate:0 -3px}}
 @keyframes jj-editorial-rise{from{transform:translateY(17px);opacity:.52}to{transform:none;opacity:1}}
 .jj[data-jj-tab-hidden] :is([data-journal-art] *, [data-journal-art]){animation-play-state:paused!important}
+
+/* Journal game teaser only. No game code or assets are requested on this page. */
+.jj-spark .jj-spark-action{min-height:44px;display:inline-flex;align-items:center;gap:14px;background:#22221f;color:#f1efe8;font-weight:700;padding:8px 14px;border:1px solid #22221f}
+.jj-spark .jj-spark-action:hover,.jj-spark .jj-spark-action:focus-visible{background:#f5bd13;color:#22221f}
+.jj-spark .jj-spark-action span{font-size:1.13rem;line-height:1}
+.jj .jj-spark-copy small,.jj .jj-spark small{margin-block-start:12px}
+.jj-spark-art{display:grid;place-items:center;min-height:245px;background:#f5bd13;direction:ltr;overflow:hidden}
+.jj-spark-art svg{display:block;width:100%;height:auto;max-height:430px}
+@media(max-width:720px){.jj-spark-art{min-height:0}}
