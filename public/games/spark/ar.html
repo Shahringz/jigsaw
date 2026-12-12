@@ -13,74 +13,31 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 @media(max-width:730px){.layout{grid-template-columns:1fr;gap:20px}.lead{max-width:55ch}h1{font-size:clamp(3.35rem,12vw,5.3rem)}.stage{width:100%;max-width:570px}}
 @media(max-width:340px){.wrap{padding-inline:10px}.stage,.card{padding:10px}.ctrl,.go,.mode{padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
+</style><link rel="stylesheet" href="design.css"></head>
 <body><main class="wrap"><header class="mast"><span class="studio">استوديو جيغسو</span><a class="tag" href="../../ar/blog/" data-spark-back>العودة إلى المجلة</a></header>
-<div class="layout"><section aria-labelledby="name"><span class="tag">Brainstorm</span><h1 id="name">شرارة.</h1><p class="lead">أوّل إجابة تخطر على بالك ليست دائماً الأفضل.</p>
-<svg class="spark" viewBox="0 0 144 76" aria-hidden="true"><rect x="3" y="12" width="124" height="51" rx="7" fill="#22221f"/><path d="M66 4 52 32h17l-7 32 28-39H74l12-21Z" fill="#f5bd13"/><circle cx="119" cy="58" r="13" fill="#ae373a"/><path d="M11 68h56" stroke="#a29f96" stroke-width="4" stroke-linecap="round"/></svg>
-<p class="rules">١٠ أسئلة يومية أو ٥٠ سؤالاً تدريبياً. من دون توقيت؛ لكل إجابة صحيحة نقطة واحدة.</p><p class="note">شرارة لعبة وليست اختبار ذكاء أو تصنيفاً عالمياً. شارك رابط التحدّي كي يلعب صديقك الأسئلة نفسها.</p></section>
+<div class="layout"><section class="intro" aria-labelledby="name"><span class="tag">تحدّي ذهني</span><h1 id="name">شرارة<span>.</span></h1><p class="lead">أوّل إجابة تخطر على بالك ليست دائماً الأفضل.</p>
+<svg class="spark" viewBox="0 0 280 102" aria-hidden="true"><path d="M0 50h53l26 26h108l25-26h68M0 19h76l30 29h61l29-29h84M0 84h56l18 11h133l17-11h56" fill="none" stroke="#a29f96" stroke-width="1"/><circle cx="53" cy="50" r="4" fill="#ae373a"/><circle cx="224" cy="84" r="4" fill="#ae373a"/><rect x="106" y="12" width="70" height="70" fill="#22221f" transform="rotate(-9 141 47)"/><path class="ray" d="m141 19-21 34h17l-5 24 30-38h-18l9-20z" fill="#f5bd13"/></svg>
+<p class="rules">ابدأ بتحدّي اليوم، أو تدرّج عبر ٥٠ تمريناً من الإحماء إلى مسائل متعددة الخطوات. بلا مؤقّت.</p><p class="note">شرارة لعبة وليست اختبار ذكاء أو تصنيفاً عالمياً. شارك رابط التحدّي كي يلعب صديقك الأسئلة نفسها.</p></section>
 <section class="stage" aria-label="اللعبة"><div class="top"><div class="meta" id="round"></div><div class="modes" aria-label="طريقة اللعب"><button type="button" class="mode" id="daily">١٠ أسئلة يومية</button><button type="button" class="mode" id="all">٥٠ سؤالاً تدريبياً</button></div></div><div class="gauge" aria-hidden="true"><span id="fill"></span></div>
 <div class="card" id="card"><p class="type" id="type"></p><h2 id="question" tabindex="-1"></h2><div class="prompt" id="prompt"></div><button class="ctrl" type="button" id="ready" hidden>حفظت الترتيب</button></div>
 <div id="answers" class="answers" role="group" aria-label="خيارات الإجابة"></div><p class="info" id="info" aria-live="polite"></p><div class="actions"><button type="button" class="go" id="next" hidden>السؤال التالي</button><button type="button" class="ctrl" id="reset">أعِد هذه الجولة</button></div>
-<section id="report" class="report" hidden><h2 id="reporthead" tabindex="-1">نتيجة اللعبة</h2><p class="result" id="score"></p><p id="best"></p><p id="breakdown"></p><div class="share"><label for="resultcode">النتيجة ورابط التحدّي</label><textarea id="resultcode" readonly rows="4"></textarea><button type="button" class="ctrl" id="copy">انسخ النتيجة</button><label for="friend">رمز نتيجة صديقك في التحدّي نفسه</label><input id="friend" placeholder="JG1/2026-12-12/daily/8" autocomplete="off"><button type="button" class="ctrl" id="compare">قارن النتيجتين</button><p id="comparison" aria-live="polite"></p></div></section>
+<section id="report" class="report" hidden><h2 id="reporthead" tabindex="-1">نتيجة اللعبة</h2><p class="result" id="score"></p><p id="best"></p><p id="breakdown"></p><div class="share"><label for="resultcode">النتيجة ورابط التحدّي</label><textarea id="resultcode" readonly rows="4"></textarea><button type="button" class="ctrl" id="copy">انسخ النتيجة</button><label for="friend">رمز نتيجة صديقك في التحدّي نفسه</label><input id="friend" placeholder="JG2/ar/2026-12-12/daily/8" autocomplete="off"><button type="button" class="ctrl" id="compare">قارن النتيجتين</button><p id="comparison" aria-live="polite"></p></div></section>
 </section></div><footer class="footer">يُحفظ التقدّم وأفضل نتيجة في هذا المتصفّح فقط. لا تُقارن نتيجتان إلا إذا كانت الأسئلة متطابقة.</footer>
 <noscript><p>لتشغيل اللعبة، فعّل جافاسكربت في المتصفّح.</p></noscript>
+<script src="deck.js"></script>
+<script src="copy.js"></script>
 <script>
 'use strict';
-const categories=["الأنماط","التصوّر المكاني","الذاكرة","الكلمات","المنطق العددي"];
-const words=[
- ["ميناء","جبل","نهر","مطرقة"],["يوليو","فبراير","سبتمبر","الثلاثاء"],["مثلث","مربع","دائرة","أصيص"],["حمامة","عصفور","ببغاء","سمندل"],["سنطور","عود","ناي","كاميرا"],
- ["فنجان","كأس","كوب","بطانية"],["تبريز","شيراز","كرمان","بحر قزوين"],["فضة","نحاس","حديد","ورق"],["محرّر","مصوّر","مبرمج","زجاج"],["زحل","عطارد","نبتون","قمر"]
-];
-const memoryGlyphs=['●','▲','■','◆','✿','★','☾','✚'], memoryNames=["دائرة","مثلث","مربع","مُعيّن","زهرة","نجمة","قمر","علامة زائد"];
 const fmt=new Intl.NumberFormat('ar-OM-u-nu-arab',{useGrouping:false}),num=x=>fmt.format(x);
-function dice(seed){let s=seed>>>0||1;return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296}}
-function seedOf(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
-function mix(a,r){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function matrixRot(bits,n){return bits.map((_,i)=>bits[(n-1-i%n)*n+Math.floor(i/n)])}
-function puzzle(i,date,retry=0){
- const k=i%5,t=Math.floor(i/5),r=dice(seedOf(date+'-jg1-'+i+(retry?'-'+retry:''))),rand=(a,b)=>a+Math.floor(r()*(b-a+1));
- let q={k,category:categories[k],kind:'text',sample:null};
- if(k===0){
-  const first=rand(2,11),step=rand(2,7);
-  let series,reason;
-  if(t<4){series=Array.from({length:6},(_,j)=>first+j*step);reason="أضف "+num(step)+" في كل خطوة."}
-  else if(t<7){series=[first];for(let j=1;j<=5;j++)series.push(series[j-1]+(j%2?step:step+3));reason="الزيادة تتناوب بين "+num(step)+" و"+num(step+3)+"."}
-  else{series=Array.from({length:6},(_,j)=>first+step*j+j*(j-1)/2);reason="يزداد الفرق بين العددين بمقدار واحد في كل خطوة."}
-  const c=series.pop();q={...q,title:"ما العدد التالي؟",kind:'series',sample:series,correct:c,choices:[c,c-2,c+1,c+4],reason};
- }
- if(k===1){
-  const n=t>=6?4:3,numCells=n*n,original=Array(numCells).fill(false),ids=mix(Array.from({length:numCells},(_,j)=>j),r);
-  for(const id of ids.slice(0,rand(n,n+2)))original[id]=true;
-  let c=matrixRot(original,n);if(c.every((x,j)=>original[j]===x)){original[0]=!original[0];c=matrixRot(original,n)}
-  const alternatives=[],keys=new Set([c.join('')]);
-  for(const x of [original,matrixRot(matrixRot(c,n),n),matrixRot(c,n)]){const p=x.join('');if(!keys.has(p)){alternatives.push(x);keys.add(p)}}
-  const on=c.map((v,j)=>v?j:-1).filter(j=>j>=0),off=c.map((v,j)=>!v?j:-1).filter(j=>j>=0);
-  for(const j of on)for(const h of off)if(alternatives.length<3){const x=c.slice();x[j]=false;x[h]=true;const p=x.join('');if(!keys.has(p)){alternatives.push(x);keys.add(p)}}
-  q={...q,title:"كيف سيبدو الشكل بعد تدويره ربع دورة مع عقارب الساعة؟",kind:'grid',sample:original,n,correct:c,choices:[c,...alternatives.slice(0,3)],reason:"ينتقل الطرف العلوي من الشكل إلى اليمين."};
- }
- if(k===2){
-  const len=3+Math.floor(t/2),c=mix(memoryGlyphs,r).slice(0,len),a=[],keys=new Set([c.join('')]);
-  const allPairs=[];for(let j=0;j<len;j++)for(let h=j+1;h<len;h++)allPairs.push([j,h]);
-  for(const [j,h] of mix(allPairs,r)){const p=c.slice();[p[j],p[h]]=[p[h],p[j]];if(!keys.has(p.join(''))){a.push(p);keys.add(p.join(''))}if(a.length===3)break}
-  q={...q,title:"تذكّر ترتيب الأشكال.",kind:'memory',sample:c,correct:c,choices:[c,...a],reason:"الترتيب الصحيح: "+c.map(x=>memoryNames[memoryGlyphs.indexOf(x)]).join("، ")+"؛ من اليسار إلى اليمين."};
- }
- if(k===3){
-  const a=words[t];q={...q,title:"أيّ كلمة لا تنتمي إلى المجموعة؟",correct:a[3],choices:a,reason:"الكلمات الثلاث من المجموعة نفسها: "+a.slice(0,3).join("، ")+'.'};
- }
- if(k===4){
-  const a=rand(2,8),b=rand(3,10),x=t<4?1:rand(2,3),y=t<2?1:rand(2,4),u=rand(2,4),v=rand(2,4),c=a*x+b*y;
-  const n1=u*a,n2=v*b;
-  q={...q,title:"كم نقطة تساوي العبارة الأخيرة؟",kind:'logic',sample:[num(u)+" × قيمة المربع = "+num(n1),num(v)+" × قيمة الدائرة = "+num(n2),num(x)+" × قيمة المربع + "+num(y)+" × قيمة الدائرة = ؟"],correct:c,choices:[c,c+2,c-1,c+5],reason:"قيمة المربع "+num(a)+"، وقيمة الدائرة "+num(b)+"."};
- }
- q.choices=mix(q.choices,r);q.answer=q.choices.indexOf(q.correct);return q;
-}
-function makeDeck(date,mode){const out=[],used=new Set();for(let i=0;i<(mode==='daily'?10:50);i++){for(let retry=0;retry<=100;retry++){const q=puzzle(i,date,retry),key=q.k+':'+JSON.stringify(q.sample??q.choices.slice().sort());if(!used.has(key)){out.push(q);used.add(key);break}if(retry===100)throw Error('round generation did not converge')}}return out}
+const L=globalThis.SparkCopy, categories=L.categories;
+const memoryGlyphs=['●','▲','■','◆','✿','★','☾','✚'], memoryNames=L.glyphs;
+const makeDeck=(date,mode)=>globalThis.SparkDeck.deck(date,mode,L);
 function tehranDate(){const a=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(x=>a.find(y=>y.type===x).value).join('-')}
 function validDate(s){if(!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(s||''))return false;const d=new Date(s+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s}
-function parseCode(s){const m=String(s).match(/\bJG1\/(20\d{2}-\d{2}-\d{2})\/(daily|all)\/(\d{1,2})\b/i);if(!m||!validDate(m[1]))return null;const p=Number(m[3]);if(p>(m[2].toLowerCase()==='daily'?10:50))return null;return {date:m[1],mode:m[2].toLowerCase(),points:p}}
+function parseCode(s){const m=String(s).match(/\bJG2\/(fa|en|ar)\/(20\d{2}-\d{2}-\d{2})\/(daily|all)\/(\d{1,2})\b/i);if(!m||m[1].toLowerCase()!==document.documentElement.lang||!validDate(m[2]))return null;const p=Number(m[4]);if(p>(m[3].toLowerCase()==='daily'?10:50))return null;return {date:m[2],mode:m[3].toLowerCase(),points:p}}
 const by=id=>document.getElementById(id);
 const panel=Object.fromEntries(['round','daily','all','fill','card','type','question','prompt','ready','answers','info','next','reset','report','reporthead','score','best','breakdown','resultcode','copy','friend','compare','comparison'].map(k=>[k,by(k)]));
-const qs=new URLSearchParams(location.search),requested=qs.get('day'),date=validDate(requested)?requested:tehranDate(), key='jg-spark-v1-'+date;
+const qs=new URLSearchParams(location.search),requested=qs.get('day'),date=validDate(requested)?requested:tehranDate(), key='jg-spark-v2-'+document.documentElement.lang+'-'+date;
 function read(){try{const dat=JSON.parse(localStorage.getItem(key));if(dat&&typeof dat==='object')return dat}catch{}return {}}
 let mode=qs.get('mode')==='all'?'all':'daily',vault=read(),deck=[],records=[],best=null,index=0,ready=false,finished=false;
 function write(){try{localStorage.setItem(key,JSON.stringify(vault))}catch{}}
@@ -88,7 +45,7 @@ function state(){vault[mode]={records:records.slice(),best};write()}
 function node(tag,cls,value){const a=document.createElement(tag);if(cls)a.className=cls;if(value!==undefined)a.textContent=value;return a}
 function numbers(items,name){
  const group=node('div','numbers');group.setAttribute('role','img');group.setAttribute('aria-label',name);
- for(const x of items){const e=node('span','chip',x);e.setAttribute('aria-hidden','true');group.append(e)}return group;
+ for(const x of items){const e=node('span','chip'+(memoryGlyphs.includes(x)?' symbol':''),x);e.setAttribute('aria-hidden','true');group.append(e)}return group;
 }
 function glyphs(seq){return seq.map(m=>memoryNames[memoryGlyphs.indexOf(m)]).join("، ")+"؛ بالترتيب من اليسار إلى اليمين"}
 function pixels(a,n){
@@ -109,17 +66,17 @@ function formatChoice(q,x){if(q.kind==='grid')return pixels(x,q.n);if(q.kind==='
 function formatPrompt(q){
  panel.prompt.replaceChildren();if(q.kind==='series')panel.prompt.append(numbers([...q.sample.map(num),"؟"],q.sample.map(num).join("، ")+"، خانة فارغة"));
  if(q.kind==='grid')panel.prompt.append(pixels(q.sample,q.n));
- if(q.kind==='logic')for(const s of q.sample)panel.prompt.append(node('p','',s));
+ if(q.kind==='logic')for(const s of q.sample)panel.prompt.append(node('p','logic-expr',s));
  if(q.kind==='memory'&&!ready)panel.prompt.append(numbers(q.sample,glyphs(q.sample)));
 }
 function render(focus=false){
  if(index>=deck.length){complete(focus);return}
  const q=deck[index];panel.report.hidden=true;panel.card.hidden=false;panel.answers.hidden=false;panel.next.hidden=true;panel.info.textContent='';
- panel.round.textContent="السؤال "+num(index+1)+" من "+num(deck.length);panel.fill.style.width=100*index/deck.length+'%';panel.type.textContent=q.category;
- panel.question.textContent=q.kind==='memory'&&ready?"أيّ خيار يطابق الترتيب؟":q.title;
+ panel.round.textContent="السؤال "+num(index+1)+" من "+num(deck.length);panel.fill.style.width=100*index/deck.length+'%';panel.type.textContent=q.category+' · '+L.levels[q.level];
+ panel.question.textContent=q.kind==='memory'&&ready?q.ask:q.title;
  panel.ready.hidden=q.kind!=='memory'||ready;formatPrompt(q);panel.answers.replaceChildren();
  if(!panel.ready.hidden){if(focus)panel.question.focus();return}
- for(let i=0;i<q.choices.length;i++){const btn=node('button','answer');btn.type='button';btn.append(formatChoice(q,q.choices[i]));btn.addEventListener('click',()=>pick(i));panel.answers.append(btn)}
+ for(let i=0;i<q.choices.length;i++){const btn=node('button','answer');btn.type='button';const marker=node('span','answer-id',num(i+1));marker.setAttribute('aria-hidden','true');const content=node('span','answer-choice');content.append(formatChoice(q,q.choices[i]));btn.append(marker,content);btn.addEventListener('click',()=>pick(i));panel.answers.append(btn)}
  if(focus)panel.question.focus();
 }
 function pick(i){
@@ -135,7 +92,7 @@ function complete(focus){
  panel.card.hidden=true;panel.answers.hidden=true;panel.next.hidden=true;panel.report.hidden=false;panel.info.textContent='';panel.fill.style.width='100%';
  panel.round.textContent="انتهت الجولة";panel.score.textContent=num(p)+" من "+num(deck.length);panel.best.textContent="أفضل نتيجة على هذا الجهاز: "+num(best)+" من "+num(deck.length)+'.';
  panel.breakdown.textContent=categories.map((name,k)=>name+' '+num(records.filter((x,i)=>deck[i].k===k&&x===deck[i].answer).length)+" من "+num(deck.filter(q=>q.k===k).length)).join("، ");
- const code='JG1/'+date+'/'+mode+'/'+p;
+ const code='JG2/'+document.documentElement.lang+'/'+date+'/'+mode+'/'+p;
  let url='';if(location.protocol==='https:'||location.protocol==='http:'){const u=new URL(location.href);u.searchParams.set('day',date);u.searchParams.set('mode',mode);u.hash='';url=u.href}
  panel.resultcode.value="شرارة | "+num(p)+" من "+num(deck.length)+'\n'+code+(url?'\n'+url:'');
  panel.copy.textContent="انسخ النتيجة";panel.comparison.textContent='';panel.friend.value='';if(focus)panel.reporthead.focus();
