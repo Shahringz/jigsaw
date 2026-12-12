@@ -11,6 +11,8 @@ A customer seeing your product for the first time needs something different from
 
 ## Try the next step before you make the ad
 
+<figure class="ja-editorial-figure"><img src="../../../media/editorial/campaign-one-goal.svg" alt="A campaign goal, booking calendar and confirmation" width="600" height="230" loading="lazy" decoding="async" /><figcaption>Walk the path before buying the ad: a showroom booking isn’t complete until the customer sees confirmation.</figcaption></figure>
+
 Say the goal is to book showroom visits this week. “See the fabrics in person” is a message; “Book a visit” is the action. Open the link on a phone, find an available time and follow it to confirmation. If the form asks for lots of detail before showing any times, fix that before buying media.
 
 ## Report the result that fits the goal

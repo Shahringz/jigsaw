@@ -2,6 +2,7 @@
 title: "YouTube Insights: which trends are worth a video?"
 description: "Use YouTube Insights, Studio Trends and customer questions to decide what to film. A practical pilot helps separate rising attention from a useful topic."
 date: 2026-12-12
+publishedAt: 2026-12-12T06:27:49Z
 author: "Jigsaw Studio"
 category: social
 ---

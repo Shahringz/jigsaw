@@ -2,6 +2,7 @@
 title: "Your website says ‘Request sent’. Did anyone receive it?"
 description: "Test a website enquiry form all the way to a monitored inbox, with practical checks for confirmation, validation errors and safe retries."
 date: 2026-12-12
+publishedAt: 2026-12-12T06:27:49Z
 author: "Jigsaw Studio"
 category: research
 ---

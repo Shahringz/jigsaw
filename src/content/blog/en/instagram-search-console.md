@@ -2,6 +2,7 @@
 title: "Which Google searches lead to your Instagram Reels?"
 description: "Use Search Console’s Instagram reports to find useful content ideas, separate search clicks from watch behaviour, and plan a small production test."
 date: 2026-12-12
+publishedAt: 2026-12-12T09:54:24Z
 author: "Jigsaw Studio"
 category: social
 ---

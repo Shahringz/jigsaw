@@ -2,6 +2,7 @@
 title: "YouTube Insights: أيّ ترند يستحق تصوير فيديو؟"
 description: "كيف تستفيدون من YouTube Insights ومؤشرات استوديو YouTube وأسئلة العملاء لاختيار فكرة، ثم تختبرونها بفيديو واحد قبل إنتاج سلسلة؟"
 date: 2026-12-12
+publishedAt: 2026-12-12T06:27:49Z
 author: "Jigsaw Studio"
 category: social
 ---

@@ -9,7 +9,8 @@ const { lang } = Astro.props;
 const tr = translator(lang);
 const i = languages[lang].index;
 const num = (v: string|number) => displayNumber(v,lang);
-const posts = (await getCollection('blog', post => post.id.startsWith(lang + '/'))).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime() || a.id.localeCompare(b.id));
+const publicationTime = (post: {data: {date: Date; publishedAt?: Date}}) => (post.data.publishedAt ?? post.data.date).getTime();
+const posts = (await getCollection('blog', post => post.id.startsWith(lang + '/'))).sort((a,b)=>publicationTime(b)-publicationTime(a) || a.id.localeCompare(b.id));
 const featured = posts.find(p=>p.data.featured) ?? posts[0];
 const categories = (Object.keys(blogCategories) as (keyof typeof blogCategories)[]).filter(c=>posts.some(p=>p.data.category===c));
 const href = (id:string) => pageHref(lang,'blog') + id.split('/')[1] + '/';
@@ -72,7 +73,7 @@ function listingTitle(id: string, title: string) {
       </div>
     </div>
     <div class="jj-grid" data-jj-grid>
-      {posts.map((post,n)=>{const [lead,continuation]=listingTitle(post.id,post.data.title); return <article class="jj-card" data-box-text-reveal data-box-beat={n%3} data-jj-card data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
+      {posts.map((post,n)=>{const [lead,continuation]=listingTitle(post.id,post.data.title); return <article class="jj-card" data-box-text-reveal data-box-beat={n%3} data-jj-card data-published-at={publicationTime(post)} data-category={post.data.category} data-search={[post.data.title,post.data.description,blogCategories[post.data.category][i],post.data.author].join(' ')}>
         <a data-astro-reload data-astro-prefetch="false" href={href(post.id)}><JournalArt kind={post.data.category} slug={post.id.split('/')[1]} image={post.data.image} alt={post.data.imageAlt} listing={true}/>
           <div class="jj-card-copy">
           <div class="jj-card-meta">

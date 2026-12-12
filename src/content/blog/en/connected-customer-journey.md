@@ -11,6 +11,8 @@ A customer finds an item on Instagram, checks your site and then visits the shop
 
 ## Walk through one purchase
 
+<figure class="ja-editorial-figure"><img src="../../../media/editorial/connected-customer-journey.svg" alt="Product discovery on a phone, a stock check on the web and a shoe in the shop" width="600" height="230" loading="lazy" decoding="async" /><figcaption>In the shoe example, size and branch availability should stay clear as the customer changes channels.</figcaption></figure>
+
 Imagine a shoe shop. A customer discovers a pair on Instagram, sees a size 42 in stock online and travels to a branch to try it on. If “in stock” means available for delivery from the warehouse, say so and show shop availability separately. At the till, the exchange terms should match what the customer read online.
 
 ## Decide who owns each answer

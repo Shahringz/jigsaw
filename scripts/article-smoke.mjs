@@ -47,6 +47,23 @@ for(const [engine,launch] of engines){const browser=await launch.launch();try{
       const size=await figure.evaluate(e=>{const box=e.getBoundingClientRect();return {width:box.width,height:box.height,w:+e.getAttribute('width'),h:+e.getAttribute('height'),alt:e.alt.trim().length,nw:e.naturalWidth,nh:e.naturalHeight}});
       check(size.alt>0 && size.w>0 && size.h>0 && size.width>0 && size.nh>0 && Math.abs(size.height/size.width-size.h/size.w)<0.02,'new diagram proportions or alternative text: '+JSON.stringify(size));
     }
+    const pacedBody=root.locator('[data-article-rhythm]');
+    if(await pacedBody.count()) {
+      const figures=pacedBody.locator('.ja-editorial-figure');
+      check(await figures.count()>=1,'paced article is missing a contextual figure: '+link);
+      const graphic=figures.first().locator('img');
+      await graphic.scrollIntoViewIfNeeded();
+      await graphic.evaluate(img=>{img.loading='eager'});
+      await p.waitForFunction(()=>{const img=document.querySelector('[data-article-rhythm] .ja-editorial-figure img');return img?.complete&&img.naturalWidth>0},{},{timeout:10000});
+      const rhythm=await figures.first().evaluate(f=>({
+        caption:f.querySelector('figcaption')?.textContent?.trim().length,
+        alt:f.querySelector('img')?.alt?.trim().length,
+        float:getComputedStyle(f).cssFloat,
+        width:f.parentElement.getBoundingClientRect().width
+      }));
+      check(rhythm.alt>0&&rhythm.caption>0,'unlabeled contextual figure: '+link);
+      check((rhythm.width>=610)===(rhythm.float!=='none'),'unexpected figure layout: '+link+' '+JSON.stringify(rhythm));
+    }
     const headings=root.locator('[data-article-anchor]');if(await headings.count()){await headings.last().click();await p.waitForFunction(()=>Boolean(location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)))));check(await p.evaluate(()=>Boolean(document.getElementById(decodeURIComponent(location.hash.slice(1))))),'TOC click')}
     if(link.includes('instagram-engagement-quality')){const f=root.locator('[data-engagement-input]');await f.nth(4).fill('0');check(await root.locator('[data-engagement-result]').innerText()==='—','zero denominator');await f.nth(4).fill(lang==='fa'?'۱۰۰۰':lang==='ar'?'١٠٠٠':'1000');const expected=lang==='fa'?'۱۲٪':lang==='ar'?'١٢٪':'12%';check(await root.locator('[data-engagement-result]').innerText()===expected,'calculator localization');if(width!==320)await p.screenshot({path:'journal-screenshots/article-'+engine+'-'+lang+'-'+width+'.png',fullPage:true,animations:'disabled'})}
     check(!errors.length,'uncaught JavaScript: '+errors.join('; '));

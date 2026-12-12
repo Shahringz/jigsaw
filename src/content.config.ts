@@ -8,6 +8,8 @@ const blog = defineCollection({
     title: z.string(),
     featured: z.boolean().default(false),
     description: z.string(),
+    // Keep the editorial date stable; use the first publication instant for archive order.
+    publishedAt: z.coerce.date().optional(),
     date: z.coerce.date(),
     modified: z.coerce.date().optional(),
     author: z.string(),

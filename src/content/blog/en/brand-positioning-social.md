@@ -11,6 +11,8 @@ What would a customer tell a friend about why they chose you? If the answer coul
 
 ## Make one buying decision easier
 
+<figure class="ja-editorial-figure"><img src="../../../media/editorial/brand-positioning-social.svg" alt="A breakfast box, price tag and delivery clock" width="600" height="230" loading="lazy" decoding="async" /><figcaption>In the bakery example, the contents, price and delivery window give the customer a reason to choose.</figcaption></figure>
+
 Imagine a bakery that wants to be the first call for office breakfasts. “Excellent quality” gives an office manager very little to work with. A photograph of the ten-person box, with the contents, price and delivery window, makes the offer useful. If there’s a cut-off for next-day orders, give the same cut-off in the post, on the order page and in replies.
 
 ## Recognition and preference are different tests

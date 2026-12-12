@@ -19,6 +19,8 @@ If people know you but haven't acted, make the next step specific and easy. Invi
 
 ## TTL: connect the ad to the sale
 
+<figure class="ja-editorial-figure"><img src="../../../media/editorial/atl-btl-ttl-campaign.svg" alt="Billboard, visit booking and fabric sample" width="600" height="230" loading="lazy" decoding="async" /><figcaption>In the showroom example, the billboard earns notice, the booking makes the next move clear, and the visit delivers on the promise.</figcaption></figure>
+
 Say you're opening a furniture showroom in Muscat. A billboard tells people they can see the fabrics in person. A video shows how the textures differ. A booking page lists available visits, and the showroom has the same swatches ready. It's a hypothetical example, but the planning test is real: does each step deliver on the first promise?
 
 ## How to tell what the ads added

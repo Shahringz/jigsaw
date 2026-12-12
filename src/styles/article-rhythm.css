@@ -1,0 +1,60 @@
+/* A readable editorial cadence, without reflowing or hiding the source prose. */
+.ja .ja-prose[data-article-rhythm] {
+  container: journal-reading / inline-size;
+  display: flow-root;
+}
+.ja .ja-prose[data-article-rhythm] :is(h2,h3) {
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.ja .ja-prose[data-article-rhythm] > h2 {
+  margin-block-start: 1.8em;
+  padding-block-start: .55em;
+  border-block-start: 1px solid var(--ja-border);
+}
+.ja .ja-prose[data-article-rhythm] > h3 {
+  margin-block: 1.55em .48em;
+}
+.ja .ja-prose[data-article-rhythm] > blockquote {
+  margin: 1.6em 0;
+  padding: clamp(14px, 3vw, 22px);
+  border-inline-start: 3px solid var(--red);
+  background: #f7f5ed;
+}
+.ja .ja-prose[data-article-rhythm] > blockquote > :last-child { margin-block-end: 0 }
+.ja .ja-prose[data-article-rhythm] > :is(ul,ol) {
+  padding-inline-start: 1.4em;
+  margin-block: .8em 1.6em;
+}
+.ja .ja-prose[data-article-rhythm] > :is(ul,ol) > li + li { margin-block-start: .55em }
+.ja .ja-prose[data-article-rhythm] > :is(ul,ol) > li::marker { color: var(--red) }
+.ja .ja-prose[data-article-rhythm] > .ja-editorial-figure {
+  max-width: none;
+  margin-block: 1.4em 1.65em;
+  margin-inline: 0;
+  padding: 8px;
+  color: var(--ink);
+  border: 1px solid var(--ja-border);
+  border-block-start: 3px solid var(--yellow);
+  background: #f7f5ed;
+}
+.ja .ja-prose[data-article-rhythm] > .ja-editorial-figure figcaption {
+  margin: 9px 5px 3px;
+  font-size: .79em;
+  line-height: 1.68;
+}
+@container journal-reading (min-width: 610px) {
+  .ja .ja-prose[data-article-rhythm] > .ja-editorial-figure {
+    float: inline-end;
+    width: 43%;
+    margin-block: .28em .8em;
+    margin-inline-start: clamp(17px, 2.4cqw, 30px);
+  }
+  .ja .ja-prose[data-article-rhythm] > .ja-editorial-figure:nth-of-type(even) {
+    float: inline-start;
+    margin-inline: 0 clamp(17px, 2.4cqw, 30px);
+  }
+  .ja .ja-prose[data-article-rhythm] > :is(h2,h3,figure,pre,table,hr):not(.ja-editorial-figure + :is(h2,h3)) {
+    clear: both;
+  }
+}
