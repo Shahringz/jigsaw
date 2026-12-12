@@ -4,6 +4,7 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'instagram-giveaway-fact-check': ['.jsn-giveaway-lens'],
  'journal-roundup-2026-12-12': ['.jsn-roundup-fold'],
  'instagram-search-console': ['.jsn-search-highlight'],
  'youtube-insights-trend-filter': ['.jsn-trend-lens'],
@@ -67,6 +68,9 @@ for(const [name, engine] of Object.entries({chromium, firefox, webkit})){
   }
   const motionOff=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await navigate(motionOff,`${base}/fa/blog/`);
+  const lens=motionOff.locator('.jsn-giveaway-lens').first();
+  await lens.scrollIntoViewIfNeeded();
+  assert.equal(await lens.evaluate(e=>getComputedStyle(e).animationName),'none','giveaway lens respects reduced motion');
   const art=motionOff.locator('.jsn-brief-piece').first();
   await art.scrollIntoViewIfNeeded();
   assert.equal(await art.evaluate(e=>getComputedStyle(e).animationName),'none');

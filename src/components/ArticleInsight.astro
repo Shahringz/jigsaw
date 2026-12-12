@@ -5,6 +5,7 @@ interface Props {slug:string;lang:Locale}
 const {slug,lang}=Astro.props;
 const tr=translator(lang);const n=(v:number|string)=>displayNumber(v,lang);
 const notes:Record<string,[string,string,string][]> = {
+'instagram-giveaway-fact-check':[['از مسیر دیگری چک کنید','Verify through a separate channel','تحقّقوا عبر قناة أخرى'],['به مسئول پیج خبر بدهید','Notify the account owner','أبلغوا مسؤول الحساب'],['مسیر بازیابی را تمرین کنید','Rehearse the recovery route','تدرّبوا على مسار الاسترداد']],
 'journal-roundup-2026-12-12':[['دسترسی واقعی را بررسی کنید','Check actual access','تحقّقوا من الإتاحة'],['یک نتیجه را بسنجید','Choose one outcome','اختاروا نتيجة واحدة'],['راه بازگشت را امتحان کنید','Test the way back','اختبروا طريق الرجوع']],
 'instagram-search-console':[['عبارت جست‌وجو را پیدا کنید','Find the search question','حدّدوا عبارة البحث'],['سه نوع نتیجه را جدا کنید','Separate the three outcomes','افصلوا بين النتائج الثلاث'],['یک پاسخ را بسازید','Film one answer','صوّروا إجابة واحدة']],
 'enquiry-form-delivery':[['کد آزمایشی بسازید','Label a dummy request','ضعوا رمزاً لطلب تجريبي'],['دریافت را در مقصد تأیید کنید','Verify receipt at the destination','تحقّقوا من الوصول إلى الوجهة'],['قطع اتصال را امتحان کنید','Try an interrupted submission','اختبروا انقطاع الاتصال']],
@@ -28,6 +29,11 @@ const notes:Record<string,[string,string,string][]> = {
 'atl-btl-ttl-campaign':[['شناساندن برند','Build brand awareness (ATL)','التعريف بالعلامة (ATL)'],['دعوت به اقدام','Prompt an action (BTL)','دعوة الجمهور لاتخاذ خطوة (BTL)'],['پیوند تبلیغ و خرید','Connect the ad and the sale (TTL)','ربط الإعلان بالشراء (TTL)']]
 };
 const actions:Record<string,[string,string,string][]>={
+'instagram-giveaway-fact-check':[
+ ['یک نمونهٔ ساختگی بدون لینک نشان بدهید. از ادمین بخواهید فرستنده را از راهی جدا از همان پیام بررسی کند.','Show a fictional example with no live link. Ask an admin to verify the sender through a separate channel.','اعرضوا مثالاً تخيّلياً بلا رابط فعّال، واطلبوا من مسؤول الحساب التحقّق من المرسل عبر قناة أخرى.'],
+ ['فرض کنید یک نفر کد ورودش را در صفحه‌ای مشکوک وارد کرده. مشخص کنید چه کسی باید خبر بگیرد و چه کسی ورودهای ناشناس را بررسی می‌کند.','Assume someone entered a login code on a suspicious page. Name who gets notified and who checks unfamiliar sessions.','افترضوا أن شخصاً أدخل رمز الدخول في صفحة مشبوهة. حدّدوا من يجب إبلاغه ومن يراجع الجلسات غير المعروفة.'],
+ ['نشانی رسمی instagram.com/hacked را از قبل در دسترس تیم بگذارید. مسیر را مرور کنید، بدون اینکه درخواست ساختگی بازیابی ثبت کنید.','Keep the official instagram.com/hacked address handy. Walk through the route without filing a dummy recovery request.','أبقوا العنوان الرسمي instagram.com/hacked في متناول الفريق. راجعوا المسار دون تقديم طلب استرداد وهمي.'],
+],
 'journal-roundup-2026-12-12':[
  ['قبل از برنامه‌ریزی، ببینید قابلیت برای حساب شما فعال است یا هنوز محدود و آزمایشی است.','Before planning, verify access on your account and whether the feature is still experimental.','تحقّقوا من إتاحة الميزة لحسابكم ومن وضعها التجريبي قبل التخطيط.'],
  ['برای یک آزمایش کوچک، فقط یک معیار مشخص کنید؛ مثلاً زمان آماده‌کردن پیش‌نمایش، نه فروش بدون شاهد.','Pick one outcome for a small trial, such as preview setup time. Do not treat it as sales evidence.','اختاروا مقياساً واحداً لتجربة صغيرة، مثل وقت تجهيز المعاينة، من دون اعتباره دليلاً على المبيعات.'],
