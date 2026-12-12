@@ -15,6 +15,8 @@ Add likes, comments, saves and shares, divide by the number of accounts the post
 
 ## Same reach, different signals
 
+<figure class="ja-editorial-figure"><img src="../../../media/editorial/instagram-engagement-quality.svg" alt="A heart for likes and a bookmark for saves" width="600" height="230" loading="lazy" decoding="async" /><figcaption>If the goal is to make a tutorial worth keeping, read saves alongside likes.</figcaption></figure>
+
 Say Post A reaches 2,000 accounts and gets 80 likes, 10 comments, 20 saves and 10 shares. That’s 120 interactions, or 6%. Post B reaches the same number of accounts and gets 50 likes, 10 comments, 50 saves and 20 shares: 130 interactions, or 6.5%. These are sample figures; try your own numbers in the calculator below.
 
 If both posts are tutorials you want people to keep handy, the jump from 20 to 50 saves is a better lead for your next post than the drop in likes. A save doesn’t tell you whether anyone came back to the tutorial.

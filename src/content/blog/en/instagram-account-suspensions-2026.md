@@ -19,6 +19,8 @@ In March 2026, Meta announced an AI support assistant and more advanced enforcem
 
 ## Three different problems
 
+<figure class="ja-editorial-figure"><img src="../../../media/editorial/instagram-account-suspensions-2026.svg" alt="Separate icons for account restriction, account security and follower count" width="600" height="230" loading="lazy" decoding="async" /><figcaption>Identify whether you’re seeing a suspension, signs of unauthorized access, or simply a lower follower count.</figcaption></figure>
+
 **Suspension or disablement:** The platform restricts access following an enforcement decision. Check the official notice and review options.
 
 **Suspected hacking:** A password, email or recovery detail may have been changed without permission. The compromised-account process differs from an enforcement appeal.

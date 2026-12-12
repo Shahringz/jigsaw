@@ -11,6 +11,8 @@ Open with something the rest of the Reel will deliver: the result, a detail wort
 
 ## Cut two openings for one Reel
 
+<figure class="ja-editorial-figure"><img src="../../../media/editorial/first-seconds.svg" alt="Two openings for the same Reel: a ruler and a question" width="600" height="230" loading="lazy" decoding="async" /><figcaption>Keep the main edit the same. Open one version with the measurement and the other with a question.</figcaption></figure>
+
 Say your Reel shows how to measure your feet before buying shoes online. In one cut, open on the ruler and show the measurement straight away. In the other, put a question on screen: “Between sizes? Take this measurement first.” Keep the rest of the video the same. Watch both without sound to check that the topic is obvious.
 
 ## Look for an edit worth making

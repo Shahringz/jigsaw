@@ -15,6 +15,8 @@ Put opening hours, contact details, booking terms and complete answers on a page
 
 ## Give each channel a job
 
+<figure class="ja-editorial-figure"><img src="../../../media/editorial/owned-media-and-messaging.svg" alt="A website branching into announcements and individual conversations" width="600" height="230" loading="lazy" decoding="async" /><figcaption>Keep full details on the site, announce the update on Telegram, and answer individual questions in chat.</figcaption></figure>
+
 Say a training studio is opening enrolment. Its website explains the dates, entry requirements and fees. A Telegram announcement links to those details. WhatsApp is where the studio answers individual questions. Each channel does something useful without keeping its own copy of the full offer.
 
 ## An enquiry isn’t a subscription
