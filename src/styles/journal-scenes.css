@@ -163,3 +163,10 @@
  from { stroke-dasharray:0 1; opacity:.2 }
  to { stroke-dasharray:1 1; opacity:1 }
 }
+
+.jsn-roundup-fold { --jsn-animation: jsn-roundup-open .82s .2s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-roundup-open {
+ from { scale:.3 1; opacity:.2; translate:-24px 0 }
+ 72% { scale:1.04 1; opacity:1 }
+ to { scale:1 1; translate:0 0; opacity:1 }
+}

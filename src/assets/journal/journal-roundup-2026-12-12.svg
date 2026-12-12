@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-labelledby="t d">
+<title id="t">Three screens for the daily roundup</title><desc id="d">A red version stack, a yellow review sheet and a charcoal bar chart come together around a single moving decision marker.</desc>
+<style>
+.jsn-roundup-fold{transform-box:fill-box;transform-origin:center;animation:fold 6s ease-in-out infinite}
+.s2{animation-delay:.19s}.s3{animation-delay:.38s}
+.pulse{animation:trace 6s ease-in-out infinite;stroke-dasharray:13 390}
+@keyframes fold{0%,12%,43%,100%{transform:translateY(0)}25%{transform:translateY(-13px)}}
+@keyframes trace{0%,45%,100%{stroke-dashoffset:11;opacity:0}50%{opacity:1}78%{stroke-dashoffset:-363;opacity:1}90%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.jsn-roundup-fold,.pulse{animation:none}.pulse{visibility:hidden}}
+</style>
+<rect width="600" height="400" fill="#F1EFE8"/>
+<path d="M75 95h450M75 121h450M75 147h450M75 173h450M75 199h450M75 225h450M75 251h450M75 277h450M75 303h450" stroke="#D3D0C6" opacity=".8"/>
+<path d="M100 78v242m40-242v242m40-242v242m40-242v242m40-242v242m40-242v242m40-242v242m40-242v242m40-242v242m40-242v242m40-242v242" stroke="#D3D0C6" opacity=".7"/>
+<ellipse cx="300" cy="296" rx="211" ry="25" fill="#22221F" opacity=".08"/>
+<path d="M110 279h103c28 0 47 16 70 16h34c23 0 42-16 70-16h103" fill="none" stroke="#A29F96" stroke-width="2"/>
+<path class="pulse" d="M110 279h103c28 0 47 16 70 16h34c23 0 42-16 70-16h103" fill="none" stroke="#AE373A" stroke-width="5" stroke-linecap="round"/>
+<g class="jsn-roundup-fold" stroke-linejoin="round" stroke-width="3">
+<path d="M124 157h102l9 80-87 30-24-11z" fill="#22221F" stroke="#22221F"/>
+<path d="M124 147h91l-2 80-90 28-14-12z" fill="#F1EFE8" stroke="#22221F"/>
+<path d="M114 126h98v82l-98 31z" fill="#AE373A" stroke="#22221F"/>
+<path d="M133 174h56m-56 13h40m-40 13h30" fill="none" stroke="#F1EFE8" stroke-linecap="round"/>
+<circle cx="143" cy="152" r="6" fill="#F5BD13" stroke="none"/>
+</g>
+<g class="jsn-roundup-fold s2" stroke="#22221F" stroke-width="3" stroke-linejoin="round">
+<path d="M247 116h105l16 22v114l-18 17H247z" fill="#22221F"/>
+<path d="M238 107h109l18 20v114l-18 18H238z" fill="#F5BD13"/>
+<path d="M347 107v20h18M347 259v-18h18" fill="none"/>
+<path d="M254 146l5 5 9-10m-14 32 5 5 9-10m-14 32 5 5 9-10m11-49h53m-53 27h42m-42 27h48" fill="none" stroke-linecap="round"/>
+</g>
+<g class="jsn-roundup-fold s3" stroke-linejoin="round" stroke-width="3">
+<path d="M396 136h90l20 16v105l-109-17z" fill="#AE373A" stroke="#22221F"/>
+<path d="M383 125h96l20 17v101l-116-17z" fill="#22221F" stroke="#22221F"/>
+<path d="M402 209v-23h13v23m13 4v-41h13v41" fill="none" stroke="#F1EFE8"/>
+<path d="M454 217v-61h13v61" fill="none" stroke="#F5BD13"/>
+</g>
+<circle cx="300" cy="295" r="13" fill="#F5BD13" stroke="#22221F" stroke-width="3"/><path d="m295 295 4 4 6-7" fill="none" stroke="#22221F" stroke-width="2" stroke-linecap="round"/>
+<circle cx="86" cy="82" r="4" fill="#AE373A"/><circle cx="102" cy="82" r="4" fill="#F5BD13"/><circle cx="118" cy="82" r="4" fill="#22221F"/>
+</svg>
