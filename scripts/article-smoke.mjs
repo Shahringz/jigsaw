@@ -53,7 +53,8 @@ for(const [engine,launch] of engines){const browser=await launch.launch();try{
       check(await figures.count()>=1,'paced article is missing a contextual figure: '+link);
       const graphic=figures.first().locator('img');
       await graphic.scrollIntoViewIfNeeded();
-      await graphic.evaluate(img=>img.decode());
+      await graphic.evaluate(img=>{img.loading='eager'});
+      await p.waitForFunction(()=>{const img=document.querySelector('[data-article-rhythm] .ja-editorial-figure img');return img?.complete&&img.naturalWidth>0},{},{timeout:10000});
       const rhythm=await figures.first().evaluate(f=>({
         caption:f.querySelector('figcaption')?.textContent?.trim().length,
         alt:f.querySelector('img')?.alt?.trim().length,
