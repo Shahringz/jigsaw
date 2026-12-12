@@ -4,6 +4,7 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'instagram-search-console': ['.jsn-search-highlight'],
  'youtube-insights-trend-filter': ['.jsn-trend-lens'],
  'enquiry-form-delivery': ['.jsn-form-slip'],
  'website-motion-performance': ['.jsn-motion-needle'],
@@ -41,7 +42,10 @@ for(const [name, engine] of Object.entries({chromium, firefox, webkit})){
    for(const [slug, selectors] of Object.entries(scenes)) {
     const cover=page.locator(`[data-jj-card] [data-cover-id="${slug}"]`).first();
     await cover.scrollIntoViewIfNeeded();
+    // Arrival and view-based playback are set by separate observers.
+    // Wait for both before asserting that a visible cover actually plays.
     await cover.locator('xpath=self::*[@data-art-arrived]').waitFor();
+    await cover.locator('xpath=self::*[not(contains(concat(" ", normalize-space(@class), " "), " jj-offscreen "))]').waitFor();
     assert.equal(await cover.locator('canvas').count(),0,'archive card must not allocate a canvas');
     for(const selector of selectors){
      const result=await cover.locator(selector).first().evaluate(n=>{
