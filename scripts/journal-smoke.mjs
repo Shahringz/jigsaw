@@ -74,14 +74,31 @@ for(const [engine,launcher] of engines){
         check(await page.locator('[data-jj-card]:visible').count()===total,'reset');
         check(await page.locator('[data-jj-query]').evaluate(e=>document.activeElement===e),'keyboard focus after reset');
         console.log('PASS 3 filters, search, empty state and focus',engine,lang,width);
-        const pairs=page.locator('[data-jj-pair]');const meter=page.locator('.jj-meter');
-        const old=await meter.getAttribute('aria-valuenow');
-        await pairs.nth(1).click();
-        const expected=Number(await pairs.nth(1).getAttribute('data-ratio')).toFixed(2);
-        check(await meter.getAttribute('aria-valuenow')===expected && expected!==old,'contrast meter');
-        check(await pairs.nth(1).getAttribute('aria-pressed')==='true','selected palette');
-        check((await page.locator('[data-jj-sample]').evaluate(e=>getComputedStyle(e).backgroundColor))==='rgb(34, 34, 31)','palette render');
-        console.log('PASS 4 contrast lab',engine,lang,width);
+        const play=root.locator('[data-jj-spark-play]');
+        check(await play.count()===1&&await play.evaluate(a=>a.origin===location.origin&&a.pathname.endsWith('/games/spark/'+document.documentElement.lang+'.html')),'same-site Spark entry');
+        check(await root.locator('[data-jj-pair],[data-jj-ratio],[data-jj-spark] iframe').count()===0,'obsolete contrast UI or eager game');
+        check(await play.getAttribute('data-astro-prefetch')==='false','game entry must not prefetch');
+        if(width===390||width===1440){
+          await play.click();
+          await page.locator('#answers .answer').first().waitFor();
+          check(await page.locator('html').getAttribute('lang')===lang,'game locale');
+          check(await page.locator('#answers .answer').count()===4,'playable daily round');
+          check(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+3),'game overflow');
+          const round=await page.locator('#round').textContent();
+          await page.locator('#answers .answer').first().focus();
+          await page.locator('#answers .answer').first().press('Enter');
+          check(await page.locator('#next').evaluate(e=>e===document.activeElement&&!e.hidden),'keyboard choice and next focus');
+          await page.locator('#next').press('Enter');
+          check((await page.locator('#round').textContent())!==round,'next question');
+          await page.locator('#all').click();
+          check((await page.locator('#round').textContent()).match(/50|۵۰|٥٠/),'50-question practice');
+          await page.locator('#reset').click();
+          check(await page.locator('#answers .answer').count()===4,'practice reset');
+          await page.locator('[data-spark-back]').click();
+          await page.locator('[data-jj-query]').waitFor({state:'visible'});
+          check(await page.locator('[data-jj-card]:visible').count()===total,'return to full archive');
+        }
+        console.log('PASS 4 opt-in Spark game',engine,lang,width);
         check(!errors.length,'JS '+errors.join(';'));
         if(width===1440){
           const links=await cards.locator('a').evaluateAll(as=>as.map(a=>a.href));

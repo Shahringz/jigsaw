@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#22221f">
+<title>Spark | Jigsaw Studio’s puzzle game</title>
+<style>
+:root{color-scheme:light;--ink:#22221f;--cream:#f1efe8;--paper:#fbf9f1;--gold:#f5bd13;--brick:#ae373a;--stone:#a29f96}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:500 1rem/1.65 system-ui,-apple-system,Segoe UI,Tahoma,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brick);outline-offset:3px}[hidden]{display:none!important}
+.wrap{max-width:1180px;padding:clamp(16px,4vw,47px);margin:auto}.mast{display:flex;justify-content:space-between;align-items:center;gap:12px;border-block-end:2px solid;padding-block:0 12px}.mast a{color:inherit;text-underline-offset:3px}.studio,.tag{font-weight:850;font-size:.81rem}.tag{color:var(--brick)}
+.layout{display:grid;grid-template-columns:minmax(235px,.72fr) minmax(335px,1.28fr);gap:clamp(18px,4vw,58px);align-items:start;padding-block:clamp(22px,5vw,57px)}h1{font-size:clamp(3.55rem,9vw,7.3rem);font-weight:950;line-height:1;margin:10px 0 16px}p{margin:0 0 12px}.lead{font-size:1.08rem;max-width:32ch}.rules{border-inline-start:5px solid var(--brick);padding-inline-start:13px;font-size:.88rem}.note{font-size:.77rem;color:#615c55;margin:9px 0 0}.spark{margin-block:14px 18px;width:144px;height:76px;display:block;color:var(--ink)}
+.stage{background:var(--ink);color:var(--cream);border:1px solid var(--ink);padding:clamp(12px,3vw,26px);border-radius:16px;box-shadow:0 12px 24px #22221f20}.stage button:focus-visible,.stage input:focus-visible,.stage textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.meta{color:var(--gold);font-size:.78rem;font-weight:840}.modes{display:flex;gap:5px}.ctrl,.go,.mode{border:1px solid #a29f96;background:transparent;color:var(--cream);min-height:44px;border-radius:6px;padding:6px 12px;font-weight:760;font-size:.83rem}.mode[aria-pressed=true],.go{background:var(--gold);color:var(--ink);border-color:var(--gold)}.ctrl:hover{background:#403e36}.gauge{height:3px;background:#635e53;border-radius:6px;margin-block:0 14px;overflow:hidden}.gauge span{display:block;width:0;height:100%;background:var(--gold);transition:width .2s}
+.card{background:#302e29;border:1px solid #716a5b;border-radius:10px;padding:clamp(12px,3vw,20px);min-height:164px}.type{font-size:.76rem;color:#e3c878;font-weight:850;margin:0 0 4px}h2{font-size:clamp(1.13rem,4vw,1.44rem);line-height:1.45;margin:0 0 10px}.prompt{margin:8px 0;text-align:center}.numbers{direction:ltr;display:flex;justify-content:center;flex-wrap:wrap;gap:6px}.chip{display:grid;place-items:center;min-width:36px;min-height:39px;padding:3px 7px;border-radius:5px;background:#e8dfcb;color:var(--ink);font-size:1.1rem;font-weight:900}.grid{border:1px solid #a29f96;border-radius:5px;padding:4px;display:inline-grid;grid-template-columns:repeat(var(--side),1fr);direction:ltr;gap:3px}.pixel{display:block;width:15px;height:15px;border:1px solid #b6aa90;border-radius:3px}.pixel.on{background:var(--gold);border-color:var(--gold)}.answers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:12px}.answer{background:#3d3930;color:var(--paper);border:1px solid #9a8f77;border-radius:8px;min-height:48px;padding:8px;font-weight:850;touch-action:manipulation}.answer:hover:not(:disabled){background:#4a4332}.answer[data-result=good]{border:2px solid var(--gold);color:var(--gold)}.answer[data-result=bad]{border:2px solid #ee9e92;color:#ffb6a8}.answer:disabled{opacity:1}.info{min-height:42px;font-size:.91rem;margin:5px 0}.info strong{color:var(--gold)}.actions{display:flex;gap:8px;flex-wrap:wrap}.report{border-block-end:1px solid #6f6655;margin-block-end:12px;padding-block-end:12px}.report p{margin:0 0 7px}.share{display:grid;gap:7px;margin:12px 0}.share input,.share textarea{width:100%;color:var(--ink);background:var(--paper);border:1px solid #a29f96;border-radius:5px;padding:7px;font-size:.84rem;direction:ltr}.result{font-size:clamp(2rem,7vw,3rem);font-weight:950;line-height:1.15;color:var(--gold)}.footer{border-block-start:1px solid var(--stone);padding-block:12px 0;font-size:.82rem;color:#615c55}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:730px){.layout{grid-template-columns:1fr;gap:20px}.lead{max-width:55ch}h1{font-size:clamp(3.35rem,12vw,5.3rem)}.stage{width:100%;max-width:570px}}
+@media(max-width:340px){.wrap{padding-inline:10px}.stage,.card{padding:10px}.ctrl,.go,.mode{padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head>
+<body><main class="wrap"><header class="mast"><span class="studio">Jigsaw Studio</span><a class="tag" href="../../en/blog/" data-spark-back>Back to the Journal</a></header>
+<div class="layout"><section aria-labelledby="name"><span class="tag">Brainstorm</span><h1 id="name">Spark.</h1><p class="lead">Your first answer isn’t always your best.</p>
+<svg class="spark" viewBox="0 0 144 76" aria-hidden="true"><rect x="3" y="12" width="124" height="51" rx="7" fill="#22221f"/><path d="M66 4 52 32h17l-7 32 28-39H74l12-21Z" fill="#f5bd13"/><circle cx="119" cy="58" r="13" fill="#ae373a"/><path d="M11 68h56" stroke="#a29f96" stroke-width="4" stroke-linecap="round"/></svg>
+<p class="rules">10 daily questions or 50 practice rounds. No timer. Every correct answer earns one point.</p><p class="note">Spark is a game, not an IQ test or a world ranking. Share the challenge link so a friend can play the same questions.</p></section>
+<section class="stage" aria-label="Game"><div class="top"><div class="meta" id="round"></div><div class="modes" aria-label="Game mode"><button type="button" class="mode" id="daily">10 daily questions</button><button type="button" class="mode" id="all">50 practice rounds</button></div></div><div class="gauge" aria-hidden="true"><span id="fill"></span></div>
+<div class="card" id="card"><p class="type" id="type"></p><h2 id="question" tabindex="-1"></h2><div class="prompt" id="prompt"></div><button class="ctrl" type="button" id="ready" hidden>I’m ready</button></div>
+<div id="answers" class="answers" role="group" aria-label="Answer choices"></div><p class="info" id="info" aria-live="polite"></p><div class="actions"><button type="button" class="go" id="next" hidden>Next question</button><button type="button" class="ctrl" id="reset">Restart this round</button></div>
+<section id="report" class="report" hidden><h2 id="reporthead" tabindex="-1">Your result</h2><p class="result" id="score"></p><p id="best"></p><p id="breakdown"></p><div class="share"><label for="resultcode">Result and challenge link</label><textarea id="resultcode" readonly rows="4"></textarea><button type="button" class="ctrl" id="copy">Copy result</button><label for="friend">Your friend’s code for this same challenge</label><input id="friend" placeholder="JG1/2026-12-12/daily/8" autocomplete="off"><button type="button" class="ctrl" id="compare">Compare results</button><p id="comparison" aria-live="polite"></p></div></section>
+</section></div><footer class="footer">Progress and best scores stay in this browser. You can compare two results only when the questions match.</footer>
+<noscript><p>This game needs JavaScript to run.</p></noscript>
+<script>
+'use strict';
+const categories=["Patterns","Spatial reasoning","Memory","Words","Number logic"];
+const words=[
+ ["harbour","mountain","river","hammer"],["July","February","September","Tuesday"],["triangle","square","circle","flowerpot"],["pigeon","sparrow","parrot","salamander"],["dulcimer","lute","flute","camera"],
+ ["teacup","tumbler","mug","blanket"],["Tabriz","Shiraz","Kerman","Caspian Sea"],["silver","copper","iron","paper"],["editor","photographer","developer","glass"],["Saturn","Mercury","Neptune","moon"]
+];
+const memoryGlyphs=['●','▲','■','◆','✿','★','☾','✚'], memoryNames=["circle","triangle","square","diamond","flower","star","moon","plus sign"];
+const fmt=new Intl.NumberFormat('en',{useGrouping:false}),num=x=>fmt.format(x);
+function dice(seed){let s=seed>>>0||1;return ()=>{s^=s<<13;s^=s>>>17;s^=s<<5;return(s>>>0)/4294967296}}
+function seedOf(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
+function mix(a,r){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function matrixRot(bits,n){return bits.map((_,i)=>bits[(n-1-i%n)*n+Math.floor(i/n)])}
+function puzzle(i,date,retry=0){
+ const k=i%5,t=Math.floor(i/5),r=dice(seedOf(date+'-jg1-'+i+(retry?'-'+retry:''))),rand=(a,b)=>a+Math.floor(r()*(b-a+1));
+ let q={k,category:categories[k],kind:'text',sample:null};
+ if(k===0){
+  const first=rand(2,11),step=rand(2,7);
+  let series,reason;
+  if(t<4){series=Array.from({length:6},(_,j)=>first+j*step);reason="Add "+num(step)+" each time."}
+  else if(t<7){series=[first];for(let j=1;j<=5;j++)series.push(series[j-1]+(j%2?step:step+3));reason="Alternate between adding "+num(step)+" and "+num(step+3)+" each time."}
+  else{series=Array.from({length:6},(_,j)=>first+step*j+j*(j-1)/2);reason="The gap increases by one each time."}
+  const c=series.pop();q={...q,title:"Which number comes next?",kind:'series',sample:series,correct:c,choices:[c,c-2,c+1,c+4],reason};
+ }
+ if(k===1){
+  const n=t>=6?4:3,numCells=n*n,original=Array(numCells).fill(false),ids=mix(Array.from({length:numCells},(_,j)=>j),r);
+  for(const id of ids.slice(0,rand(n,n+2)))original[id]=true;
+  let c=matrixRot(original,n);if(c.every((x,j)=>original[j]===x)){original[0]=!original[0];c=matrixRot(original,n)}
+  const alternatives=[],keys=new Set([c.join('')]);
+  for(const x of [original,matrixRot(matrixRot(c,n),n),matrixRot(c,n)]){const p=x.join('');if(!keys.has(p)){alternatives.push(x);keys.add(p)}}
+  const on=c.map((v,j)=>v?j:-1).filter(j=>j>=0),off=c.map((v,j)=>!v?j:-1).filter(j=>j>=0);
+  for(const j of on)for(const h of off)if(alternatives.length<3){const x=c.slice();x[j]=false;x[h]=true;const p=x.join('');if(!keys.has(p)){alternatives.push(x);keys.add(p)}}
+  q={...q,title:"What does the shape look like after a quarter-turn clockwise?",kind:'grid',sample:original,n,correct:c,choices:[c,...alternatives.slice(0,3)],reason:"The top edge moves to the right."};
+ }
+ if(k===2){
+  const len=3+Math.floor(t/2),c=mix(memoryGlyphs,r).slice(0,len),a=[],keys=new Set([c.join('')]);
+  const allPairs=[];for(let j=0;j<len;j++)for(let h=j+1;h<len;h++)allPairs.push([j,h]);
+  for(const [j,h] of mix(allPairs,r)){const p=c.slice();[p[j],p[h]]=[p[h],p[j]];if(!keys.has(p.join(''))){a.push(p);keys.add(p.join(''))}if(a.length===3)break}
+  q={...q,title:"Remember the order of the shapes.",kind:'memory',sample:c,correct:c,choices:[c,...a],reason:"The order was: "+c.map(x=>memoryNames[memoryGlyphs.indexOf(x)]).join(", ")+"; read from left to right."};
+ }
+ if(k===3){
+  const a=words[t];q={...q,title:"Which word does not belong?",correct:a[3],choices:a,reason:"These three belong together: "+a.slice(0,3).join(", ")+'.'};
+ }
+ if(k===4){
+  const a=rand(2,8),b=rand(3,10),x=t<4?1:rand(2,3),y=t<2?1:rand(2,4),u=rand(2,4),v=rand(2,4),c=a*x+b*y;
+  const n1=u*a,n2=v*b;
+  q={...q,title:"How many points is the last line worth?",kind:'logic',sample:[num(u)+" × value of a square = "+num(n1),num(v)+" × value of a circle = "+num(n2),num(x)+" × value of a square + "+num(y)+" × value of a circle = ?"],correct:c,choices:[c,c+2,c-1,c+5],reason:"A square is worth "+num(a)+" points, and a circle is worth "+num(b)+" points."};
+ }
+ q.choices=mix(q.choices,r);q.answer=q.choices.indexOf(q.correct);return q;
+}
+function makeDeck(date,mode){const out=[],used=new Set();for(let i=0;i<(mode==='daily'?10:50);i++){for(let retry=0;retry<=100;retry++){const q=puzzle(i,date,retry),key=q.k+':'+JSON.stringify(q.sample??q.choices.slice().sort());if(!used.has(key)){out.push(q);used.add(key);break}if(retry===100)throw Error('round generation did not converge')}}return out}
+function tehranDate(){const a=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());return ['year','month','day'].map(x=>a.find(y=>y.type===x).value).join('-')}
+function validDate(s){if(!/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(s||''))return false;const d=new Date(s+'T00:00:00Z');return !isNaN(d)&&d.toISOString().slice(0,10)===s}
+function parseCode(s){const m=String(s).match(/\bJG1\/(20\d{2}-\d{2}-\d{2})\/(daily|all)\/(\d{1,2})\b/i);if(!m||!validDate(m[1]))return null;const p=Number(m[3]);if(p>(m[2].toLowerCase()==='daily'?10:50))return null;return {date:m[1],mode:m[2].toLowerCase(),points:p}}
+const by=id=>document.getElementById(id);
+const panel=Object.fromEntries(['round','daily','all','fill','card','type','question','prompt','ready','answers','info','next','reset','report','reporthead','score','best','breakdown','resultcode','copy','friend','compare','comparison'].map(k=>[k,by(k)]));
+const qs=new URLSearchParams(location.search),requested=qs.get('day'),date=validDate(requested)?requested:tehranDate(), key='jg-spark-v1-'+date;
+function read(){try{const dat=JSON.parse(localStorage.getItem(key));if(dat&&typeof dat==='object')return dat}catch{}return {}}
+let mode=qs.get('mode')==='all'?'all':'daily',vault=read(),deck=[],records=[],best=null,index=0,ready=false,finished=false;
+function write(){try{localStorage.setItem(key,JSON.stringify(vault))}catch{}}
+function state(){vault[mode]={records:records.slice(),best};write()}
+function node(tag,cls,value){const a=document.createElement(tag);if(cls)a.className=cls;if(value!==undefined)a.textContent=value;return a}
+function numbers(items,name){
+ const group=node('div','numbers');group.setAttribute('role','img');group.setAttribute('aria-label',name);
+ for(const x of items){const e=node('span','chip',x);e.setAttribute('aria-hidden','true');group.append(e)}return group;
+}
+function glyphs(seq){return seq.map(m=>memoryNames[memoryGlyphs.indexOf(m)]).join(", ")+"; in left-to-right order"}
+function pixels(a,n){
+ const b=node('div','grid');b.style.setProperty('--side',n);b.setAttribute('role','img');const lines=[];
+ for(let y=0;y<n;y++)lines.push("Row "+num(y+1)+': '+a.slice(y*n,y*n+n).map(x=>x?"filled":"empty").join(", "));
+ b.setAttribute('aria-label',lines.join("; "));
+ for(const x of a){const p=node('span','pixel'+(x?' on':''));p.setAttribute('aria-hidden','true');b.append(p)}return b;
+}
+function points(){return records.reduce((sum,c,j)=>sum+Number(c===deck[j].answer),0)}
+function start(m,force=false,focus=false){
+ mode=m;deck=makeDeck(date,mode);
+ const old=vault[mode]&&typeof vault[mode]==='object'?vault[mode]:{};
+ records=force?[]:(Array.isArray(old.records)?old.records.slice(0,deck.length).filter(v=>Number.isInteger(v)&&v>=0&&v<4):[]);
+ best=Number.isInteger(old.best)&&old.best>=0&&old.best<=deck.length?old.best:null;finished=false;ready=false;index=records.length;
+ panel.daily.setAttribute('aria-pressed',String(m==='daily'));panel.all.setAttribute('aria-pressed',String(m==='all'));state();render(focus);
+}
+function formatChoice(q,x){if(q.kind==='grid')return pixels(x,q.n);if(q.kind==='memory')return numbers(x,glyphs(x));return node('span','',typeof x==='number'?num(x):x)}
+function formatPrompt(q){
+ panel.prompt.replaceChildren();if(q.kind==='series')panel.prompt.append(numbers([...q.sample.map(num),"?"],q.sample.map(num).join(", ")+", blank"));
+ if(q.kind==='grid')panel.prompt.append(pixels(q.sample,q.n));
+ if(q.kind==='logic')for(const s of q.sample)panel.prompt.append(node('p','',s));
+ if(q.kind==='memory'&&!ready)panel.prompt.append(numbers(q.sample,glyphs(q.sample)));
+}
+function render(focus=false){
+ if(index>=deck.length){complete(focus);return}
+ const q=deck[index];panel.report.hidden=true;panel.card.hidden=false;panel.answers.hidden=false;panel.next.hidden=true;panel.info.textContent='';
+ panel.round.textContent="Question "+num(index+1)+" of "+num(deck.length);panel.fill.style.width=100*index/deck.length+'%';panel.type.textContent=q.category;
+ panel.question.textContent=q.kind==='memory'&&ready?"Which option matches the sequence?":q.title;
+ panel.ready.hidden=q.kind!=='memory'||ready;formatPrompt(q);panel.answers.replaceChildren();
+ if(!panel.ready.hidden){if(focus)panel.question.focus();return}
+ for(let i=0;i<q.choices.length;i++){const btn=node('button','answer');btn.type='button';btn.append(formatChoice(q,q.choices[i]));btn.addEventListener('click',()=>pick(i));panel.answers.append(btn)}
+ if(focus)panel.question.focus();
+}
+function pick(i){
+ if(index!==records.length||panel.next.hidden===false||finished)return;
+ const q=deck[index];records.push(i);state();
+ [...panel.answers.children].forEach((btn,v)=>{btn.disabled=true;if(v===q.answer){btn.dataset.result='good';btn.append(node('span','sr',", correct answer"))}else if(v===i){btn.dataset.result='bad';btn.append(node('span','sr',", incorrect choice"))}});
+ panel.fill.style.width=100*records.length/deck.length+'%';
+ panel.info.replaceChildren(node('strong','',i===q.answer?"Correct. ":"Not quite. "),document.createTextNode(q.reason));panel.next.hidden=false;
+ panel.next.textContent=index===deck.length-1?"See your result":"Next question";panel.next.focus();
+}
+function complete(focus){
+ finished=true;const p=points();best=Math.max(best??0,p);state();
+ panel.card.hidden=true;panel.answers.hidden=true;panel.next.hidden=true;panel.report.hidden=false;panel.info.textContent='';panel.fill.style.width='100%';
+ panel.round.textContent="Round complete";panel.score.textContent=num(p)+" of "+num(deck.length);panel.best.textContent="Best score on this device: "+num(best)+" of "+num(deck.length)+'.';
+ panel.breakdown.textContent=categories.map((name,k)=>name+' '+num(records.filter((x,i)=>deck[i].k===k&&x===deck[i].answer).length)+" of "+num(deck.filter(q=>q.k===k).length)).join(", ");
+ const code='JG1/'+date+'/'+mode+'/'+p;
+ let url='';if(location.protocol==='https:'||location.protocol==='http:'){const u=new URL(location.href);u.searchParams.set('day',date);u.searchParams.set('mode',mode);u.hash='';url=u.href}
+ panel.resultcode.value="Spark | "+num(p)+" of "+num(deck.length)+'\n'+code+(url?'\n'+url:'');
+ panel.copy.textContent="Copy result";panel.comparison.textContent='';panel.friend.value='';if(focus)panel.reporthead.focus();
+}
+panel.daily.addEventListener('click',()=>{if(mode!=='daily')start('daily',false,true)});panel.all.addEventListener('click',()=>{if(mode!=='all')start('all',false,true)});
+panel.ready.addEventListener('click',()=>{ready=true;render(true)});panel.reset.addEventListener('click',()=>start(mode,true,true));
+panel.next.addEventListener('click',()=>{if(panel.next.hidden)return;index++;ready=false;render(true)});
+panel.copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(panel.resultcode.value);panel.copy.textContent="Copied"}catch{panel.resultcode.select();panel.copy.textContent="Text selected"}});
+panel.compare.addEventListener('click',()=>{
+ const val=parseCode(panel.friend.value);
+ if(!val||val.date!==date||val.mode!==mode){panel.comparison.textContent="Enter a code for the same day and game mode.";return}
+ const p=points();panel.comparison.textContent="Your score: "+num(p)+", entered score: "+num(val.points)+'. '+(p===val.points?"It’s a tie.":p>val.points?"Your score is higher this round.":"Your friend’s score is higher this round.")+" Entered results are not verified.";
+});
+start(mode);
+</script>
+</body></html>

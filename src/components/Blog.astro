@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { pageHref, translator, displayDate, displayNumber, blogCategories, languages, type Locale } from '../i18n';
+import { assetHref, pageHref, translator, displayDate, displayNumber, blogCategories, languages, type Locale } from '../i18n';
 import JournalArt from './JournalArt.astro';
 import '../styles/journal.css';
 import '../styles/journal-opening.css';
@@ -30,11 +30,6 @@ function listingTitle(id: string, title: string) {
   const split = mark ? title.indexOf(mark) : -1;
   return split >= 0 ? [title.slice(0,split+1),title.slice(split+1).trim()] : [title,''];
 }
-const pairs = [{bg:'#f5bd13',fg:'#22221f',label:tr('زرد و زغالی','Yellow & charcoal','أصفر وفحمي')},{bg:'#22221f',fg:'#ffffff',label:tr('زغالی و سفید','Charcoal & white','فحمي وأبيض')},{bg:'#ffffff',fg:'#ae373a',label:tr('سفید و قرمز','White & red','أبيض وأحمر')}];
-function luminance(hex:string){const rgb=hex.slice(1).match(/../g)!.map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]}
-function contrast(bg:string,fg:string){const a=luminance(bg),b=luminance(fg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)}
-const initialContrast=contrast(pairs[0].bg,pairs[0].fg);
-const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'٫')+' : '+num(1);
 ---
 <div class="jj" data-journal data-count-label={countLabel}>
   <div class="jj-scroll" aria-hidden="true"><span data-jj-progress></span></div>
@@ -92,12 +87,24 @@ const contrastLabel=(v:number)=>num(v.toFixed(2)).replace('.',lang==='en'?'.':'�
     </div>
     <div data-jj-empty class="jj-empty" hidden><h3>{tr('مطلبی پیدا نشد','No articles found','لم نجد مقالات مطابقة')}</h3><p>{tr('واژهٔ دیگری را امتحان کنید یا همهٔ مطالب را ببینید.','Try another word or browse all stories.','جرّب كلمة أخرى أو تصفّح جميع المقالات.')}</p><button type="button" data-jj-reset>{tr('همه مطالب','All stories','كل المقالات')}</button></div>
   </section>
-  <section class="jj-lab wrap" aria-labelledby="jj-lab-heading">
-    <div class="jj-lab-copy" data-box-text-reveal><span class="jj-overline">{tr("آزمایشگاه جیگزا","JIGSAW / LAB","مختبر جيغسو")}</span><h2 id="jj-lab-heading" data-section-heading-reveal><span>{tr('با رنگ بازی کنیم.','Let’s play with colour.','جرّب تركيبات الألوان.')}</span></h2><p data-box-line="lead"><span>{tr('یه آزمایش کوچیک از دنیای طراحی: ترکیب رنگ رو عوض کنید و ببینید نسبت کنتراست چطور تغییر می‌کنه. عددها از رنگ‌های واقعی جیگزا محاسبه می‌شن.','A little design experiment. Switch the palette and see how the contrast ratio changes. The numbers come from JIGSAW’s actual colours.','غيّر الألوان ولاحظ كيف تتغيّر نسبة التباين. حسبنا النسبة من ألوان جيغسو نفسها.')}</span></p>
-      <div class="jj-pairs" data-jj-pairs hidden role="group" aria-label={tr('ترکیب رنگ','Colour combinations','تركيبات الألوان')}>{pairs.map((p,n)=><button type="button" aria-pressed={n===0?'true':'false'} data-jj-pair data-bg={p.bg} data-fg={p.fg} data-ratio={contrast(p.bg,p.fg)}><span class="jj-swatches" aria-hidden="true"><i style={'background:'+p.bg}></i><i style={'background:'+p.fg}></i></span>{p.label}</button>)}</div>
-      <div class="jj-ratio"><span>{tr('نسبت کنتراست','Contrast ratio','نسبة التباين')}</span><strong data-jj-ratio dir="ltr" aria-live="polite">{contrastLabel(initialContrast)}</strong></div><div class="jj-meter" role="meter" aria-label={tr('نسبت کنتراست','Contrast ratio','نسبة التباين')} aria-valuemin="1" aria-valuemax="21" aria-valuenow={initialContrast.toFixed(2)}><span data-jj-meter style={'width:'+((initialContrast-1)/20*100)+'%'}></span></div><small>{tr('مقیاس از ۱ تا ۲۱؛ صرفاً نمونه کنتراست رنگ، نه ارزیابی کامل دسترسی‌پذیری.','Scale: 1–21. Colour contrast only, not a complete accessibility audit.','المقياس من ١ إلى ٢١. تباين الألوان فقط، وليس تقييماً شاملاً لإمكانية الوصول.')}</small>
+  <section class="jj-lab wrap jj-spark" data-jj-spark aria-labelledby="jj-spark-heading">
+    <div class="jj-lab-copy" data-box-text-reveal>
+      <span class="jj-overline">{tr('چالش ذهنی','BRAINSTORM','تحدّي ذهني')}</span>
+      <h2 id="jj-spark-heading" data-section-heading-reveal><span>{tr('جرقه.','Spark.','شرارة.')}</span></h2>
+      <p data-box-line="lead"><span>{tr('یه مکث بین مقاله‌ها. حافظه، الگوها و منطق رو با ۱۰ سؤال روزانه یا ۵۰ سؤال تمرینی به چالش بکش.','Take a break between stories. Try 10 daily questions or 50 practice rounds covering memory, patterns and logic.','خذ استراحة بين المقالات وجرّب ذاكرتك وقدرتك على استنتاج الأنماط وحلّ المسائل المنطقية في ١٠ أسئلة يومية أو ٥٠ سؤالاً تدريبياً.')}</span></p>
+      <a class="jj-spark-action" href={assetHref('games/spark/'+lang+'.html')} data-jj-spark-play data-astro-reload data-astro-prefetch="false">{tr('بریم بازی','Play Spark','العب شرارة')}<span aria-hidden="true">↗</span></a>
+      <small>{tr('امتیاز بازیه، تست هوش نیست.','A game score, not an IQ test.','النتيجة تخصّ اللعبة، وهي ليست مقياساً للذكاء.')}</small>
     </div>
-    <div class="jj-lab-art" data-jj-sample style={'--sample-bg:'+pairs[0].bg+';--sample-fg:'+pairs[0].fg} aria-hidden="true"><span lang="en" dir="ltr">Aa<span>.</span></span><svg viewBox="0 0 120 120"><path d="M15 20h30v-8a15 15 0 0 1 30 0v8h30v30h-8a15 15 0 0 0 0 30h8v30H15Z" fill="currentColor"/></svg></div>
+    <div class="jj-spark-art" aria-hidden="true">
+      <svg viewBox="0 0 520 310" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 228 520 86v224H0Z" fill="#22221f"/><path d="M0 253 520 111" stroke="#f1efe8" opacity=".66" stroke-width="2"/>
+        <g transform="rotate(-12 152 142)"><rect x="64" y="58" width="172" height="174" rx="14" fill="#f1efe8" stroke="#22221f" stroke-width="5"/><path d="M92 97h117M92 112h78" stroke="#a29f96" stroke-width="5" stroke-linecap="round"/>
+          <path d="M97 172h104m-52-43v85" stroke="#a29f96" stroke-width="2" stroke-dasharray="4 5"/><circle cx="121" cy="147" r="13" fill="#ae373a"/><circle cx="176" cy="194" r="13" fill="#22221f"/><rect x="169" y="140" width="15" height="15" fill="#f5bd13"/></g>
+        <g transform="rotate(13 372 151)"><rect x="291" y="73" width="153" height="157" rx="13" fill="#ae373a" stroke="#22221f" stroke-width="5"/><path d="M314 103h105" stroke="#f1efe8" opacity=".58" stroke-width="5" stroke-linecap="round"/><path d="M375 119 346 161h23l-10 42 39-55h-24l8-29Z" fill="#f5bd13"/></g>
+        <path d="M239 141q40 0 48-39m-6 7 6-7 6 8M252 207q30 10 54 2" fill="none" stroke="#f1efe8" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="479" cy="58" r="10" fill="#ae373a"/><path d="M477 247v23m-12-12h24M50 261h25" stroke="#f5bd13" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
   </section>
   <section class="jj-outro wrap"><span class="jj-overline">{tr("پشت قطعه‌ها","BEHIND THE PIECES.","خلف القطع")}</span><h2 data-section-heading-reveal><span>{tr('هر ایده، یه داستان داره.','Every idea has a story.','وراء كل فكرة قصة.')}</span></h2><a href={pageHref(lang,'work')}>{tr('بریم پشت صحنه جیگزا','Explore our work','شوفوا أعمالنا')} <span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a></section>
 </div>
