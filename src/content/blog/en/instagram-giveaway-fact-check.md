@@ -2,6 +2,7 @@
 title: "A MrBeast prize message on Instagram? Here’s what we know"
 description: "A warning is circulating about a prize message using MrBeast’s name. Here’s what reports actually show and what to do if a suspicious DM lands in your inbox."
 date: 2026-12-12
+publishedAt: 2026-12-12T13:38:15Z
 author: "Jigsaw Studio"
 category: research
 ---

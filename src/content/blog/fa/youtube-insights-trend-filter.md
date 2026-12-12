@@ -2,6 +2,7 @@
 title: "YouTube Insights؛ کدام ترند واقعاً ارزش ساخت ویدئو دارد؟"
 description: "با YouTube Insights، ترندهای استودیو و سؤال‌های واقعی مخاطب، سوژه را بسنجید. یاد بگیرید قبل از ساخت یک مجموعه، یک ویدئوی آزمایشی طراحی کنید."
 date: 2026-12-12
+publishedAt: 2026-12-12T06:27:49Z
 author: "Jigsaw Studio"
 category: social
 ---

@@ -42,6 +42,13 @@ for(const [engine,launcher] of engines){
         check(total>=slugs.length,'missing editorial articles');
         const raw=await page.locator('[data-jj-count]').textContent();
         const digits=lang==='fa'?'۰۱۲۳۴۵۶۷۸۹':lang==='ar'?'٠١٢٣٤٥٦٧٨٩':'0123456789';
+        const ranks=await cards.locator('.jj-card-number').allTextContents();
+        check(ranks.length===total&&ranks.every((s,i)=>s.trim()===String(i+1).padStart(2,'0').replace(/[0-9]/g,n=>digits[Number(n)])),'archive ranks must run from newest to oldest in localized digits');
+        const times=await cards.evaluateAll(els=>els.map(el=>Number(el.dataset.publishedAt)));
+        check(times.every((n,i)=>Number.isFinite(n)&&(i===0||n<=times[i-1])),'archive must sort by first publication time');
+        const december12Order=['instagram-account-suspensions-11-checks','instagram-giveaway-fact-check','journal-roundup-2026-12-12','instagram-search-console','enquiry-form-delivery','youtube-insights-trend-filter'];
+        const december12Ranks=december12Order.map(slug=>coverKeys.indexOf(slug));
+        check(december12Ranks.every((n,i)=>n>=0&&(i===0||n>december12Ranks[i-1])),'same-day reports must retain publication order');
         const expectedCount=String(total).replace(/[0-9]/g,n=>digits[Number(n)]);
         check(raw.trim().startsWith(expectedCount+' '),'localized count '+raw);
         await page.evaluate(()=>document.fonts.ready);
