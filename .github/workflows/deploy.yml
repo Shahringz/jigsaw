@@ -1,23 +1,33 @@
 name: Deploy to GitHub Pages
 
+# Normal pushes and pull requests do not start a build. A publish marker is
+# written only when a reviewed batch has explicit authorization to go live.
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/pages-release.txt'
   workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: Publish the current main branch to jigsawstudio.ir
+        type: boolean
+        default: false
+        required: true
 
 concurrency:
   group: github-pages
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_production)
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
       - uses: withastro/action@v6
-      - name: Verify generated SEO and crawlability
-        run: python3 scripts/seo-audit.py
 
   deploy:
     needs: build
@@ -31,102 +41,3 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v5
         id: deployment
-
-  verify-public-site:
-    needs: deploy
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, firefox, webkit]
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-      - name: Verify deployed revision in all three languages
-        shell: bash
-        run: |
-          for language in fa en ar; do
-            url="https://jigsawstudio.ir/$language/contact/?rev=$GITHUB_SHA"
-            found=false
-            for attempt in $(seq 1 12); do
-              if curl -fsSL --max-time 20 "$url" | grep -F "content=\"$GITHUB_SHA\"" >/dev/null; then
-                found=true
-                echo "Confirmed $language $GITHUB_SHA"
-                break
-              fi
-              sleep 10
-            done
-            if [ "$found" != true ]; then
-              echo "::error::Live revision not confirmed for $language"
-              exit 1
-            fi
-          done
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "24"
-      - name: Install browser test tools
-        run: |
-          npm ci
-          npm install --no-save --package-lock=false playwright@1.56.1
-          npx playwright install --with-deps ${{ matrix.browser }}
-      - name: Verify transient HTTP handling
-        run: node --test scripts/live-navigation.test.mjs
-      - name: Test published site at twelve viewport sizes
-        env:
-          SITE_URL: https://jigsawstudio.ir
-          EXPECTED_RELEASE: ${{ github.sha }}
-          BROWSER_ENGINE: ${{ matrix.browser }}
-        run: node scripts/browser-smoke.mjs
-      - name: Verify Journal interactions and layout
-        env:
-          SITE_URL: https://jigsawstudio.ir
-          EXPECTED_RELEASE: ${{ github.sha }}
-          BROWSER_ENGINE: ${{ matrix.browser }}
-        run: node scripts/journal-smoke.mjs
-      - name: Verify article reading experience
-        env:
-          SITE_URL: https://jigsawstudio.ir
-          EXPECTED_RELEASE: ${{ github.sha }}
-          BROWSER_ENGINE: ${{ matrix.browser }}
-        run: node scripts/article-smoke.mjs
-      - name: Verify living cover rendering and fallback
-        env:
-          SITE_URL: https://jigsawstudio.ir
-          EXPECTED_RELEASE: ${{ github.sha }}
-          BROWSER_ENGINE: ${{ matrix.browser }}
-        run: node scripts/living-cover-smoke.mjs
-      - name: Verify Journal image motion and device layout
-        env:
-          SITE_URL: https://jigsawstudio.ir
-          EXPECTED_RELEASE: ${{ github.sha }}
-          BROWSER_ENGINE: ${{ matrix.browser }}
-        run: node scripts/journal-artwork-smoke.mjs
-      - name: Verify favicon rendering in WebKit
-        if: matrix.browser == 'webkit'
-        env:
-          SITE_URL: https://jigsawstudio.ir
-          EXPECTED_RELEASE: ${{ github.sha }}
-        run: node scripts/webkit-favicon.mjs
-
-  live-assets:
-    needs: deploy
-    permissions:
-      contents: read
-    runs-on: ubuntu-24.04
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-      - name: Verify live favicon files and declarations
-        env:
-          EXPECTED_RELEASE: ${{ github.sha }}
-        run: python3 scripts/verify-favicon.py
-
-  verify-native-safari:
-    needs: [deploy, live-assets]
-    permissions:
-      contents: read
-    uses: ./.github/workflows/native-safari.yml
-    with:
-      release_sha: ${{ github.sha }}

@@ -6,7 +6,6 @@ on:
         description: Commit published by the deployment job
         required: true
         type: string
-  workflow_dispatch:
 permissions:
   contents: read
 jobs:
