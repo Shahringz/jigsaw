@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" focusable="false" aria-hidden="true">
+ <rect width="600" height="400" fill="#F1EFE8"/>
+ <path d="M0 0h248L152 400H0Z" fill="#AE373A"/>
+ <path d="M600 282 230 400H600Z" fill="#A29F96"/>
+ <path d="M60 312h474" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+ <rect x="61" y="106" width="207" height="158" rx="14" fill="#22221F"/>
+ <rect x="71" y="117" width="187" height="136" rx="7" fill="#F1EFE8"/>
+ <path d="M71 141h187" stroke="#22221F" stroke-width="4"/>
+ <path d="M83 129h21m-7 33h119m-119 23h104m-104 23h58" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+ <rect x="179" y="211" width="57" height="24" rx="4" fill="#AE373A"/>
+ <path d="M204 223h10m-5-5 5 5-5 5" fill="none" stroke="#F1EFE8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M142 264h45v25h24v13h-93v-13h24Z" fill="#22221F"/>
+ <path d="M288 195h68m-12-10 12 10-12 10" fill="none" stroke="#22221F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M381 240v-29c0-22 18-40 40-40h62c22 0 40 18 40 40v86H381Z" fill="#F5BD13" stroke="#22221F" stroke-width="5"/>
+ <path d="M401 225h101" stroke="#22221F" stroke-width="14" stroke-linecap="round"/>
+ <g class="jsn-form-slip">
+  <g transform="rotate(-10 449 194)">
+   <rect x="410" y="159" width="79" height="59" rx="6" fill="#F1EFE8" stroke="#22221F" stroke-width="4"/>
+   <path d="m414 167 36 25 35-25" fill="none" stroke="#AE373A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+ </g>
+ <path d="M381 231h142" stroke="#22221F" stroke-width="5"/>
+ <circle cx="453" cy="263" r="17" fill="#22221F"/>
+ <path d="m446 263 5 5 9-11" fill="none" stroke="#F5BD13" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
