@@ -1,2 +1,3 @@
 2a226f8fa9c4352dac023f156c562a5550af5b23
 2026-12-13 UTC — reviewed FA/EN/AR Journal archive headline and heading edits (#59).
+Recovery: rebuild the same approved archive as a fresh Pages release.
