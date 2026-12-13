@@ -1,5 +1,5 @@
 ---
-title: "Google’s AI search reports: does more visibility bring more customers?"
+title: "Google’s AI search reports: what impressions and clicks can tell you"
 description: "Read impressions, clicks and click-through rate in Search Console, and learn what to check on your own site before drawing a conclusion."
 date: 2026-12-09
 author: "Jigsaw Studio"
@@ -8,7 +8,7 @@ category: ai
 
 Your service page is showing up more often in Google’s AI answers. At the next review, someone asks: why aren’t more people requesting a quote? Answering takes three separate measures: getting a link shown, getting a click and recording what people do on your site. The updated Search Console reports help with the first two. The last one needs its own evidence.
 
-## What Google added
+## What Search Console reports about AI search results
 
 On 1 December 2026, Google announced clicks and click-through rate (CTR) alongside impressions in its generative AI performance reports. It also introduced a card in Search Console Insights that groups similar queries by topic. The card is rolling out gradually. A missing card is not proof that your site has never appeared in an AI answer.
 

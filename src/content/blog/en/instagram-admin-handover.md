@@ -1,5 +1,5 @@
 ---
-title: "If your Instagram admin is away, who keeps your account running?"
+title: "How to hand over an Instagram account to a backup admin"
 description: "Run a 15-minute handover drill: name a backup, check permissions and agree who handles recovery, without sharing passwords."
 date: 2026-12-09
 author: "Jigsaw Studio"

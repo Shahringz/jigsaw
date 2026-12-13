@@ -1,5 +1,5 @@
 ---
-title: "Your website, Telegram or WhatsApp: what belongs where?"
+title: "Website, Telegram and WhatsApp: a role for each customer channel"
 description: "Decide what to keep on your own site and what to share through social and messaging, so customers can still find you if a platform changes."
 date: 2026-11-29
 modified: 2026-12-09

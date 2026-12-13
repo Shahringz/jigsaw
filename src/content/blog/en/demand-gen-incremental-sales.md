@@ -1,5 +1,5 @@
 ---
-title: "Google Demand Gen reports sales. How many did it actually add?"
+title: "How to tell whether Google Demand Gen increased sales"
 description: "Read Google's December Demand Gen recap, separate attributed orders from incremental sales, and design a fair test before increasing your budget."
 date: 2026-12-11
 author: "Jigsaw Studio"

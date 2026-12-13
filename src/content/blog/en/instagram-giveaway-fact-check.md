@@ -1,5 +1,5 @@
 ---
-title: "A MrBeast prize message on Instagram? Here’s what we know"
+title: "Fact-checking the Instagram prize message using MrBeast’s name"
 description: "A warning is circulating about a prize message using MrBeast’s name. Here’s what reports actually show and what to do if a suspicious DM lands in your inbox."
 date: 2026-12-12
 publishedAt: 2026-12-12T13:38:15Z
@@ -11,13 +11,13 @@ A video making the rounds on social media warns about a prize message using MrBe
 
 **If a message like this lands in your DMs, treat it as suspicious, even if you recognize the sender.** Our team at Jigsaw Studio reviewed the video. We didn’t receive the original message ourselves and couldn’t independently verify where that exact graphic came from or the claim that tapping it compromises an account. The dollar amount on the graphic doesn’t establish that anyone was paid.
 
-## Has anyone else reported something like this?
+## Similar reports and what they do not prove
 
 Yes. [LADbible’s December 10 report](https://www.ladbible.com/ladwallet/mr-beast-fake-crypto-scam-hackers-857995-20261210) describes Instagram Stories using MrBeast’s name to promise cash or crypto. On Discord, [RaidProtect](https://raidprotect.bot/en/blog/threat-weather-may-2026) recorded prize images being spread by accounts that were already compromised. [Malwarebytes Labs](https://www.malwarebytes.com/blog/scams/2026/09/scammers-are-getting-smarter-about-where-they-target-you) documented schemes that used his name and likeness to promise a prize and ask for money.
 
 Those are comparable examples. They don’t verify the exact $3,400 graphic. In the public reports and posts we reviewed as of December 12, 2026, we found no reliable evidence that seeing or tapping that image caused an account takeover. We couldn’t verify the claimed Telegram link for this specific case either.
 
-## A suspicious DM just came in. What now?
+## What to do when a suspicious message arrives
 
 <figure class="ja-editorial-figure"><img src="../../../media/instagram-giveaway-fact-check-diagram.svg" alt="What to do after seeing a suspicious message, sharing login details or losing access" width="600" height="220" loading="lazy" decoding="async" /><figcaption>Our response guide. This illustration isn’t a screenshot of the original message.</figcaption></figure>
 

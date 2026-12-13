@@ -1,5 +1,5 @@
 ---
-title: "Website motion without the wait: how to tell what’s slowing you down"
+title: "How to measure the performance cost of website animation"
 description: "Separate a slow connection from a slow render or a stuttering animation. Test one change at a time and keep the website motion that earns its place."
 date: 2026-12-11
 author: "Jigsaw Studio"
@@ -31,7 +31,7 @@ Google’s [Core Web Vitals](https://web.dev/articles/vitals) describe three dis
 
 In [PageSpeed Insights](https://developers.google.com/speed/docs/insights/v5/about), a Lighthouse run is a controlled snapshot. When available, field data describe eligible Chrome visits collected over the trailing 28 days; they can lag a release and may represent the whole site rather than your exact URL. No field data is not a pass and isn’t evidence of a fault. A no-interaction Lighthouse load cannot establish good INP. Use a recorded interaction to diagnose a known slow tap and field data, where available, to judge how widespread slow interactions are.
 
-## Run a before-and-after that means something
+## Compare performance before and after the animation change
 
 Pick a real task on one page. For a studio site, try opening a project and reaching its contact button. Make a comparison build that differs in **one** respect: for example, render the opening heading immediately instead of revealing it behind a full-screen wipe. Don’t replace the font or compress the photos in this same comparison. You want to know what moved the result.
 
@@ -42,7 +42,7 @@ Pick a real task on one page. For a studio site, try opening a project and reach
 
 In a **hypothetical** project page, both variants receive the response at about the same point, but the text appears earlier without the wipe. That makes the wipe a sensible place to start. If both builds are late before the first byte instead, removing the wipe didn’t answer the connection question. If the heading already appears quickly but the menu stalls while a canvas is spinning, compare with only the canvas paused and inspect the interaction.
 
-## Make the simplest motion earn its place
+## Keep only motion that helps people use the page
 
 Use a lightweight CSS transition for a small reveal, a menu state or a visible cue that two things belong together. [Google’s animation guide](https://web.dev/articles/animations-guide) recommends starting with properties such as transform and opacity rather than animating layout or paint on every frame; measure them rather than assuming they are free. Reserve 3D for an interaction where a visitor needs to inspect an object or understand depth. In that case, show a useful still first, load the scene after the essential content, and make the next action work when the scene cannot load.
 

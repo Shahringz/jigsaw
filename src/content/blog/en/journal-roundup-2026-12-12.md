@@ -1,5 +1,5 @@
 ---
-title: "Three tech updates, one decision: what’s worth testing?"
+title: "Three checks before testing a new tool: access, results and rollback"
 description: "Our daily scan connects updates from Cloudflare, NIST and Microsoft Advertising to three questions every small team can ask before adopting a tool."
 date: 2026-12-12
 publishedAt: 2026-12-12T12:15:11Z

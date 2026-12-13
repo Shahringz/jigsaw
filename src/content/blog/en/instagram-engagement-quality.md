@@ -1,5 +1,5 @@
 ---
-title: "How to calculate Instagram engagement rate, and what likes leave out"
+title: "How to calculate Instagram engagement rate and read likes, saves and shares"
 description: "Use a worked example to calculate engagement by reach, then compare likes, saves and shares against the purpose of the post."
 date: 2026-11-29
 modified: 2026-12-09
