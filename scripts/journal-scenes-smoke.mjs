@@ -4,6 +4,8 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'meta-ai-labels-posts-profiles': ['.jsn-ai-tag'],
+ 'astro-portable-builds': ['.jsn-portable-crate'],
  'instagram-account-suspensions-11-checks': ['.jsn-susp-device', '.jsn-susp-wire', '.jsn-susp-node-3'],
  'instagram-giveaway-fact-check': ['.jsn-giveaway-lens'],
  'journal-roundup-2026-12-12': ['.jsn-roundup-fold'],
