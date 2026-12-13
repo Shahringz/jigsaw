@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-hidden="true">
+<rect width="640" height="400" fill="#F1EFE8"/>
+<path d="M0 316h640v84H0z" fill="#A29F96" opacity=".27"/>
+<path d="M0 316h640M0 103h640M84 0v400m472-400v400" stroke="#22221F" opacity=".12" stroke-dasharray="4 9"/>
+<circle cx="266" cy="177" r="127" fill="#F5BD13"/>
+<path d="M270 76c0-15 24-19 24 0 0 16-28 15-28 35m0 0-98 45m98-45 99 45" stroke="#22221F" fill="none" stroke-width="8" stroke-linecap="round"/>
+<path d="m222 141-30 9-45 51 39 30 23-22v91h114v-91l23 22 39-30-45-51-30-9c-9 13-27 21-44 21s-35-8-44-21Z" fill="#AE373A" stroke="#22221F" stroke-width="7" stroke-linejoin="round"/>
+<path d="M231 255h70" stroke="#F1EFE8" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<path d="M410 218h139l17 114H393z" fill="#22221F" stroke="#22221F" stroke-width="6" stroke-linejoin="round"/>
+<path d="M451 228v-35a29 29 0 0 1 58 0v35" fill="none" stroke="#22221F" stroke-width="7" stroke-linecap="round"/>
+<path d="m451 275 21 20 39-46" fill="none" stroke="#F5BD13" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="jsn-stock-tag"><path d="m343 133 26-21 75 13 10 54-75 13-36-28Z" fill="#F1EFE8" stroke="#22221F" stroke-width="6" stroke-linejoin="round"/><circle cx="368" cy="149" r="5" fill="#AE373A"/><path d="m393 153 13 11 22-29" fill="none" stroke="#22221F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M396 64v28m-14-14h28m134 53v25m-12-12h25" stroke="#AE373A" stroke-width="4" stroke-linecap="round"/>
+</svg>
