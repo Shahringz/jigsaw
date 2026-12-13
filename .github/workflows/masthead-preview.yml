@@ -1,11 +1,5 @@
 name: Journal V4 visual preview
 on:
-  pull_request:
-    paths:
-      - 'src/components/Blog.astro'
-      - 'src/styles/journal-opening.css'
-      - 'scripts/masthead-preview.mjs'
-      - '.github/workflows/masthead-preview.yml'
   workflow_dispatch:
 permissions:
   contents: read

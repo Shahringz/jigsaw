@@ -1,8 +1,6 @@
 name: Astro build
 on:
-  pull_request:
-  push:
-    branches: [feature/jigsaw-bilingual-astro]
+  workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest

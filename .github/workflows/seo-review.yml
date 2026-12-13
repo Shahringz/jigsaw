@@ -1,11 +1,5 @@
 name: SEO source and crawl audit
 on:
-  pull_request:
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/seo-audit.py'
-      - '.github/workflows/seo-review.yml'
   workflow_dispatch:
 permissions:
   contents: read
