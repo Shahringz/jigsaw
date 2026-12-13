@@ -1,5 +1,5 @@
 ---
-title: "Why are Instagram accounts being disabled? We checked 11 claims"
+title: "Instagram account suspensions: 11 claims checked and what to do next"
 description: "A Jigsaw Studio report on Instagram account suspensions, including our experience in Iran, what supports 11 common claims, and how to respond."
 date: 2026-12-12
 publishedAt: 2026-12-12T14:46:28Z

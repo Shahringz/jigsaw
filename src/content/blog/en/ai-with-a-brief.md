@@ -1,5 +1,5 @@
 ---
-title: "Where AI helps in the design process"
+title: "What to delegate to AI at each stage of a design project"
 description: "How to explore more design directions with AI without losing sight of the audience, message or brand."
 date: 2026-11-29
 author: "JIGSAW Studio"

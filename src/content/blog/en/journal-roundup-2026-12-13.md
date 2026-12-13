@@ -1,5 +1,5 @@
 ---
-title: "AI can style an outfit. Can your customer actually buy it?"
+title: "How to make AI outfit recommendations shoppers can actually buy"
 description: "Our daily roundup uses GUESS, Google and Shopify to build a practical test for outfit recommendations, stock and checkout."
 date: 2026-12-13
 publishedAt: 2026-12-13T09:55:00Z
@@ -19,13 +19,13 @@ Two updates from this week's watchlist show how fashion discovery and checkout c
 2. **Google is moving checkout closer to discovery.** On [December 10](https://blog.google/products-and-platforms/products/shopping/ucp-checkout-expansion/), Google described the U.S. rollout of direct checkout from YouTube ads on phones and TVs. That is a rollout announcement, not a feature guarantee for every advertiser or market, and it doesn't validate GUESS's approach.
 3. **Shopify distinguishes product variants.** The [Storefront API documentation](https://shopify.dev/docs/api/storefront/latest/objects/ProductVariant) treats different sizes and colours as separate variants. It also notes that a variant can be available for sale even when it can only be collected in-store.
 
-## Our take: give the model less to promise
+## Our take: verify the model’s suggestions against the store’s inventory
 
 Let the stylist suggest combinations. Let your storefront verify the exact size, actual price and available delivery option. Keep non-negotiables separate from preferences: if black shoes in size 6 are a requirement, size 7 shouldn't silently slip into the look just because it matches the dress. If you can't retrieve stock, say it couldn't be verified instead of promising availability.
 
 <figure class="ja-editorial-figure"><img src="../../../media/journal-roundup-2026-12-13-diagram.svg" alt="Three suggestions are checked, and only the one that meets size, budget and fulfillment requirements reaches the shopping bag" width="600" height="240" loading="lazy" decoding="async" /><figcaption>Check each item before showing a purchase button. A good match isn't necessarily a purchasable one.</figcaption></figure>
 
-### Run a small pilot before you build the stylist
+### Test one purchasable outfit before building a full assistant
 
 Pick one occasion and one small collection. In a hypothetical basket, a $95 dress, $65 shoes and $37 bag total $197 before tax and shipping. Even if each item looks affordable in isolation, the outfit fails the $180 brief. If only two pieces qualify, show them as a partial match. Ask before changing the budget.
 

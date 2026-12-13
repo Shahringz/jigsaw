@@ -1,5 +1,5 @@
 ---
-title: "Instagram, LinkedIn or YouTube? Pick the social platforms that do a job for your business"
+title: "Choosing social media for your business: seven platforms compared"
 description: "Compare seven social platforms by audience intent, content effort and outcomes. Choose two channels and run a practical 30-day pilot."
 date: 2026-12-10
 author: "Jigsaw Studio"
@@ -14,7 +14,7 @@ A short video can get a stranger to notice you. It rarely does the same job as a
 
 <figure class="ja-editorial-figure"><img src="../../../media/social-platforms-job-map.svg" alt="Four connected steps: discover, compare, enquire and return." width="600" height="230" loading="lazy" decoding="async" /><figcaption>Choose a channel for each missing step, not for each logo: discovery, comparison, enquiry and return.</figcaption></figure>
 
-## Seven platforms, seven reasons to use them
+## What each platform can do for your business
 
 ### Instagram: let people see the difference
 
@@ -24,7 +24,7 @@ Use it when an outcome, atmosphere or personality is easier to show than explain
 
 Use it when you can make native, quickly understood vertical video: solve a small problem on screen rather than repackaging a brand presentation. A reasonable pilot requires a repeatable filming and iteration rhythm, not just one polished launch. Choose average watch time or completion for comparable lengths, then check whether the people you reached had a usable next step. Skip it if the platform or essential account features aren't accessible to the audience you need. [TikTok on recommendations](https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content) and [account types and analytics](https://support.tiktok.com/en/using-tiktok/growing-your-audience/switching-to-a-creator-or-business-account) explain the distinction.
 
-### YouTube: answer the question someone would search for twice
+### YouTube: answer questions that need a full explanation
 
 Use a walkthrough, tutorial or comparison when the audience needs more than a quick impression. Production takes planning, clear audio and editing; keep the promise made by the title and thumbnail in the first minute. Look at retention on the explanation that matters and track visits from the description separately. Skip long-form if you can't name a question worth answering in depth. [YouTube Analytics](https://support.google.com/youtube/answer/9314355) explains its reporting views.
 
@@ -32,11 +32,11 @@ Use a walkthrough, tutorial or comparison when the audience needs more than a qu
 
 Choose it for business-to-business trust when your sales cycle involves owners, managers or a buying team. An annotated case study, compact document or post explaining a trade-off is more useful than a founder announcement with no point. The work is interviewing subject experts, clearing examples and responding to substantive comments. Track qualified conversations or meetings from relevant organisations; impressions are a distribution check, not the result. Skip if your buyers aren't there or you have no substantive evidence to share. [LinkedIn's content analytics](https://www.linkedin.com/help/linkedin/answer/a569074) describes the platform metrics.
 
-### Facebook: organise a local audience around something real
+### Facebook: organise a local community or event
 
 Test a Page or Event if your audience already uses local Facebook communities and has a reason to act: a workshop, open day or service update. Budget time for timely updates and moderation, particularly where a Group has its own posting rules. Compare registered or attended participants with event responses; “Interested” isn't attendance. Skip it if the local communities you rely on aren't active or relevant. [Meta on managing Pages](https://secure.facebook.com/business/pages/manage?locale=en_GB).
 
-### Telegram: be worth staying subscribed to
+### Telegram: keep an existing audience informed
 
 A channel is useful for consented broadcasts, not as evidence of who is ready to buy. A clear digest or update with one useful link beats an unstructured stream. Assign an editor but keep production light. Measure tagged visits or returning actions; Telegram says its view count is approximate and can include forwarded copies. Skip it if you have no sustained reason to publish or if subscribers cannot reliably open the path you link to. [Telegram's channels FAQ](https://telegram.org/faq_channels/).
 

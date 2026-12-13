@@ -9,7 +9,7 @@ category: social
 
 Imagine a clothing retailer with two Reels. A slick collection montage wins on Instagram views. A quieter video about what to wear with a cropped bomber gets fewer views, but people find it on Google by asking which jeans go with the jacket. The montage may be better at earning attention. The second post offers something different: the words a shopper uses when they are trying to make a choice.
 
-## The December change is about getting the data out
+## The December update adds an API and bulk export
 
 [Google introduced platform properties in July 2026](https://developers.google.com/search/blog/2026/07/search-console-social-video-platforms) for Instagram, TikTok, X and YouTube. The [December 9 update](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms) made those properties available in Search Console APIs and bulk export to BigQuery. If you have a reporting pipeline, that is a new way to bring in the data. It is not a new Instagram ranking signal, and it does not mean you need a connector to do the first review.
 
@@ -27,7 +27,7 @@ Start in Search Console with the [platform property guide](https://support.googl
 
 [Meta’s guide to Reels insights](https://about.fb.com/news/2023/04/instagram-reels-trending-audio-and-gifts-updates/) separates watch time from plays. Use in-app results to evaluate what people did with the video, not to infer the source of every view. Likewise, a Search Console click to an Instagram post is not a click to your store. Even if both dashboards improve, you cannot simply join the counts and identify the same visitors or attribute their orders.
 
-## Our take: look for a question worth filming
+## Our take: use search questions to plan new Reels
 
 Pick three posts on a related subject and use the same reporting window. Separate searches for your brand from searches that describe a problem. Both are legitimate, but someone who already knows your name is different from someone asking which jeans to wear. Check whether a useful search phrase also comes up in comments or product enquiries. One mention is a prompt to investigate, not proof of a trend.
 

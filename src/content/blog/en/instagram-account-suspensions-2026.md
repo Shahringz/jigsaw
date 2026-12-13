@@ -1,6 +1,6 @@
 ---
 featured: true
-title: "When your Instagram account disappears overnight: what to check first"
+title: "Lost access to Instagram? How to identify the problem and recover your account"
 description: "Tell a suspension apart from a compromise or follower drop, find the official recovery route and plan how to stay in touch with customers."
 date: 2026-11-30
 author: "JIGSAW Studio"
