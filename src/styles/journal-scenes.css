@@ -197,3 +197,11 @@
   85% { translate:3px 0; opacity:1 }
   to { translate:0 0; opacity:1 }
 }
+
+/* Only the stock check tag moves: the product and shopping bag hold still. */
+.jsn-stock-tag { --jsn-animation: jsn-stock-check .88s .23s both; transform-box:fill-box; transform-origin:30% 50% }
+@keyframes jsn-stock-check {
+  from { translate:-28px -17px; rotate:-12deg; opacity:.2 }
+  75% { translate:2px 3px; rotate:2deg; opacity:1 }
+  to { translate:0 0; rotate:0deg; opacity:1 }
+}
