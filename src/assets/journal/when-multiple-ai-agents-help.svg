@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" focusable="false" aria-hidden="true">
+<defs><g id="maa-bot" stroke="#22221F" stroke-width="4" stroke-linecap="round"><path d="M37 1v13"/><circle cx="37" cy="0" r="4" fill="#F5BD13"/><rect x="3" y="15" width="70" height="55" rx="8" fill="#F5BD13"/><path d="M3 32h-7v18h7m70-18h7v18h-7" fill="#AE373A"/><rect x="14" y="26" width="48" height="27" rx="5" fill="#22221F"/><path d="M25 38h3m20 0h3m-17 20h8" stroke="#F1EFE8"/></g></defs>
+<rect width="600" height="400" fill="#F1EFE8"/><path d="M0 0h600v94L0 250Z" fill="#F5BD13"/><path d="M0 364 600 270v130H0Z" fill="#22221F"/>
+<path d="M217 147l164 125m4-120L229 272M207 145h175M226 277h152" fill="none" stroke="#AE373A" stroke-width="6" stroke-dasharray="9 9"/>
+<g transform="translate(132 87) rotate(-8 52 51)"><rect x="7" y="9" width="111" height="104" fill="#22221F"/><rect width="111" height="104" fill="#F1EFE8" stroke="#22221F" stroke-width="4"/><use href="#maa-bot" x="17" y="17"/></g>
+<g transform="translate(360 87) rotate(8 52 51)"><rect x="7" y="9" width="111" height="104" fill="#22221F"/><rect width="111" height="104" fill="#AE373A" stroke="#22221F" stroke-width="4"/><use href="#maa-bot" x="17" y="17"/></g>
+<g transform="translate(132 227) rotate(8 52 51)"><rect x="7" y="9" width="111" height="104" fill="#22221F"/><rect width="111" height="104" fill="#AE373A" stroke="#22221F" stroke-width="4"/><use href="#maa-bot" x="17" y="17"/></g>
+<g transform="translate(360 227) rotate(-8 52 51)"><rect x="7" y="9" width="111" height="104" fill="#22221F"/><rect width="111" height="104" fill="#F1EFE8" stroke="#22221F" stroke-width="4"/><use href="#maa-bot" x="17" y="17"/></g>
+<g class="jsn-maa-proof" transform-box="fill-box" style="transform-origin:center">
+<path d="M280 181h36l13 13v45h-49Z" fill="#22221F"/>
+<path d="M274 175h36l13 13v45h-49Z" fill="#F1EFE8" stroke="#22221F" stroke-width="4"/><path d="M285 207l9 8 18-21" fill="none" stroke="#AE373A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
