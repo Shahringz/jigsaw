@@ -205,3 +205,16 @@
   75% { translate:2px 3px; rotate:2deg; opacity:1 }
   to { translate:0 0; rotate:0deg; opacity:1 }
 }
+
+/* Only the evidence sheet and the inspection lens move. */
+.jsn-maa-proof { --jsn-animation: jsn-evidence-handoff .78s .20s both }
+.jsn-pvt-lens { --jsn-animation: jsn-video-inspect .89s .20s both }
+@keyframes jsn-evidence-handoff {
+  from { translate:-12px 10px; opacity:.5 }
+  65% { translate:0 -4px; opacity:1 }
+  to { translate:0 0; opacity:1 }
+}
+@keyframes jsn-video-inspect {
+  from { translate:13px 10px; opacity:.5 }
+  to { translate:0 0; opacity:1 }
+}

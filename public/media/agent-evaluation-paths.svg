@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260">
+<defs>
+<g id="dot"><circle r="13" fill="#F5BD13" stroke="#22221F" stroke-width="3"/><path d="M-5-1h2m6 0h2m-7 5h4" stroke="#22221F" stroke-width="2" stroke-linecap="round"/></g>
+<g id="out"><rect x="-14" y="-17" width="28" height="34" fill="#F1EFE8" stroke="#22221F" stroke-width="3"/><path d="m-8 0 6 6 10-13" fill="none" stroke="#AE373A" stroke-width="3"/></g>
+<g id="budget"><rect x="-19" y="-13" width="38" height="26" rx="4" fill="#F1EFE8" stroke="#22221F" stroke-width="3"/><path d="M-11-4h22m-22 8h16" stroke="#AE373A" stroke-width="3"/></g>
+</defs>
+<rect width="600" height="260" fill="#F1EFE8"/><path d="M200 25v210m200-210v210" stroke="#A29F96" stroke-width="2" stroke-dasharray="4 7"/>
+<path d="M100 67v127m200-127v24l-50 24v30l50 26 50-26v-30l-50-24m0 80v23m200-127v26l-36 18 72 44-72 0 72-44m-36 60v23" stroke="#22221F" stroke-width="3" fill="none"/>
+<path d="M500 94 536 111m-72 44 36 16 36-16" stroke="#AE373A" stroke-width="4" fill="none"/>
+<use href="#budget" x="100" y="55"/><use href="#budget" x="300" y="55"/><use href="#budget" x="500" y="55"/>
+<use href="#dot" x="100" y="123"/><use href="#dot" x="250" y="115"/><use href="#dot" x="350" y="115"/><use href="#dot" x="250" y="145"/><use href="#dot" x="350" y="145"/><use href="#dot" x="464" y="111"/><use href="#dot" x="536" y="111"/><use href="#dot" x="464" y="155"/><use href="#dot" x="536" y="155"/>
+<use href="#out" x="100" y="203"/><use href="#out" x="300" y="203"/><use href="#out" x="500" y="203"/>
+</svg>
