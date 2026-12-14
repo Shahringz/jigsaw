@@ -218,3 +218,10 @@
   from { translate:13px 10px; opacity:.5 }
   to { translate:0 0; opacity:1 }
 }
+
+/* The selected option remains visible when its menu opens. */
+.jsn-branch-menu { --jsn-animation: jsn-branch-reveal .72s .24s both }
+@keyframes jsn-branch-reveal {
+  from { translate:0 -9px; opacity:.2 }
+  to { translate:0 0; opacity:1 }
+}

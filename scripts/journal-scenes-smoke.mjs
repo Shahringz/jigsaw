@@ -7,6 +7,7 @@ const scenes = {
  'when-multiple-ai-agents-help': ['.jsn-maa-proof'],
  'test-persian-video-ai': ['.jsn-pvt-lens'],
  'journal-roundup-2026-12-13': ['.jsn-stock-tag'],
+ 'journal-roundup-2026-12-14': ['.jsn-branch-menu'],
  'meta-ai-labels-posts-profiles': ['.jsn-ai-tag'],
  'astro-portable-builds': ['.jsn-portable-crate'],
  'instagram-account-suspensions-11-checks': ['.jsn-susp-device', '.jsn-susp-wire', '.jsn-susp-node-3'],
