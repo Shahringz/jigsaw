@@ -4,6 +4,8 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'turn-comments-into-video-series': ['.jsn-comment-beat'],
+ 'find-template-seo-errors': ['.jsn-template-lens'],
  'when-multiple-ai-agents-help': ['.jsn-maa-proof'],
  'test-persian-video-ai': ['.jsn-pvt-lens'],
  'journal-roundup-2026-12-13': ['.jsn-stock-tag'],
