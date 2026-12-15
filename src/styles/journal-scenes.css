@@ -264,3 +264,15 @@
   70% { translate:0 2px; scale:.94 1.07 }
   100% { translate:0 0; scale:1 }
 }
+
+/* The late banner shifts the product grid beneath it. The still is the settled frame. */
+.jsn-rum-grid { transform: translateY(28px); --jsn-animation: jsn-rum-grid 1s .13s both }
+.jsn-rum-banner { --jsn-animation: jsn-rum-banner 1s .13s both }
+@keyframes jsn-rum-grid {
+  0%, 43% { transform: translateY(0) }
+  62%, 100% { transform: translateY(28px) }
+}
+@keyframes jsn-rum-banner {
+  0%, 41% { opacity: 0; transform: translateY(-12px) }
+  65%, 100% { opacity: 1; transform: translateY(0) }
+}

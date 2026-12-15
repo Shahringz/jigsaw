@@ -10,6 +10,7 @@ const scenes = {
  'test-persian-video-ai': ['.jsn-pvt-lens'],
  'journal-roundup-2026-12-13': ['.jsn-stock-tag'],
  'journal-roundup-2026-12-14': ['.jsn-branch-menu'],
+ 'journal-roundup-2026-12-15': ['.jsn-rum-grid', '.jsn-rum-banner'],
  'meta-ai-labels-posts-profiles': ['.jsn-ai-tag'],
  'astro-portable-builds': ['.jsn-portable-crate'],
  'instagram-account-suspensions-11-checks': ['.jsn-susp-device', '.jsn-susp-wire', '.jsn-susp-node-3'],
