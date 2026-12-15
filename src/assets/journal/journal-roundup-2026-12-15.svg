@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-hidden="true">
+<defs><pattern id="j15dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#22221F" opacity=".21"/></pattern></defs>
+<path fill="#F1EFE8" d="M0 0h640v400H0z"/><path fill="url(#j15dots)" d="M0 0h640v400H0z"/><circle cx="324" cy="203" r="155" fill="#F5BD13"/>
+<g stroke="#22221F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M105 99h168v140H105z" fill="#22221F" transform="translate(9 9)"/><rect x="105" y="99" width="168" height="140" rx="13" fill="#F1EFE8"/>
+<path d="m127 200 39-35 32 12 48-38" fill="none"/><circle cx="246" cy="139" r="9" fill="#F5BD13"/>
+<rect x="308" y="37" width="177" height="325" rx="25" fill="#22221F"/><rect x="319" y="52" width="155" height="289" rx="14" fill="#F1EFE8"/>
+<path d="M375 67h38M330 120h132" fill="none"/>
+<g class="jsn-rum-grid"><path d="M334 147h57v60h-57zM402 147h57v60h-57zM334 219h57v59h-57zM402 219h57v59h-57z" fill="#A29F96"/><path d="M335 149h54v56h-54z" fill="#F5BD13"/></g>
+<g class="jsn-rum-banner"><rect x="330" y="123" width="133" height="40" rx="5" fill="#AE373A"/><path d="M344 143h79" stroke="#F1EFE8" stroke-width="5"/></g>
+<path d="m493 211 48 32-27 4-10 26z" fill="#F5BD13"/><path d="m485 199-11-9m28 6 3-13" stroke="#AE373A" fill="none"/>
+</g></svg>
