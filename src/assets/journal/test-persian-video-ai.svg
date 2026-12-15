@@ -14,7 +14,7 @@
   <path d="M140 248h110m-110 12h72" stroke="#F1EFE8" stroke-width="5" stroke-linecap="round"/>
   <path d="M145 296h38m-19-8v16m26-8h66" stroke="#22221F" stroke-width="4" stroke-linecap="round"/>
  </g>
- <path d="M351 105h176m-176 29h91m38 0h47m-176 28h176" opacity=".8" stroke="#F1EFE8" stroke-width="4" stroke-linecap="round"/>
+ <path class="jsn-cover-trace" d="M351 105h176m-176 29h91m38 0h47m-176 28h176" opacity=".8" stroke="#F1EFE8" stroke-width="4" stroke-linecap="round"/>
  <g class="jsn-pvt-lens">
   <path d="m422 239 70 73" stroke="#22221F" stroke-width="32" stroke-linecap="round"/>
   <path d="m438 256 50 53" stroke="#F5BD13" stroke-width="7" stroke-linecap="round"/>
@@ -26,4 +26,4 @@
   <path d="m373 207 13 13 27-32" fill="none" stroke="#AE373A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M331 131a52 52 0 0 1 36-9" fill="none" stroke="#F5BD13" stroke-width="5" stroke-linecap="round"/>
  </g>
-</svg>
+<g transform="translate(498 90) rotate(-14)"><g class="jsn-jigsaw-signature"><path d="M-12-10h8v-4a4 4 0 0 1 8 0v4h8v8h4a4 4 0 1 1 0 8h-4v7h-24Z" fill="#F5BD13" stroke="#22221F" stroke-width="2.5"/><path d="M-7 6h13" fill="none" stroke="#AE373A" stroke-width="2" stroke-linecap="round"/></g></g></svg>

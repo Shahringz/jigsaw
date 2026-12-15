@@ -16,6 +16,6 @@
  <rect x="51" y="118" width="215" height="139" rx="12" fill="#F1EFE8" stroke="#22221F" stroke-width="5"/>
  <rect x="66" y="135" width="184" height="40" rx="20" fill="#22221F"/>
  <circle cx="87" cy="154" r="7" fill="none" stroke="#F1EFE8" stroke-width="3"/><path d="m92 159 5 5M111 155h108" stroke="#F1EFE8" stroke-width="3" stroke-linecap="round"/>
- <path d="M76 196h124m-124 30h91" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+ <path class="jsn-cover-trace" d="M76 196h124m-124 30h91" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
  <path class="jsn-search-highlight" d="M76 208h121" fill="none" stroke="#AE373A" stroke-width="7" stroke-linecap="round" pathLength="1"/>
 </svg>

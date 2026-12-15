@@ -13,7 +13,7 @@
     <path d="m193 187 42 27-42 27z" fill="#F1EFE8"/>
     <path d="M319 161h132v106H319z" fill="#22221F"/>
     <path d="M328 215h114m-114 21h114m-114-42h114" stroke="#A29F96" stroke-width="1" opacity=".8"/>
-    <path d="m333 244 21-19 20 8 25-35 17 10 20-29" fill="none" stroke="#F5BD13" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="jsn-cover-trace" d="m333 244 21-19 20 8 25-35 17 10 20-29" fill="none" stroke="#F5BD13" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="436" cy="179" r="7" fill="#F5BD13"/>
   </g>
   <g class="jsn-trend-lens">

@@ -12,7 +12,7 @@
  <path d="M152 133h194" stroke="#a29f96" stroke-width="3"/><circle cx="158" cy="124" r="3" fill="#ae373a"/>
  <path d="M171 177h56v42h-56zM165 163h68v16h-68z" fill="#f5bd13" stroke="#22221f" stroke-width="4"/>
  <path d="M199 163v56m0-56c-35 2-17-35-1-8l1 8m0 0c35 2 17-35 1-8l-1 8" fill="none" stroke="#22221f" stroke-width="4"/>
- <path d="M253 171h84m-84 18h64m-64 18h77" stroke="#a29f96" stroke-width="5" stroke-linecap="round"/>
+ <path class="jsn-cover-pass" d="M253 171h84m-84 18h64m-64 18h77" stroke="#a29f96" stroke-width="5" stroke-linecap="round"/>
 </g>
 <g class="jsn-giveaway-lens">
  <circle cx="357" cy="192" r="54" fill="#fffdf5" fill-opacity=".72" stroke="#22221f" stroke-width="9"/>
@@ -24,4 +24,4 @@
 </g>
 <rect x="465" y="113" width="12" height="12" fill="#ae373a" transform="rotate(12 471 119)"/>
 <circle cx="111" cy="260" r="7" fill="#f5bd13" stroke="#22221f" stroke-width="2"/>
-</svg>
+<g transform="translate(487 315) rotate(-14)"><g class="jsn-jigsaw-signature"><path d="M-12-10h8v-4a4 4 0 0 1 8 0v4h8v8h4a4 4 0 1 1 0 8h-4v7h-24Z" fill="#F5BD13" stroke="#22221F" stroke-width="2.5"/><path d="M-7 6h13" fill="none" stroke="#AE373A" stroke-width="2" stroke-linecap="round"/></g></g></svg>
