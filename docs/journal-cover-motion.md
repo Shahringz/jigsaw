@@ -9,3 +9,6 @@ A new cover starts with the article's headline: identify the one thing that shou
 - For a photo or raster illustration, derive a precisely registered cutout from the approved artwork and verify the assembled still matches the original framing before animating.
 
 Implementation: add an inline SVG cover in `src/assets/journal`, add named layers/keyframes in `src/styles/journal-scenes.css`, and exercise those layers in `scripts/journal-scenes-smoke.mjs`.
+
+## Motion review and small puzzle signature
+Keep captures of the assembled still and preview each cover through its full sequence. Use two or three coordinated layers for one narrative action: a signal or path, then the main subject, then a short confirmation when useful. Never move an unrelated prop just to make the frame busier. Use the connected customer journey cover as the reference for how stages hand off. Add a small version of its puzzle silhouette about every two or three covers, where there is visual room. Choose by article slug/art composition, not the current archive number: adding an article should not reshuffle existing artwork. A puzzle accent is not a substitute for two meaningful subject beats.

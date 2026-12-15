@@ -13,7 +13,7 @@
 <path d="M26 34h52m-52 55h52m-52 55h52" stroke-width="3" stroke-linecap="round"/>
 <circle cx="99" cy="37" r="5" fill="#F5BD13"/><circle cx="99" cy="92" r="5" fill="#F5BD13"/><circle cx="99" cy="147" r="5" fill="#F5BD13"/>
 </g>
-<path d="M207 255h209m-16-13 16 13-16 13" fill="none" stroke="#22221F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
+<path class="jsn-cover-trace" d="M207 255h209m-16-13 16 13-16 13" fill="none" stroke="#22221F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 7"/>
 <g class="jsn-portable-crate" stroke="#22221F" stroke-width="4" stroke-linejoin="round">
 <path d="m294 158 57-31 63 29v74l-60 34-60-29Z" fill="#22221F" transform="translate(7 8)"/>
 <path d="m294 158 57-31 63 29-60 33Z" fill="#F1EFE8"/>

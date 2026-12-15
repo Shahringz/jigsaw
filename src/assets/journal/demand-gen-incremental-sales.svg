@@ -12,7 +12,7 @@
   <path d="m162 158 24 16-24 16z" fill="#F1EFE8"/>
   <path d="M231 151h44m-44 24h37m-37 24h25" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
  </g>
- <path d="M315 186h55" stroke="#22221F" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
+ <path class="jsn-cover-pass" d="M315 186h55" stroke="#22221F" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
  <path d="m362 175 11 11-11 11" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
  <path d="M381 207h74l12 94h-98Z" fill="#AE373A" stroke="#22221F" stroke-width="4"/>
  <path d="M399 209v-17a19 19 0 0 1 38 0v17" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>

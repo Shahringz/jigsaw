@@ -4,8 +4,8 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
- 'turn-comments-into-video-series': ['.jsn-comment-beat'],
- 'find-template-seo-errors': ['.jsn-template-lens'],
+ 'turn-comments-into-video-series': ['.jsn-comment-beat', '.jsn-cover-trace', '.jsn-cover-confirm'],
+ 'find-template-seo-errors': ['.jsn-template-lens', '.jsn-cover-trace'],
  'when-multiple-ai-agents-help': ['.jsn-maa-proof'],
  'test-persian-video-ai': ['.jsn-pvt-lens'],
  'journal-roundup-2026-12-13': ['.jsn-stock-tag'],
@@ -18,8 +18,8 @@ const scenes = {
  'instagram-search-console': ['.jsn-search-highlight'],
  'youtube-insights-trend-filter': ['.jsn-trend-lens'],
  'enquiry-form-delivery': ['.jsn-form-slip'],
- 'website-motion-performance': ['.jsn-motion-needle'],
- 'demand-gen-incremental-sales': ['.jsn-lift-bag'],
+ 'website-motion-performance': ['.jsn-motion-needle', '.jsn-cover-pass', '.jsn-cover-trace', '.jsn-jigsaw-signature'],
+ 'demand-gen-incremental-sales': ['.jsn-lift-bag', '.jsn-cover-pass'],
  'most-used-apps-2026': ['.jsn-app-install','.jsn-app-use','.jsn-app-indicator'],
  'social-platforms-for-business': ['.jsn-social-flip','.jsn-social-pulse','.jsn-social-active-route'],
  'google-ai-search-console': ['.jsn-ai-measure-beam','.jsn-ai-measure-token'],

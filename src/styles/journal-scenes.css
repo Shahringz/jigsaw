@@ -238,3 +238,26 @@
  from { translate:-22px -64px; opacity:.45 }
  to { translate:0 0; opacity:1 }
 }
+
+/* Secondary beats follow the subject: signal, trace or confirmation. */
+.jsn-cover-pass { --jsn-animation: jsn-cover-signal .66s .14s both }
+.jsn-cover-trace { --jsn-animation: jsn-cover-line .8s .33s both; transform-box:fill-box; transform-origin:left center }
+.jsn-cover-confirm { --jsn-animation: jsn-cover-settle .52s .48s both }
+.jsn-jigsaw-signature { --jsn-animation: jsn-piece-settle .65s 1.05s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-cover-signal {
+ from { opacity:.22; translate:-9px 0 }
+ to { opacity:1; translate:0 0 }
+}
+@keyframes jsn-cover-line {
+ from { opacity:.32; scale:.76 1 }
+ to { opacity:1; scale:1 }
+}
+@keyframes jsn-cover-settle {
+ from { opacity:.4; translate:0 7px }
+ to { opacity:1; translate:0 0 }
+}
+@keyframes jsn-piece-settle {
+ from { opacity:.4; translate:0 -10px; rotate:-17deg }
+ 73% { opacity:1; translate:0 2px; rotate:3deg }
+ to { opacity:1; translate:0 0; rotate:0deg }
+}
