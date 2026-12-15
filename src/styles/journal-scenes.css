@@ -225,3 +225,16 @@
   from { translate:0 -9px; opacity:.2 }
   to { translate:0 0; opacity:1 }
 }
+
+/* The first comment lands; the search lens traces the duplicated field. */
+.jsn-comment-beat { --jsn-animation: jsn-comment-land .65s .22s both }
+.jsn-template-lens { --jsn-animation: jsn-template-trace .90s .18s both }
+@keyframes jsn-comment-land {
+ from { translate:-13px -10px; opacity:.5 }
+ 72% { translate:2px 2px; opacity:1 }
+ to { translate:0 0; opacity:1 }
+}
+@keyframes jsn-template-trace {
+ from { translate:-22px -64px; opacity:.45 }
+ to { translate:0 0; opacity:1 }
+}
