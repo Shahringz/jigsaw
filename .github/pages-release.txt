@@ -1,2 +1,2 @@
-b7158325bfd5d248475b71db74a317ac90e5047f
-2026-12-15 UTC — approved art-only motion and puzzle refinements (#63).
+2898fe6fc281fc098641ca7d1dc17b378f2e732b
+2026-12-15 UTC — ten distinct Journal puzzle cover motions (#64).
