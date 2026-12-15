@@ -10,7 +10,10 @@ A new cover starts with the article's headline: identify the one thing that shou
 
 Implementation: add an inline SVG cover in `src/assets/journal`, add named layers/keyframes in `src/styles/journal-scenes.css`, and exercise those layers in `scripts/journal-scenes-smoke.mjs`.
 
-## Motion review and small puzzle signature
-Keep captures of the assembled still and preview each cover through its full sequence. Use two or three coordinated layers for one narrative action: a signal or path, then the main subject, then a short confirmation when useful. Never move an unrelated prop just to make the frame busier. Use the connected customer journey cover as the reference for how stages hand off. Add a small version of its puzzle silhouette about every two or three covers, where there is visual room. Choose by article slug/art composition, not the current archive number: adding an article should not reshuffle existing artwork. A puzzle accent is not a substitute for two meaningful subject beats.
+## Motion review and puzzle placement
 
-Give each small puzzle prop its own role in the cover. For example, it can read like a stamped label, come into focus, slip into a brief, arrive like mail, or brake like a speed cue. Different entry directions alone do not count. Keep the final pose unchanged, stage it after its associated story beat, and verify that reduced motion shows the complete piece. The `data-piece-motion` on each SVG makes that choice explicit and reviewable.
+Use two or three coordinated layers for one narrative action: a signal or path, the main subject, and a short confirmation when useful. Never move an unrelated prop just to make the frame busier.
+
+A puzzle is optional, not a quota or an archive interval. Compare the composition with and without it. Keep it only if it represents a missing input, connection or completed step and sits on the path it affects. If a more literal object already tells that part of the story (receipt, warning, dial, label, lens, or message), use that object and leave the puzzle out. Don't add a second small puzzle to a cover whose key illustration already uses one.
+
+The connected customer journey is the reference for stages handing off. On the comment-to-series cover, a piece replaces a dot at the junction between a question and the resulting episodes; it is not an extra corner badge. Compare the assembled still and motion at card size, on desktop and phone, and with motion disabled. The focal subject must remain obvious in all versions.

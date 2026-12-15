@@ -4,7 +4,7 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
- 'turn-comments-into-video-series': ['.jsn-comment-beat', '.jsn-cover-trace', '.jsn-cover-confirm'],
+ 'turn-comments-into-video-series': ['.jsn-comment-beat', '.jsn-cover-trace', '.jsn-cover-confirm', '.jsn-jigsaw-signature'],
  'find-template-seo-errors': ['.jsn-template-lens', '.jsn-cover-trace'],
  'when-multiple-ai-agents-help': ['.jsn-maa-proof'],
  'test-persian-video-ai': ['.jsn-pvt-lens'],
@@ -18,7 +18,7 @@ const scenes = {
  'instagram-search-console': ['.jsn-search-highlight'],
  'youtube-insights-trend-filter': ['.jsn-trend-lens'],
  'enquiry-form-delivery': ['.jsn-form-slip'],
- 'website-motion-performance': ['.jsn-motion-needle', '.jsn-cover-pass', '.jsn-cover-trace', '.jsn-jigsaw-signature'],
+ 'website-motion-performance': ['.jsn-motion-needle', '.jsn-cover-pass', '.jsn-cover-trace'],
  'demand-gen-incremental-sales': ['.jsn-lift-bag', '.jsn-cover-pass'],
  'most-used-apps-2026': ['.jsn-app-install','.jsn-app-use','.jsn-app-indicator'],
  'social-platforms-for-business': ['.jsn-social-flip','.jsn-social-pulse','.jsn-social-active-route'],
