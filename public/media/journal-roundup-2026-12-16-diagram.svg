@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270">
-<path fill="#F1EFE8" d="M0 0h640v270H0z"/>
-<path fill="#22221F" d="M18 29h604v91H18zm0 121h604v91H18z"/>
-<g fill="none" stroke="#F1EFE8" stroke-width="4"><rect x="40" y="49" width="62" height="51" rx="6"/><path d="M41 63h60m-47-21v13m34-13v13"/><circle cx="70" cy="195" r="28"/><path d="M70 175v20l14 7" stroke-linecap="round"/></g>
-<rect x="128" y="43" width="171" height="63" rx="8" fill="#F5BD13"/>
-<rect x="416" y="43" width="171" height="63" rx="8" fill="#F5BD13"/>
-<rect x="128" y="164" width="171" height="63" rx="8" fill="#AE373A"/>
-<rect x="416" y="164" width="171" height="63" rx="8" fill="#AE373A"/>
-<g font-family="sans-serif" font-weight="700" text-anchor="middle" fill="#22221F" font-size="31"><text x="213" y="86">12 / 21</text><text x="501" y="86">12 / 21</text></g>
-<g font-family="sans-serif" text-anchor="middle" fill="#F1EFE8"><text x="213" y="190" font-size="17">DUBAI · DEC 21</text><text x="501" y="190" font-size="17">TEHRAN · DEC 20</text><text x="213" y="216" font-size="26" font-weight="700">00:15</text><text x="501" y="216" font-size="26" font-weight="700">23:45</text></g>
-<g stroke="#F5BD13" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M340 69h36m-36 11h36m-44 115h52m-42-9-10 9 10 9m32-18 10 9-10 9"/></g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270"><rect width="640" height="270" rx="18" fill="#F7F5ED"/><g text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-weight="700"><rect x="28" y="55" width="194" height="158" rx="15" fill="#F7F5ED" stroke="#22221F" stroke-width="6"/><circle cx="125" cy="111" r="23" fill="#22221F"/><text x="125" y="119" font-size="21" fill="#F7F5ED">1</text><text x="125" y="174" font-size="18" fill="#22221F">Clear quote</text><rect x="223" y="55" width="194" height="158" rx="15" fill="#F5BD13" stroke="#22221F" stroke-width="6"/><circle cx="320" cy="111" r="23" fill="#22221F"/><text x="320" y="119" font-size="21" fill="#F7F5ED">2</text><text x="320" y="174" font-size="18" fill="#22221F">Next step</text><rect x="418" y="55" width="194" height="158" rx="15" fill="#AE373A" stroke="#22221F" stroke-width="6"/><circle cx="515" cy="111" r="23" fill="#22221F"/><text x="515" y="119" font-size="21" fill="#F7F5ED">3</text><text x="515" y="174" font-size="18" fill="#fff">Confirmed booking</text></g></svg>

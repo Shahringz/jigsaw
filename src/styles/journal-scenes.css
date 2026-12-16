@@ -292,10 +292,10 @@
  to { scale:1; opacity:1 }
 }
 
-/* Only the zoned appointment crosses midnight; the calendar day stays fixed. */
-.jsn-date-turn { --jsn-animation: jsn-date-cross-midnight .78s .20s both; transform-origin:427px 230px; transform-box:view-box }
-@keyframes jsn-date-cross-midnight {
- from { rotate:-50deg }
- 75% { rotate:3deg }
- to { rotate:0deg }
+/* Bring in the reply bubble after the customer’s question. */
+.jsn-quote-reply { --jsn-animation: jsn-quote-arrive .78s .20s both; transform-origin:390px 244px; transform-box:view-box }
+@keyframes jsn-quote-arrive {
+ from { translate:40px 18px; rotate:-5deg; opacity:0 }
+ 75% { translate:-4px -2px; rotate:1deg; opacity:1 }
+ to { translate:0 0; rotate:0deg; opacity:1 }
 }
