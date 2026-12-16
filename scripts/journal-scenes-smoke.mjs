@@ -4,6 +4,8 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'measure-b2b-connected-tv': ['.jsn-ctv-appointment'],
+ 'yalda-content-plan': ['.jsn-yalda-card'],
  'turn-comments-into-video-series': ['.jsn-comment-beat', '.jsn-cover-trace', '.jsn-cover-confirm', '.jsn-jigsaw-signature'],
  'find-template-seo-errors': ['.jsn-template-lens', '.jsn-cover-trace'],
  'when-multiple-ai-agents-help': ['.jsn-maa-proof'],

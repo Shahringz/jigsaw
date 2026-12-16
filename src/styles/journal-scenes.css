@@ -276,3 +276,18 @@
   0%, 41% { opacity: 0; transform: translateY(-12px) }
   65%, 100% { opacity: 1; transform: translateY(0) }
 }
+
+/* A planned post settles into the Yalda calendar. */
+.jsn-yalda-card { --jsn-animation: jsn-yalda-place .64s .22s both }
+@keyframes jsn-yalda-place {
+ from { translate:0 -14px; opacity:.42 }
+ to { translate:0 0; opacity:1 }
+}
+
+/* The calendar check appears; this is a measured outcome, not a proven attribution. */
+.jsn-ctv-appointment { --jsn-animation: jsn-ctv-appointment .58s .3s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-ctv-appointment {
+ from { scale:.84; opacity:.28 }
+ 70% { scale:1.04; opacity:1 }
+ to { scale:1; opacity:1 }
+}
