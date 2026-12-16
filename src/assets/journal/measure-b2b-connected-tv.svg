@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-hidden="true">
+<defs><pattern id="ctvGrille" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#22221F" opacity=".27"/></pattern></defs>
+<path fill="#F1EFE8" d="M0 0h640v400H0z"/><path fill="url(#ctvGrille)" d="M0 0h640v400H0z"/>
+<circle cx="301" cy="193" r="155" fill="#F5BD13"/>
+<g stroke="#22221F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#22221F" d="M241 272v39h-54v14h160v-14h-54v-39"/>
+<rect x="64" y="76" width="404" height="206" rx="29" fill="#22221F"/>
+<rect x="83" y="95" width="366" height="160" rx="17" fill="#AE373A" stroke="#F1EFE8" stroke-width="3"/>
+<path d="M113 126h22m-22 98h22m265-98h18m-18 98h18" stroke="#F1EFE8" stroke-width="4"/>
+<circle cx="263" cy="175" r="48" fill="#F5BD13"/><path d="m250 152 39 23-39 24z" fill="#22221F"/>
+<rect x="396" y="204" width="172" height="124" rx="19" fill="#22221F" transform="translate(7 8)"/>
+<rect x="396" y="204" width="172" height="124" rx="19" fill="#F1EFE8"/>
+<path d="M397 237h169" stroke-width="4"/><path d="M430 192v27m105-27v27"/>
+<path d="M428 262h37m-37 25h23" stroke="#AE373A" stroke-width="5"/>
+<g class="jsn-ctv-appointment"><circle cx="519" cy="279" r="29" fill="#F5BD13" stroke-width="5"/><path d="m506 279 9 10 17-21" fill="none" stroke-width="5"/></g>
+</g>
+<path d="M117 351h157m12 0h51m12 0h158" stroke="#AE373A" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 10" opacity=".7"/>
+</svg>
