@@ -1,2 +1,2 @@
-0b53c63a30cc8a9637290d8ef2b9ac00914d73f8
-2026-12-16 UTC — publish Dec 16 replacement roundup (#69).
+2bea83e212ea43b9105f2d5804f79e288ea6876e
+2026-12-17 UTC: independent Journal roundup, FA/EN/AR
