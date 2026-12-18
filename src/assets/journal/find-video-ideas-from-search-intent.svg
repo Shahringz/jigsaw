@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-hidden="true">
+<defs><pattern id="j-intent-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#22221F" opacity=".19"/></pattern></defs>
+<path fill="#F1EFE8" d="M0 0h640v400H0z"/><path fill="url(#j-intent-grid)" d="M0 0h640v400H0z"/>
+<circle cx="437" cy="200" r="143" fill="#F5BD13"/><path d="M81 333h495" stroke="#22221F" stroke-width="4" stroke-linecap="round"/>
+<g stroke="#22221F" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="361" y="85" width="177" height="220" rx="18" fill="#22221F"/><rect x="350" y="73" width="177" height="220" rx="18" fill="#F1EFE8"/>
+<path d="M350 244h177" fill="none"/><path d="M372 268h45m16 0h67" stroke="#A29F96" stroke-width="4"/>
+<rect x="373" y="97" width="131" height="124" rx="9" fill="#AE373A"/>
+<path d="m423 130 40 29-40 29z" fill="#F1EFE8"/>
+<rect x="107" y="129" width="210" height="57" rx="29" fill="#22221F"/><rect x="100" y="120" width="210" height="57" rx="29" fill="#F1EFE8"/>
+<circle cx="130" cy="147" r="11" fill="none"/><path d="m138 155 9 9m26-21h80m-80 13h59" fill="none"/>
+<path d="M185 200h96v32h61" stroke="#A29F96" fill="none" stroke-dasharray="6 8"/>
+</g>
+<circle class="jsn-intent-signal" cx="342" cy="232" r="7" fill="#F5BD13" stroke="#22221F" stroke-width="3"/>
+<path class="jsn-intent-frame" d="M381 122v-17h19m94 17v-17h-19m19 92v17h-19m-94-17v17h19" fill="none" stroke="#F5BD13" stroke-width="5" stroke-linecap="round"/>
+</svg>

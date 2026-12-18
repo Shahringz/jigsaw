@@ -1,0 +1,16 @@
+<svg viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect width="640" height="420" fill="#F1EFE8"/>
+<path d="M66 331h508M73 362h494M110 82v268M527 82v268" fill="none" stroke="#A29F96" stroke-width="1" opacity=".6"/>
+<circle cx="258" cy="199" r="141" fill="#F5BD13"/>
+<path d="M132 100h269v121H264l-31 31v-31H132z" fill="#22221F"/>
+<path d="M172 130h141M172 153h176M172 176h93" stroke="#F1EFE8" stroke-width="8" stroke-linecap="round"/>
+<g class="jsn-sales-sheet">
+<path d="M330 158h145l36 36v139H330Z" fill="#AE373A" opacity=".28" transform="translate(12 9)"/>
+<path d="M330 158h145l36 36v139H330Z" fill="#F1EFE8" stroke="#22221F" stroke-width="5"/>
+<path d="M475 158v36h36" fill="#F5BD13" stroke="#22221F" stroke-width="4"/>
+<path d="M392 224h81m-81 30h62m-62 30h53" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+<path d="M353 215h21v19h-21zm0 30h21v19h-21zm0 30h21v19h-21z" fill="none" stroke="#22221F" stroke-width="3"/>
+<path d="m356 223 6 6 13-16m-19 40 6 6 13-16" fill="none" stroke="#AE373A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g class="jsn-sales-stamp"><circle cx="494" cy="308" r="42" fill="#AE373A" stroke="#22221F" stroke-width="5"/><path d="m474 306 15 15 26-28" fill="none" stroke="#F1EFE8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
