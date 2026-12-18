@@ -311,3 +311,34 @@
   from { opacity:0; scale:.76; translate:0 -4px }
   to { opacity:1; scale:1; translate:0 0 }
 }
+
+/* Move the crop guides, never the shoe; confirm after the frame settles. */
+.jsn-photo-frame { --jsn-animation: jsn-photo-compare .72s .1s both; transform-box:fill-box; transform-origin:center }
+.jsn-photo-verdict { --jsn-animation: jsn-photo-confirm .38s .69s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-photo-compare {
+  from { opacity:.26; scale:1.10 1.14 }
+  to { opacity:1; scale:1 }
+}
+@keyframes jsn-photo-confirm {
+  from { opacity:0; scale:.76 }
+  to { opacity:1; scale:1 }
+}
+
+.jsn-intent-signal { --jsn-animation: jsn-intent-travel 2.4s ease both }
+.jsn-intent-frame { --jsn-animation: jsn-intent-answer 2.4s ease both }
+@keyframes jsn-intent-travel {
+  0%, 12% { transform: translate(-157px, -32px); }
+  36% { transform: translate(-61px, -32px); }
+  52% { transform: translate(-61px, 0); }
+  76%, 100% { transform: translate(0, 0); }
+}
+@keyframes jsn-intent-answer {
+  0%, 68% { opacity: 0; }
+  86%, 100% { opacity: 1; }
+}
+
+/* The sales reply is checked against a source before the stamp lands. */
+.jsn-sales-sheet { --jsn-animation: jsn-sales-sheet .58s .10s both }
+.jsn-sales-stamp { --jsn-animation: jsn-sales-stamp .44s .65s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-sales-sheet { from { translate:-12px 9px; opacity:.55 } to { translate:0 0; opacity:1 } }
+@keyframes jsn-sales-stamp { from { scale:1.28; translate:0 -8px; opacity:0 } 70% { scale:.94; opacity:1 } to { scale:1; translate:0 0; opacity:1 } }
