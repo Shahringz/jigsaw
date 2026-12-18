@@ -342,3 +342,15 @@
 .jsn-sales-stamp { --jsn-animation: jsn-sales-stamp .44s .65s both; transform-box:fill-box; transform-origin:center }
 @keyframes jsn-sales-sheet { from { translate:-12px 9px; opacity:.55 } to { translate:0 0; opacity:1 } }
 @keyframes jsn-sales-stamp { from { scale:1.28; translate:0 -8px; opacity:0 } 70% { scale:.94; opacity:1 } to { scale:1; translate:0 0; opacity:1 } }
+
+/* The delivery clock reaches its cutoff, then the parcel settles at pickup. */
+.jsn-yalda-cutoff-hand { --jsn-animation: jsn-yalda-cutoff-tick .58s .14s both; transform-box:view-box; transform-origin:181px 166px }
+.jsn-yalda-pickup-box { --jsn-animation: jsn-yalda-pickup-arrive .6s .56s both }
+@keyframes jsn-yalda-cutoff-tick {
+ from { rotate:-44deg }
+ to { rotate:0deg }
+}
+@keyframes jsn-yalda-pickup-arrive {
+ from { translate:-28px -8px; opacity:.2 }
+ to { translate:0 0; opacity:1 }
+}
