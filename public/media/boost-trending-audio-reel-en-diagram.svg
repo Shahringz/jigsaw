@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-labelledby="t d" lang="en">
+<title id="t">Match the new sound to the cuts</title><desc id="d">Three moments in the picture line up with three accents in the ad audio.</desc>
+<rect width="640" height="270" rx="20" fill="#F1EFE8"/>
+<g font-family="Tahoma, Arial, sans-serif" font-size="20" font-weight="700">
+<text x="32" y="38" text-anchor="start" fill="#22221F" direction="ltr" unicode-bidi="embed">Match the new sound to the cuts</text>
+<text x="32" y="65" text-anchor="start" fill="#22221F" font-size="15" direction="ltr" unicode-bidi="embed">Picture</text>
+<rect x="84" y="183" width="472" height="61" rx="13" fill="#22221F"/>
+<path d="M104 214h52l14-17 13 29 15-12h121l14-17 13 29 15-12h121l14-17 13 29 15-12h12" fill="none" stroke="#F5BD13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M156 112v122" stroke="#A29F96" stroke-width="2" stroke-dasharray="4 5"/><rect x="86" y="73" width="140" height="46" rx="10" fill="#AE373A"/><text x="156" y="102" text-anchor="middle" fill="#F1EFE8" direction="ltr" unicode-bidi="embed">Outfit switch</text><text x="156" y="150" direction="ltr" text-anchor="middle" fill="#22221F" font-size="16">0:02</text><circle cx="156" cy="214" r="9" fill="#F5BD13" stroke="#22221F" stroke-width="2"/><path d="M319 112v122" stroke="#A29F96" stroke-width="2" stroke-dasharray="4 5"/><rect x="249" y="73" width="140" height="46" rx="10" fill="#AE373A"/><text x="319" y="102" text-anchor="middle" fill="#F1EFE8" direction="ltr" unicode-bidi="embed">Fabric detail</text><text x="319" y="150" direction="ltr" text-anchor="middle" fill="#22221F" font-size="16">0:05</text><circle cx="319" cy="214" r="9" fill="#F5BD13" stroke="#22221F" stroke-width="2"/><path d="M482 112v122" stroke="#A29F96" stroke-width="2" stroke-dasharray="4 5"/><rect x="412" y="73" width="140" height="46" rx="10" fill="#AE373A"/><text x="482" y="102" text-anchor="middle" fill="#F1EFE8" direction="ltr" unicode-bidi="embed">Full look</text><text x="482" y="150" direction="ltr" text-anchor="middle" fill="#22221F" font-size="16">0:08</text><circle cx="482" cy="214" r="9" fill="#F5BD13" stroke="#22221F" stroke-width="2"/>
+<text x="32" y="173" text-anchor="start" fill="#22221F" font-size="15" direction="ltr" unicode-bidi="embed">Ad audio</text>
+</g></svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" focusable="false">
+<rect width="640" height="400" fill="#22221F"/>
+<path d="M288 0h352v400H288z" fill="#F1EFE8"/>
+<path d="M312 48h296M312 352h296" stroke="#A29F96" stroke-width="2" stroke-dasharray="4 7"/>
+<circle cx="142" cy="197" r="115" fill="#AE373A"/>
+<rect x="89" y="43" width="145" height="298" rx="25" fill="#F1EFE8" stroke="#22221F" stroke-width="7"/>
+<rect x="102" y="76" width="119" height="222" rx="7" fill="#F5BD13"/>
+<path d="M147 59h29m-27 259h26" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+<path d="m148 111-22 8-16 32 19 14 10-13v67h47v-67l10 13 19-14-16-32-22-8c-5 15-24 15-29 0Z" fill="#AE373A" stroke="#22221F" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="164" cy="245" r="22" fill="#F1EFE8" stroke="#22221F" stroke-width="4"/>
+<path d="m158 235 14 10-14 10z" fill="#22221F"/>
+<path d="M111 279h101" stroke="#22221F" stroke-width="3" stroke-linecap="round"/>
+<path d="M234 195h64l26-25" stroke="#F5BD13" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="325" y="78" width="268" height="241" rx="19" fill="#22221F"/>
+<path d="M346 115h226M346 238h226" stroke="#A29F96" stroke-width="2"/>
+<path d="M350 139h66v63h-66zm76 0h66v63h-66zm76 0h66v63h-66z" fill="#F1EFE8"/>
+<path d="m372 152-10 5-6 10 8 7 6-5v21h20v-21l6 5 9-7-7-10-10-5q-8 9-16 0z" fill="#AE373A"/>
+<path d="M440 152h39v38h-39z" fill="#AE373A"/><path d="m445 157 28 28m-28-14 15 15m-4-29 16 16" stroke="#F1EFE8" stroke-width="3"/>
+<path d="m528 153-9 5-6 10 7 6 5-5v22h20v-22l5 5 7-6-6-10-9-5q-7 8-14 0z" fill="#AE373A"/>
+<path d="M383 125v105m76-105v105m76-105v105" stroke="#F5BD13" stroke-width="2" stroke-dasharray="3 5"/>
+<path d="M347 220h226" stroke="#A29F96" stroke-width="2"/>
+<path d="M383 217v6m76-6v6m76-6v6" stroke="#F5BD13" stroke-width="5"/>
+<g class="jsn-audio-align"><rect x="347" y="254" width="225" height="45" rx="10" fill="#AE373A"/>
+<path d="M361 276h11l11-14 11 26 9-12h43l13-14 10 26 10-12h43l13-14 10 26 10-12h7" fill="none" stroke="#F5BD13" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="jsn-audio-ready"><circle cx="584" cy="292" r="24" fill="#F5BD13" stroke="#22221F" stroke-width="5"/><path d="m574 292 7 7 13-15" stroke="#22221F" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
