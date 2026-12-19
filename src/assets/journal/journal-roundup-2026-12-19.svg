@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" focusable="false">
+<rect width="640" height="400" fill="#F1EFE8"/>
+<path d="M0 316h640v84H0z" fill="#22221F"/>
+<path d="M306 158h87m-14-14 14 14-14 14m-73 16h68" fill="none" stroke="#AE373A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="71" y="106" width="218" height="174" rx="17" fill="#F5BD13" stroke="#22221F" stroke-width="6"/>
+<path d="M72 154h217M121 91v32m117-32v32" fill="none" stroke="#22221F" stroke-width="8" stroke-linecap="round"/>
+<path d="M113 185h30m23 0h30m23 0h30m-136 32h30m23 0h30m-83 32h30m23 0h30" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+<circle cx="233" cy="228" r="23" fill="#AE373A"/><path d="M233 217v12l8 6" fill="none" stroke="#F1EFE8" stroke-width="4" stroke-linecap="round"/>
+<rect x="411" y="63" width="155" height="250" rx="21" fill="#22221F"/>
+<rect x="422" y="76" width="133" height="216" rx="11" fill="#F1EFE8"/>
+<path d="M468 89h43m-72 162h46m-46 15h64" fill="none" stroke="#A29F96" stroke-width="5" stroke-linecap="round"/>
+<g class="jsn-live19-post"><rect x="432" y="112" width="113" height="118" rx="7" fill="#AE373A"/><path d="M442 218l25-39 16 17 20-31 31 53z" fill="#F5BD13"/><circle cx="464" cy="149" r="11" fill="#F1EFE8"/></g>
+<g class="jsn-live19-check"><circle cx="548" cy="263" r="31" fill="#F5BD13" stroke="#22221F" stroke-width="6"/><path d="m534 263 9 9 17-19" fill="none" stroke="#22221F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M71 351h218m122 0h155" stroke="#A29F96" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 9"/>
+</svg>

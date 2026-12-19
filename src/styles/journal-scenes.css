@@ -379,3 +379,15 @@
   from { opacity:0; scale:.76 }
   to { opacity:1; scale:1 }
 }
+
+/* The public post appears on the phone before verification lands. */
+.jsn-live19-post { --jsn-animation: jsn-live19-reveal .55s .12s both }
+.jsn-live19-check { --jsn-animation: jsn-live19-verify .38s .65s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-live19-reveal {
+  from { opacity:.15; translate:0 10px }
+  to { opacity:1; translate:0 0 }
+}
+@keyframes jsn-live19-verify {
+  from { opacity:0; scale:.76 }
+  to { opacity:1; scale:1 }
+}
