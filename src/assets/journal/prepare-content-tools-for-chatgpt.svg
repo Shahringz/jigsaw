@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" focusable="false">
+  <rect width="640" height="400" fill="#22221F"/>
+  <path d="M0 315h640v85H0z" fill="#AE373A"/>
+  <path d="M0 315h640" stroke="#F1EFE8" stroke-opacity=".35" stroke-width="2"/>
+  <ellipse cx="321" cy="342" rx="238" ry="19" fill="#22221F" opacity=".28"/>
+  <path d="M106 290V139q0-12 12-12h111l29 23h248q13 0 13 13v133z" fill="#AE373A" stroke="#F1EFE8" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M123 166h376v135H123z" fill="#22221F"/>
+  <g class="jsn-mkt19-file">
+    <path d="M190 82q0-8 8-8h239l20 22v188H190z" fill="#F1EFE8" stroke="#22221F" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M437 77v20h19" fill="none" stroke="#A29F96" stroke-width="3"/>
+    <rect x="214" y="106" width="118" height="112" rx="9" fill="#F5BD13"/>
+    <path d="M247 155c2-21 12-32 26-32s25 11 27 32" fill="none" stroke="#22221F" stroke-width="6" stroke-linecap="round"/>
+    <path d="M238 153h70l8 47h-86z" fill="#AE373A" stroke="#22221F" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M250 166h45" stroke="#F1EFE8" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M355 117h61m-61 16h47m-47 16h57" fill="none" stroke="#22221F" stroke-width="4" stroke-linecap="round"/>
+    <path d="M355 176h52l21 16-21 16h-52z" fill="#22221F"/>
+    <circle cx="414" cy="192" r="3" fill="#F5BD13"/>
+    <path d="M365 192h28" stroke="#F5BD13" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path d="M105 224h153l25 21h235l-21 84q-2 9-12 9H132q-10 0-13-10z" fill="#F5BD13" stroke="#22221F" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M144 311h119" stroke="#22221F" stroke-width="4" stroke-linecap="round" opacity=".38"/>
+  <g class="jsn-mkt19-check">
+    <circle cx="494" cy="286" r="48" fill="#22221F" stroke="#F1EFE8" stroke-width="6"/>
+    <path d="m473 286 15 15 27-32" fill="none" stroke="#F5BD13" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M85 100h24m-12-12v24m445 90h24m-12-12v24" stroke="#A29F96" stroke-width="2" stroke-linecap="round"/>
+</svg>

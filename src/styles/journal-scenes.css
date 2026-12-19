@@ -354,3 +354,28 @@
  from { translate:-28px -8px; opacity:.2 }
  to { translate:0 0; opacity:1 }
 }
+
+/* Approved campaign brief arrives in its folder, then gets the check. */
+.jsn-mkt19-file { --jsn-animation: jsn-mkt19-file-settle .63s .10s both; }
+.jsn-mkt19-check { --jsn-animation: jsn-mkt19-check-appear .36s .58s both; transform-box:view-box; transform-origin:494px 286px; }
+@keyframes jsn-mkt19-file-settle {
+  from { transform:translateY(-28px); }
+  82% { transform:translateY(3px); }
+  to { transform:translateY(0); }
+}
+@keyframes jsn-mkt19-check-appear {
+  from { opacity:0; transform:scale(.76); }
+  to { opacity:1; transform:scale(1); }
+}
+
+/* The replacement waveform slides under the unchanged edit points. */
+.jsn-audio-align { --jsn-animation: jsn-audio-align-cut .75s .12s both }
+.jsn-audio-ready { --jsn-animation: jsn-audio-ready-check .35s .76s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-audio-align-cut {
+  from { translate:-23px 10px; opacity:.2 }
+  to { translate:0 0; opacity:1 }
+}
+@keyframes jsn-audio-ready-check {
+  from { opacity:0; scale:.76 }
+  to { opacity:1; scale:1 }
+}
