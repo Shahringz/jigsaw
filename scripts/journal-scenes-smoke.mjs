@@ -4,6 +4,8 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'persian-video-arabic-subtitles-or-dub': ['.jsn-d20-caption','.jsn-d20-voice'],
+ 'measure-customers-from-dm-ads': ['.jsn-d20-bubbles','.jsn-d20-outcome'],
  'journal-roundup-2026-12-19': ['.jsn-live19-post','.jsn-live19-check'],
  'boost-trending-audio-reel': ['.jsn-audio-align','.jsn-audio-ready'],
  'prepare-content-tools-for-chatgpt': ['.jsn-mkt19-file','.jsn-mkt19-check'],
