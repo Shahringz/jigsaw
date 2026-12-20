@@ -391,3 +391,11 @@
   from { opacity:0; scale:.76 }
   to { opacity:1; scale:1 }
 }
+
+.jsn-d20-caption { --jsn-animation: jsn-d20-slide .55s .14s both }
+.jsn-d20-voice { --jsn-animation: jsn-d20-pop .48s .65s both; transform-box:fill-box; transform-origin:center }
+.jsn-d20-bubbles { --jsn-animation: jsn-d20-drop .57s .10s both }
+.jsn-d20-outcome { --jsn-animation: jsn-d20-pop .46s .73s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-d20-slide { from { translate:0 12px; opacity:.2 } to { translate:0 0; opacity:1 } }
+@keyframes jsn-d20-drop { from { translate:0 -16px; opacity:.25 } to { translate:0 0; opacity:1 } }
+@keyframes jsn-d20-pop { 0% { scale:.76; opacity:0 } 70% { scale:1.04; opacity:1 } 100% { scale:1; opacity:1 } }
