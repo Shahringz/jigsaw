@@ -399,3 +399,9 @@
 @keyframes jsn-d20-slide { from { translate:0 12px; opacity:.2 } to { translate:0 0; opacity:1 } }
 @keyframes jsn-d20-drop { from { translate:0 -16px; opacity:.25 } to { translate:0 0; opacity:1 } }
 @keyframes jsn-d20-pop { 0% { scale:.76; opacity:0 } 70% { scale:1.04; opacity:1 } 100% { scale:1; opacity:1 } }
+
+/* The guest route reaches a receipt without an account prompt. */
+.jsn-mid20-route { --jsn-animation: jsn-mid20-trace .74s .12s both }
+.jsn-mid20-receipt { --jsn-animation: jsn-mid20-arrive .43s .73s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-mid20-trace { from { stroke-dasharray:100; stroke-dashoffset:100 } to { stroke-dasharray:100; stroke-dashoffset:0 } }
+@keyframes jsn-mid20-arrive { from { translate:-8px 7px; opacity:.24 } to { translate:0 0; opacity:1 } }
