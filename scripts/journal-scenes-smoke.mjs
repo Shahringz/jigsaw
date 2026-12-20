@@ -4,6 +4,7 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'journal-roundup-2026-12-20': ['.jsn-mid20-route','.jsn-mid20-receipt'],
  'persian-video-arabic-subtitles-or-dub': ['.jsn-d20-caption','.jsn-d20-voice'],
  'measure-customers-from-dm-ads': ['.jsn-d20-bubbles','.jsn-d20-outcome'],
  'journal-roundup-2026-12-19': ['.jsn-live19-post','.jsn-live19-check'],
