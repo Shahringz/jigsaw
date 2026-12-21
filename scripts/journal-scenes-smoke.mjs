@@ -7,6 +7,7 @@ const scenes = {
  'instagram-old-dm-try-again-later': ['.jsn-d21-inbox','.jsn-d21-warning'],
  'astra-high-or-max-bug-fix': ['.jsn-a21-replay','.jsn-a21-check'],
  'journal-roundup-2026-12-20': ['.jsn-mid20-route','.jsn-mid20-receipt'],
+  'journal-roundup-2026-12-21':['.jsn-mid21-hand','.jsn-mid21-signal','.jsn-mid21-check'],
  'persian-video-arabic-subtitles-or-dub': ['.jsn-d20-caption','.jsn-d20-voice'],
  'measure-customers-from-dm-ads': ['.jsn-d20-bubbles','.jsn-d20-outcome'],
  'journal-roundup-2026-12-19': ['.jsn-live19-post','.jsn-live19-check'],
