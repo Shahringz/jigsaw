@@ -423,3 +423,11 @@
   80%,89% { translate:149px 23px }
 }
 @keyframes jsn-a21-compare { from { opacity:.15; scale:.84 } to { opacity:1; scale:1 } }
+
+/* The clock settles to the posted hour, then the storefront confirms it. */
+.jsn-mid21-hand { --jsn-animation: jsn-mid21-set .66s .10s both; transform-origin:488px 142px }
+.jsn-mid21-signal { --jsn-animation: jsn-mid21-sweep .66s .47s both }
+.jsn-mid21-check { --jsn-animation: jsn-mid21-confirm .44s .92s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-mid21-set { from { rotate:-48deg } to { rotate:0deg } }
+@keyframes jsn-mid21-sweep { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-mid21-confirm { 0% { opacity:0;scale:.76 } 76% { opacity:1;scale:1.04 } 100% { opacity:1;scale:1 } }
