@@ -405,3 +405,21 @@
 .jsn-mid20-receipt { --jsn-animation: jsn-mid20-arrive .43s .73s both; transform-box:fill-box; transform-origin:center }
 @keyframes jsn-mid20-trace { from { stroke-dasharray:100; stroke-dashoffset:100 } to { stroke-dasharray:100; stroke-dashoffset:0 } }
 @keyframes jsn-mid20-arrive { from { translate:-8px 7px; opacity:.24 } to { translate:0 0; opacity:1 } }
+
+/* The thread stack scrolls once, then the warning stops the action. */
+.jsn-d21-inbox { --jsn-animation: jsn-d21-scroll .7s .08s both }
+.jsn-d21-warning { --jsn-animation: jsn-d21-stop .47s .66s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-d21-scroll { 0% { translate:0 10px } 76% { translate:0 -4px } 100% { translate:0 0 } }
+@keyframes jsn-d21-stop { 0% { opacity:.15; scale:.91 } 70% { opacity:1; scale:1.04 } 100% { opacity:1; scale:1 } }
+
+/* The same brief runs down both lanes before either is graded. */
+.jsn-a21-replay { --jsn-animation: jsn-a21-run 1.31s .12s both }
+.jsn-a21-check { --jsn-animation: jsn-a21-compare .44s 1.35s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-a21-run {
+  0%,8%,50%,53%,100% { translate:0 0 }
+  26% { translate:-149px 0 }
+  32%,40% { translate:-149px 23px }
+  73% { translate:149px 0 }
+  80%,89% { translate:149px 23px }
+}
+@keyframes jsn-a21-compare { from { opacity:.15; scale:.84 } to { opacity:1; scale:1 } }
