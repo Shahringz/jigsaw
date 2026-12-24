@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" viewBox="0 0 640 270">
+<rect width="640" height="270" rx="20" fill="#F1EFE8"/>
+<path d="M204 90v90" stroke="#A29F96" stroke-width="2" stroke-dasharray="4 8"/>
+<rect x="25" y="22" width="160" height="56" rx="10" fill="#F5BD13"/>
+<path d="M105 78V199" stroke="#22221F" stroke-width="3" fill="none" stroke-dasharray="7 7"/>
+<path d="M98 191l7 9 7-9" fill="none" stroke="#22221F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="25" y="201" width="160" height="46" rx="10" fill="#F1EFE8" stroke="#22221F" stroke-width="3"/>
+<rect x="224" y="22" width="181" height="56" rx="10" fill="#22221F"/>
+<rect x="420" y="22" width="195" height="56" rx="10" fill="#22221F"/>
+<rect x="322" y="113" width="195" height="54" rx="10" fill="#22221F"/>
+<path d="M314 78v17h203v-17m-203 17h-74v129h10m168-57v34" fill="none" stroke="#AE373A" stroke-width="4"/>
+<path d="m410 191 8 10 8-10" fill="none" stroke="#AE373A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="201" width="336" height="46" rx="10" fill="#AE373A"/>
+<g text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-weight="700" font-size="21" direction="rtl">
+<text x="105" y="57" fill="#22221F">نص Instant</text>
+<text x="105" y="231" fill="#22221F" font-size="18">خارج الحصة</text>
+<text x="314.5" y="57" fill="#F1EFE8" font-size="18">استدلال متقدم</text>
+<text x="517.5" y="57" fill="#F1EFE8">الصور والصوت</text>
+<text x="419.5" y="147" fill="#F1EFE8" direction="ltr">Codex</text>
+<text x="418" y="231" fill="#fff">الحصة المشتركة</text>
+</g></svg>

@@ -4,6 +4,9 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'chat-work-shared-usage': ['.jsn-cw24-trace','.jsn-cw24-code','.jsn-cw24-level','.jsn-cw24-needle'],
+ 'ai-editable-animated-worlds': ['.jsn-world-light','.jsn-world-camera','.jsn-world-render','.jsn-world-check'],
+
  'instagram-old-dm-try-again-later': ['.jsn-d21-inbox','.jsn-d21-warning'],
  'astra-high-or-max-bug-fix': ['.jsn-a21-replay','.jsn-a21-check'],
  'journal-roundup-2026-12-20': ['.jsn-mid20-route','.jsn-mid20-receipt'],
