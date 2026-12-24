@@ -450,3 +450,12 @@
 @keyframes jsn-world-camera-move { from { translate:-18px -8px } to { translate:0 0 } }
 @keyframes jsn-world-render-arrive { from { translate:0 8px;opacity:.16 } to { translate:0 0;opacity:1 } }
 @keyframes jsn-world-check-land { 0% { opacity:0;scale:.76 } 75% { opacity:1;scale:1.04 } 100% { opacity:1;scale:1 } }
+
+/* Three choices travel into an actual catalogue outfit, then confirmation. */
+.jsn-mid24-choices { --jsn-animation: jsn-mid24-pop .52s .08s both; transform-box:fill-box; transform-origin:center }
+.jsn-mid24-trace { --jsn-animation: jsn-mid24-flow .64s .42s both }
+.jsn-mid24-outfit { --jsn-animation: jsn-mid24-arrive .45s .91s both }
+.jsn-mid24-check { --jsn-animation: jsn-mid24-pop .36s 1.24s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-mid24-pop { 0% { opacity:0; scale:.76 } 75% { opacity:1; scale:1.04 } 100% { opacity:1;scale:1 } }
+@keyframes jsn-mid24-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-mid24-arrive { from { opacity:.15;translate:0 10px } to { opacity:1;translate:0 0 } }

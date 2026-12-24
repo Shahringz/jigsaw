@@ -4,6 +4,7 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'journal-roundup-2026-12-24': ['.jsn-mid24-choices','.jsn-mid24-trace','.jsn-mid24-outfit','.jsn-mid24-check'],
  'chat-work-shared-usage': ['.jsn-cw24-trace','.jsn-cw24-code','.jsn-cw24-level','.jsn-cw24-needle'],
  'ai-editable-animated-worlds': ['.jsn-world-light','.jsn-world-camera','.jsn-world-render','.jsn-world-check'],
 
