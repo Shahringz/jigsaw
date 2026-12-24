@@ -431,3 +431,22 @@
 @keyframes jsn-mid21-set { from { rotate:-48deg } to { rotate:0deg } }
 @keyframes jsn-mid21-sweep { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
 @keyframes jsn-mid21-confirm { 0% { opacity:0;scale:.76 } 76% { opacity:1;scale:1.04 } 100% { opacity:1;scale:1 } }
+
+/* Advanced chat and code both draw from the same allowance. */
+.jsn-cw24-trace { --jsn-animation: jsn-cw24-flow .62s .08s both }
+.jsn-cw24-code { --jsn-animation: jsn-cw24-flow .62s .34s both }
+.jsn-cw24-level { --jsn-animation: jsn-cw24-drain .65s .72s both; transform-box:fill-box; transform-origin:center bottom }
+.jsn-cw24-needle { --jsn-animation: jsn-cw24-meter .65s .72s both; transform-origin:77px 68px }
+@keyframes jsn-cw24-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-cw24-drain { from { scale:1 1.48 } to { scale:1 1 } }
+@keyframes jsn-cw24-meter { from { rotate:84deg } to { rotate:0deg } }
+
+/* An approved product stays put while the set's light and camera shift; the second render settles. */
+.jsn-world-light { --jsn-animation: jsn-world-light-move .62s .09s both; transform-box:view-box; transform-origin:124px 96px }
+.jsn-world-camera { --jsn-animation: jsn-world-camera-move .65s .22s both }
+.jsn-world-render { --jsn-animation: jsn-world-render-arrive .42s .84s both }
+.jsn-world-check { --jsn-animation: jsn-world-check-land .35s 1.16s both; transform-box:fill-box; transform-origin:center }
+@keyframes jsn-world-light-move { from { rotate:-13deg;opacity:.72 } to { rotate:0deg;opacity:1 } }
+@keyframes jsn-world-camera-move { from { translate:-18px -8px } to { translate:0 0 } }
+@keyframes jsn-world-render-arrive { from { translate:0 8px;opacity:.16 } to { translate:0 0;opacity:1 } }
+@keyframes jsn-world-check-land { 0% { opacity:0;scale:.76 } 75% { opacity:1;scale:1.04 } 100% { opacity:1;scale:1 } }

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" focusable="false">
+  <rect width="640" height="400" fill="#F1EFE8"/>
+  <path d="M0 335h640v65H0z" fill="#22221F"/>
+  <g stroke="#22221F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- fixed scene platform: an axonometric miniature set -->
+    <path d="m67 224 220-121 231 111-220 121z" fill="#F1EFE8"/>
+    <path d="m67 224 231 111v22L67 246z" fill="#A29F96"/>
+    <path d="m298 335 220-121v23L298 357z" fill="#22221F"/>
+    <g fill="none" stroke="#A29F96" stroke-width="2">
+      <path d="m109 201 231 111m-189-134 231 111M193 155l231 111M235 132l231 111M113 246l220-121M159 268l220-121M205 290l220-121M251 312l220-121"/>
+    </g>
+    <!-- spot light swings towards the product, anchored to a real stand -->
+    <path d="M117 195V89m-22 115 22-12 25 12" fill="none"/>
+    <g class="jsn-world-light">
+      <path d="m124 96 14-50 37 15-3 44z" fill="#22221F"/>
+      <ellipse cx="149" cy="99" rx="26" ry="12" transform="rotate(15 149 99)" fill="#F5BD13"/>
+      <path d="M124 99 180 104 371 253 231 262z" fill="#F5BD13" opacity=".27" stroke="none"/>
+    </g>
+    <!-- central product remains fixed -->
+    <ellipse cx="293" cy="243" rx="103" ry="33" fill="#22221F" opacity=".16" stroke="none"/>
+    <g>
+      <path d="m208 202 8-53q6-19 29-19l47 2 9 44q17 22 46 27l28 6q14 4 14 20v13q-4 14-23 14H216q-25-3-25-18v-14q0-12 17-22z" fill="#AE373A"/>
+      <path d="M217 146q42 20 80 7l4 24q-30 4-48 18l-45 8z" fill="#F5BD13"/>
+      <path d="M192 236q35 9 75 4l122-11v13q-5 14-23 14H216q-25-3-25-18z" fill="#F1EFE8"/>
+      <path d="M242 154l-5 24m21-20-6 25m22-27-6 25" stroke="#22221F" stroke-width="3"/>
+      <path d="m220 253 20 0m14 0h16m14 0h16m14 0h20" stroke="#22221F" stroke-width="2"/>
+    </g>
+    <!-- camera moves along an orbital track -->
+    <path d="M99 264q72 48 137 52" stroke="#AE373A" stroke-dasharray="6 8" fill="none" stroke-width="3"/>
+    <g class="jsn-world-camera">
+      <path d="m138 270-14 40m14-40 15 33m-15-33 23-8" fill="none"/>
+      <path d="m113 237 42-16 32 19-40 19z" fill="#F5BD13"/>
+      <path d="m113 237 34 22v25l-34-21z" fill="#A29F96"/>
+      <path d="m147 259 40-19v25l-40 19z" fill="#22221F"/>
+      <path d="m164 251 27-9v19l-27 12z" fill="#F1EFE8"/>
+      <ellipse cx="191" cy="252" rx="12" ry="13" fill="#22221F"/>
+      <ellipse cx="193" cy="252" rx="5" ry="7" fill="#F5BD13" stroke="none"/>
+    </g>
+    <!-- fresh render confirmation, not a software mockup -->
+    <g class="jsn-world-render">
+      <rect x="406" y="52" width="176" height="126" rx="10" fill="#22221F"/>
+      <rect x="418" y="64" width="152" height="102" rx="5" fill="#F5BD13" stroke="none"/>
+      <path d="M418 133h152v33H418z" fill="#A29F96" stroke="none"/>
+      <g transform="translate(346 8) scale(.5)" stroke-width="4">
+        <path d="m208 202 8-53q6-19 29-19l47 2 9 44q17 22 46 27l28 6q14 4 14 20v13q-4 14-23 14H216q-25-3-25-18v-14q0-12 17-22z" fill="#AE373A"/>
+        <path d="M217 146q42 20 80 7l4 24q-30 4-48 18l-45 8z" fill="#F5BD13"/>
+        <path d="M192 236q35 9 75 4l122-11v13q-5 14-23 14H216q-25-3-25-18z" fill="#F1EFE8"/>
+        <path d="M242 154l-5 24m21-20-6 25m22-27-6 25" stroke="#22221F" stroke-width="3"/>
+        <path d="m220 253 20 0m14 0h16m14 0h16m14 0h20" stroke="#22221F" stroke-width="2"/>
+      </g>
+    </g>
+    <g class="jsn-world-check">
+      <circle cx="566" cy="171" r="20" fill="#F1EFE8"/>
+      <path d="m557 171 6 6 12-15" fill="none" stroke="#22221F"/>
+    </g>
+  </g>
+  <path d="M67 377h92m322 0h92" stroke="#F5BD13" stroke-width="4" stroke-linecap="round"/>
+</svg>
