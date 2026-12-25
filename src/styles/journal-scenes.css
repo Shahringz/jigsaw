@@ -459,3 +459,12 @@
 @keyframes jsn-mid24-pop { 0% { opacity:0; scale:.76 } 75% { opacity:1; scale:1.04 } 100% { opacity:1;scale:1 } }
 @keyframes jsn-mid24-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
 @keyframes jsn-mid24-arrive { from { opacity:.15;translate:0 10px } to { opacity:1;translate:0 0 } }
+
+/* A shared television viewing becomes a measurement, not an assumption of sales. */
+.jsn-mid25-screen { --jsn-animation: jsn-mid25-glow .52s .08s both }
+.jsn-mid25-viewers { --jsn-animation: jsn-mid25-arrive .55s .32s both }
+.jsn-mid25-route { --jsn-animation: jsn-mid25-flow .5s .77s both }
+.jsn-mid25-chart { --jsn-animation: jsn-mid25-arrive .5s 1.17s both }
+@keyframes jsn-mid25-glow { from { opacity:.15 } to { opacity:1 } }
+@keyframes jsn-mid25-arrive { from { opacity:.15;translate:0 12px } to { opacity:1;translate:0 0 } }
+@keyframes jsn-mid25-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
