@@ -468,3 +468,13 @@
 @keyframes jsn-mid25-glow { from { opacity:.15 } to { opacity:1 } }
 @keyframes jsn-mid25-arrive { from { opacity:.15;translate:0 12px } to { opacity:1;translate:0 0 } }
 @keyframes jsn-mid25-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+
+/* An agent sends a draft; a physical barrier holds it for a human decision. */
+.jsn-mid27-sheet { --jsn-animation:jsn-mid27-travel .64s .08s both }
+.jsn-mid27-path { --jsn-animation:jsn-mid27-flow .64s .08s both }
+.jsn-mid27-bar { --jsn-animation:jsn-mid27-stop .48s .65s both;transform-box:view-box;transform-origin:367px 156px }
+.jsn-mid27-approval { --jsn-animation:jsn-mid27-review .5s 1.16s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-mid27-travel { from { translate:-20px 0;opacity:.5 } to { translate:0 0;opacity:1 } }
+@keyframes jsn-mid27-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-mid27-stop { from { rotate:-48deg } to { rotate:0deg } }
+@keyframes jsn-mid27-review { from { opacity:.15;scale:.86 } to { opacity:1;scale:1 } }
