@@ -1,2 +1,2 @@
-a502fb6b46137e5e1da63cf9062eb07a57e05d6a
-2026-12-27 UTC: independent midday Journal, agent decision boundaries FA/EN/AR
+ae12a37dcdbb29a23e6835f706ed69e03fa83452
+2026-12-28 UTC: independent midday Journal, scroll-based product stories FA/EN/AR
