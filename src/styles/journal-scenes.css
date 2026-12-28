@@ -478,3 +478,13 @@
 @keyframes jsn-mid27-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
 @keyframes jsn-mid27-stop { from { rotate:-48deg } to { rotate:0deg } }
 @keyframes jsn-mid27-review { from { opacity:.15;scale:.86 } to { opacity:1;scale:1 } }
+
+/* Natural scrolling reveals the product's completed outfit, without moving the frame. */
+.jsn-mid28-page { --jsn-animation:jsn-mid28-reveal .72s .08s both }
+.jsn-mid28-scroll { --jsn-animation:jsn-mid28-thumb .72s .08s both }
+.jsn-mid28-trace { --jsn-animation:jsn-mid28-flow .52s .63s both }
+.jsn-mid28-outfit { --jsn-animation:jsn-mid28-arrive .54s 1.03s both }
+@keyframes jsn-mid28-reveal { from { translate:0 12px } to { translate:0 0 } }
+@keyframes jsn-mid28-thumb { from { translate:0 -17px } to { translate:0 0 } }
+@keyframes jsn-mid28-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-mid28-arrive { from { opacity:.18;translate:0 9px } to { opacity:1;translate:0 0 } }
