@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" aria-hidden="true">
+<defs><clipPath id="mid28-viewport"><rect x="70" y="46" width="211" height="268" rx="19"/></clipPath></defs>
+<rect width="640" height="360" rx="26" fill="#22221F"/>
+<path d="M37 319H603" stroke="#A29F96" stroke-width="2"/>
+<rect x="57" y="32" width="237" height="296" rx="29" fill="#A29F96"/>
+<rect x="70" y="46" width="211" height="268" rx="19" fill="#F1EFE8"/>
+<g clip-path="url(#mid28-viewport)" class="jsn-mid28-page">
+<path d="M89 66h105m-105 13h147M89 267h153m-153 14h113m-113 14h143" stroke="#A29F96" stroke-width="5" stroke-linecap="round"/>
+<rect x="88" y="99" width="175" height="149" rx="12" fill="#F5BD13"/>
+<path d="M176 111v7l-43 20m43-20 43 20" fill="none" stroke="#22221F" stroke-width="4" stroke-linecap="round"/>
+<path d="m151 132-28 15-15 58 26 7 11-27v45h60v-45l11 27 26-7-15-58-27-15-25 21z" fill="#AE373A" stroke="#22221F" stroke-width="3" stroke-linejoin="round"/>
+<path d="m151 134 24 20-10 26m35-46-25 20 10 26m-10-25v75" fill="none" stroke="#F1EFE8" stroke-width="4" stroke-linecap="round"/>
+<path d="M187 185h7m-7 15h7" stroke="#22221F" stroke-width="4" stroke-linecap="round"/>
+</g>
+<rect x="270" y="101" width="5" height="86" rx="2.5" fill="#AE373A" class="jsn-mid28-scroll"/>
+<path class="jsn-mid28-trace" d="M310 183h47q18 0 18-22v-33q0-16 20-16h20" stroke="#F5BD13" stroke-width="7" stroke-linecap="round" fill="none" pathLength="100"/>
+<path d="m402 101 14 11-14 11" fill="none" stroke="#F5BD13" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="jsn-mid28-outfit">
+<rect x="425" y="48" width="165" height="266" rx="17" fill="#F1EFE8"/>
+<rect x="437" y="61" width="141" height="241" rx="13" fill="#F5BD13"/>
+<path d="M507 87v7l-40 19m40-19 40 19" fill="none" stroke="#F1EFE8" stroke-width="4" stroke-linecap="round"/>
+<path d="m484 110-26 13-13 57 21 5 12-29v36h59v-36l12 29 21-5-13-57-26-13-24 19z" fill="#AE373A" stroke="#22221F" stroke-width="3" stroke-linejoin="round"/>
+<path d="m484 111 23 18-8 20m32-38-24 18 10 20m-10-20v63" stroke="#22221F" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M482 194h51l-2 64h-19l-5-45-5 45h-19z" fill="#22221F" stroke="#A29F96" stroke-width="2"/>
+<path d="m482 263-9 10v8h28v-18m13 0v18h28v-8l-11-10" fill="#A29F96" stroke="#22221F" stroke-width="2.5" stroke-linejoin="round"/>
+</g>
+</svg>
