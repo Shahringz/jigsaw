@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" rx="26" fill="#22221F"/>
+<path d="M37 319H603" stroke="#A29F96" stroke-width="2"/>
+<g class="jsn-mid29-photo">
+<rect x="55" y="46" width="290" height="262" rx="18" fill="#F1EFE8"/>
+<rect x="69" y="60" width="262" height="209" rx="10" fill="#F5BD13"/>
+<path d="M200 84v12l-58 34m58-34 58 34" stroke="#22221F" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="m166 121-42 19-25 64 36 13 16-37v69h98v-69l16 37 36-13-25-64-42-19-34 31z" fill="#AE373A" stroke="#22221F" stroke-width="5" stroke-linejoin="round"/>
+<path d="m166 123 34 29-15 33m49-62-34 29 15 33m-15-33v97" stroke="#F1EFE8" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M212 191h9m-9 24h9" stroke="#22221F" stroke-width="5" stroke-linecap="round"/>
+<path d="M78 287h68m10 0h44" stroke="#A29F96" stroke-width="5" stroke-linecap="round"/>
+</g>
+<rect x="386" y="46" width="198" height="113" rx="18" fill="#F1EFE8"/>
+<path d="m412 77 9 20 20 9-20 9-9 20-9-20-20-9 20-9z" fill="#AE373A" transform="translate(24 -6) scale(.93)"/>
+<rect x="454" y="81" width="102" height="48" rx="24" fill="#A29F96"/>
+<circle class="jsn-mid29-switch" cx="478" cy="105" r="18" fill="#22221F"/>
+<path class="jsn-mid29-line" d="M485 167v30" pathLength="100" stroke="#F5BD13" stroke-width="7" stroke-linecap="round"/>
+<g class="jsn-mid29-shield">
+<path d="M485 200q42 20 72 22v31q0 44-72 72-72-28-72-72v-31q30-2 72-22" fill="#F5BD13" stroke="#F1EFE8" stroke-width="5" stroke-linejoin="round"/>
+<path d="m449 258 26 26 46-49" fill="none" stroke="#22221F" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M345 251h54" stroke="#F1EFE8" stroke-width="3" stroke-dasharray="5 7"/>
+</svg>

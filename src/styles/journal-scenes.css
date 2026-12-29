@@ -488,3 +488,13 @@
 @keyframes jsn-mid28-thumb { from { translate:0 -17px } to { translate:0 0 } }
 @keyframes jsn-mid28-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
 @keyframes jsn-mid28-arrive { from { opacity:.18;translate:0 9px } to { opacity:1;translate:0 0 } }
+
+/* The actual garment remains intact while a generative tool is disabled and the review arrives. */
+.jsn-mid29-photo { --jsn-animation:jsn-mid29-arrive .52s .08s both }
+.jsn-mid29-switch { --jsn-animation:jsn-mid29-toggle .55s .45s both }
+.jsn-mid29-line { --jsn-animation:jsn-mid29-flow .4s .94s both }
+.jsn-mid29-shield { --jsn-animation:jsn-mid29-confirm .46s 1.23s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-mid29-arrive { from { translate:-12px 0;opacity:.5 } to { translate:0 0;opacity:1 } }
+@keyframes jsn-mid29-toggle { from { translate:54px 0;fill:#AE373A } to { translate:0 0;fill:#22221F } }
+@keyframes jsn-mid29-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-mid29-confirm { from { opacity:.15;scale:.85 } to { opacity:1;scale:1 } }
