@@ -498,3 +498,23 @@
 @keyframes jsn-mid29-toggle { from { translate:54px 0;fill:#AE373A } to { translate:0 0;fill:#22221F } }
 @keyframes jsn-mid29-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
 @keyframes jsn-mid29-confirm { from { opacity:.15;scale:.85 } to { opacity:1;scale:1 } }
+
+/* The clue appears first; the product reveal completes the mystery. */
+.jsn-milk-glass { --jsn-animation:jsn-milk-appear .5s .08s both }
+.jsn-milk-question { --jsn-animation:jsn-milk-pop .4s .5s both;transform-box:fill-box;transform-origin:center }
+.jsn-milk-trace { --jsn-animation:jsn-milk-flow .48s .84s both }
+.jsn-milk-reveal { --jsn-animation:jsn-milk-arrive .55s 1.15s both }
+@keyframes jsn-milk-appear { from { opacity:.2;translate:0 10px } to { opacity:1;translate:0 0 } }
+@keyframes jsn-milk-pop { from { opacity:0;scale:.76 } to { opacity:1;scale:1 } }
+@keyframes jsn-milk-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-milk-arrive { from { opacity:0;translate:16px 0 } to { opacity:1;translate:0 0 } }
+
+/* Inspect an actual result section before assigning two different claim states. */
+.jsn-med-paper { --jsn-animation:jsn-med-paper-in .48s .08s both }
+.jsn-med-lens { --jsn-animation:jsn-med-inspect .65s .36s both }
+.jsn-med-trace { --jsn-animation:jsn-med-flow .42s .91s both }
+.jsn-med-verdict { --jsn-animation:jsn-med-reveal .48s 1.22s both }
+@keyframes jsn-med-paper-in { from { opacity:.35;translate:-9px 0 } to { opacity:1;translate:0 0 } }
+@keyframes jsn-med-inspect { from { translate:-32px -45px } to { translate:0 0 } }
+@keyframes jsn-med-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:6 7;stroke-dashoffset:0 } }
+@keyframes jsn-med-reveal { from { opacity:.1;translate:12px 0 } to { opacity:1;translate:0 0 } }
