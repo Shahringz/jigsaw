@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" rx="26" fill="#F1EFE8"/>
+<path d="M32 321H608" stroke="#A29F96" stroke-width="2"/>
+<rect x="58" y="53" width="208" height="254" rx="17" fill="#22221F" transform="rotate(-5 162 180)"/>
+<g class="jsn-med-paper">
+<rect x="87" y="39" width="205" height="260" rx="14" fill="#fff" stroke="#22221F" stroke-width="5"/>
+<path d="M108 68h41v41h-41z" fill="#AE373A"/><path d="M128 76v25m-13-13h26" stroke="#F1EFE8" stroke-width="6" stroke-linecap="round"/>
+<path d="M162 78h106m-106 18h77M110 132h158m-158 22h126m-126 22h145M110 205h158m-158 24h113m-113 24h146" stroke="#A29F96" stroke-width="6" stroke-linecap="round"/>
+<rect x="104" y="164" width="167" height="24" rx="6" fill="#F5BD13" opacity=".5"/>
+</g>
+<g class="jsn-med-lens">
+<circle cx="237" cy="177" r="67" fill="#F5BD13" fill-opacity=".26" stroke="#22221F" stroke-width="12"/>
+<path d="m283 225 49 49" stroke="#22221F" stroke-width="22" stroke-linecap="round"/>
+<path d="m292 234 38 38" stroke="#AE373A" stroke-width="12" stroke-linecap="round"/>
+<path d="M202 177h70" stroke="#22221F" stroke-width="7" stroke-linecap="round"/>
+</g>
+<path class="jsn-med-trace" d="M310 115h45v-20h22M355 115v112h22" pathLength="100" stroke="#22221F" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="6 7"/>
+<g class="jsn-med-verdict">
+<rect x="388" y="42" width="205" height="115" rx="16" fill="#AE373A"/>
+<path d="M414 68h114m-114 21h83m-83 22h103" stroke="#F1EFE8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="554" cy="111" r="23" fill="#F1EFE8"/><path d="m545 102 18 18m0-18-18 18" stroke="#AE373A" stroke-width="6" stroke-linecap="round"/>
+<rect x="388" y="181" width="205" height="116" rx="16" fill="#F5BD13" stroke="#22221F" stroke-width="4"/>
+<path d="M414 207h125m-125 21h92m-92 22h72" stroke="#22221F" stroke-width="6" stroke-linecap="round"/>
+<circle cx="554" cy="252" r="23" fill="#22221F"/><path d="M546 239h16m-16 26h16m-14-25q0 7 6 12 6 5 6 12m0-24q0 7-6 12-6 5-6 12" stroke="#F1EFE8" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+</svg>

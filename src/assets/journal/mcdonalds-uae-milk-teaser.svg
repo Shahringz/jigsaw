@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" rx="26" fill="#22221F"/>
+<path d="M37 316H603" stroke="#A29F96" stroke-width="2"/>
+<rect x="37" y="46" width="247" height="226" rx="17" fill="#F1EFE8" stroke="#A29F96" stroke-width="3"/>
+<path d="M130 272v44m62-44v44" stroke="#A29F96" stroke-width="9"/>
+<rect x="54" y="63" width="213" height="192" rx="12" fill="#AE373A"/>
+<g class="jsn-milk-glass">
+<path d="M112 100h96l-12 123h-72z" fill="#F1EFE8" stroke="#22221F" stroke-width="5" stroke-linejoin="round"/>
+<path d="M119 137q43 12 82 0l-8 80h-65z" fill="#fff"/>
+<ellipse cx="160" cy="100" rx="48" ry="11" fill="#F1EFE8" stroke="#22221F" stroke-width="4"/>
+<path d="M123 143l6 59" stroke="#A29F96" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g class="jsn-milk-question" fill="none" stroke="#F5BD13" stroke-width="8" stroke-linecap="round">
+<path d="M249 65c-3-19-27-20-32-3m32 3c0 12-17 12-17 24"/><circle cx="232" cy="101" r="3" fill="#F5BD13"/>
+</g>
+<path class="jsn-milk-trace" d="M303 161h64l-16-16m16 16-16 16" pathLength="100" stroke="#F5BD13" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g class="jsn-milk-reveal">
+<ellipse cx="492" cy="276" rx="111" ry="25" fill="#A29F96" opacity=".35"/>
+<path d="M392 160h202l-23 119H415z" fill="#F5BD13" stroke="#22221F" stroke-width="5" stroke-linejoin="round"/>
+<path d="M392 160l29-48h153l20 48z" fill="#AE373A" stroke="#F1EFE8" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#F5BD13" stroke="#22221F" stroke-width="4" stroke-linejoin="round">
+<path d="M416 149q-7-10-4-20l8-10 5-13 15-7 11 4 13-2 11 14-1 14 9 10-7 14-16 7-14-2-12 3z"/>
+<path d="M478 145l-5-14 3-13 12-6 10-13 15 2 9 8 12 4 8 17-5 15-10 4-10 10-19-2z"/>
+<path d="M537 149l-5-13 4-14 12-6 11-2 11 4 12-2 10 13-2 13 3 10-14 14-16-2-11 3z"/>
+</g>
+<g stroke="#AE373A" stroke-width="4" stroke-linecap="round" fill="none"><path d="m428 120 3-2m10-3 5 3m9 10 3-2m-31 16 6-3m18 9 6-4m39-27 6-3m9 5 6 3m-31 16 5 2m13-3 5-3m13 6 3-2m30-13 6 3m9-3 5 2m-24 14 4 2m14 5 5-3m8 7 3-3"/></g>
+<path d="M443 205h101m-83 22h66" stroke="#22221F" stroke-width="6" stroke-linecap="round"/>
+<path d="M500 89q14-5 19-25 3-12 14-9 12 5 6 19-14 27-43 28 8-4 4-13z" fill="#AE373A"/>
+<path d="M533 56q-1-8 7-10" stroke="#F5BD13" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>
