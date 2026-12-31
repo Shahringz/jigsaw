@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" rx="26" fill="#22221F"/>
+<path d="M37 316H603" stroke="#A29F96" stroke-width="2"/>
+<rect x="36" y="46" width="360" height="224" rx="17" fill="#F1EFE8" stroke="#A29F96" stroke-width="3"/>
+<path d="M122 270v46m185-46v46" stroke="#A29F96" stroke-width="9"/>
+<clipPath id="local-window"><rect x="55" y="65" width="322" height="186" rx="10"/></clipPath>
+<g clip-path="url(#local-window)">
+<rect x="55" y="65" width="322" height="186" fill="#D6C8A6"/>
+<g class="jsn-host-sun"><circle cx="314" cy="112" r="44" fill="#F5BD13"/></g>
+<path d="M55 204q43-43 97-10t98-4 127-9v70H55z" fill="#AE373A"/>
+<path d="M55 227q61-42 119-13t90-7 113-11v55H55z" fill="#22221F"/>
+<g fill="#F1EFE8" stroke="#22221F" stroke-width="4" stroke-linejoin="round"><path d="M276 188v-43l38-25 38 25v43z"/><path d="M302 188v-31h22v31" fill="#AE373A"/></g>
+<g class="jsn-host-person">
+<path d="M77 256v-33q0-50 69-54 70 4 70 54v33" fill="#F5BD13" stroke="#22221F" stroke-width="5"/>
+<path d="M111 179 146 209 180 179" fill="#F1EFE8" stroke="#22221F" stroke-width="5"/>
+<circle cx="146" cy="141" r="37" fill="#D6A173" stroke="#22221F" stroke-width="5"/>
+<path d="M109 138q-2-42 37-45 38 3 39 38-20-19-40-18-14 3-36 25z" fill="#22221F"/>
+<path d="M129 144h2m29 0h2m-26 17q10 8 20 0" fill="none" stroke="#22221F" stroke-width="4" stroke-linecap="round"/>
+</g></g>
+<path class="jsn-host-route" pathLength="100" d="M400 173h36l-9-9m9 9-9 9" fill="none" stroke="#F5BD13" stroke-width="6" stroke-linecap="round"/>
+<g class="jsn-host-invite"><rect x="440" y="68" width="150" height="210" rx="20" fill="#F1EFE8" stroke="#A29F96" stroke-width="4"/><rect x="454" y="86" width="122" height="102" rx="10" fill="#AE373A"/><path d="M470 175v-43l44-31 45 31v43z" stroke="#F1EFE8" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M503 175v-27h22v27" fill="#F5BD13"/><path d="M466 208h95m-95 16h67" stroke="#22221F" stroke-width="5" stroke-linecap="round"/><rect x="466" y="238" width="94" height="23" rx="11" fill="#F5BD13"/><path d="m502 250 9 5 13-12" fill="none" stroke="#22221F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

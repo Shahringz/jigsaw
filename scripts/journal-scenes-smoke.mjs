@@ -4,6 +4,8 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ "jabama-local-hosts-campaign": [".jsn-host-sun",".jsn-host-person",".jsn-host-route",".jsn-host-invite"],
+ "anthropic-ai-self-improvement-pause": [".jsn-pause-model",".jsn-pause-safe",".jsn-pause-route",".jsn-pause-gate"],
  'mcdonalds-uae-milk-teaser': ['.jsn-milk-glass','.jsn-milk-question','.jsn-milk-trace','.jsn-milk-reveal'],
  'verify-ai-medical-claims': ['.jsn-med-paper','.jsn-med-lens','.jsn-med-trace','.jsn-med-verdict'],
  'journal-roundup-2026-12-25': ['.jsn-mid25-screen','.jsn-mid25-viewers','.jsn-mid25-route','.jsn-mid25-chart'],
