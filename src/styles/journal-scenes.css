@@ -528,3 +528,22 @@
 @keyframes jsn-mid30-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
 @keyframes jsn-mid30-arrive { from { opacity:.27;translate:14px 0 } to { opacity:1;translate:0 0 } }
 @keyframes jsn-mid30-check { from { opacity:0;scale:1.28;translate:0 -16px } to { opacity:1;scale:1;translate:0 0 } }
+
+/* A landscape is revealed by the host, then connects to a usable booking route. */
+.jsn-host-sun { --jsn-animation:jsn-host-rise .65s .08s both }
+.jsn-host-person { --jsn-animation:jsn-host-enter .65s .28s both }
+.jsn-host-route { --jsn-animation:jsn-host-trace .56s .78s both }
+.jsn-host-invite { --jsn-animation:jsn-host-open .55s 1.14s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-host-rise { from { translate:0 36px;opacity:.35 } to { translate:0 0;opacity:1 } }
+@keyframes jsn-host-enter { from { translate:-25px 12px;opacity:.2 } to { translate:0 0;opacity:1 } }
+@keyframes jsn-host-trace { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-host-open { from { scale:.9;opacity:.15 } to { scale:1;opacity:1 } }
+
+/* The safety branch stays open as the second research branch meets a pause. */
+.jsn-pause-model { --jsn-animation:jsn-pause-awake .52s .08s both;transform-box:fill-box;transform-origin:center }
+.jsn-pause-safe { --jsn-animation:jsn-pause-flow .6s .45s both }
+.jsn-pause-route { --jsn-animation:jsn-pause-flow .62s .62s both }
+.jsn-pause-gate { --jsn-animation:jsn-pause-stop .48s 1.24s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-pause-awake { from { opacity:.3;scale:.85 } to { opacity:1;scale:1 } }
+@keyframes jsn-pause-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-pause-stop { from { translate:0 -16px;opacity:0 } to { translate:0 0;opacity:1 } }

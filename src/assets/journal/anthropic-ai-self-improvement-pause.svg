@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" rx="26" fill="#22221F"/>
+<rect x="33" y="36" width="574" height="288" rx="22" fill="#F1EFE8" stroke="#A29F96" stroke-width="3"/>
+<!-- diverging routes, not a quantitative chart -->
+<g class="jsn-pause-model"><rect x="54" y="127" width="117" height="110" rx="18" fill="#22221F"/><rect x="83" y="153" width="59" height="58" rx="7" stroke="#F5BD13" stroke-width="4" fill="none"/><g stroke="#F5BD13" stroke-width="4" stroke-linecap="round"><path d="M94 145v-8m19 8v-8m19 8v-8M94 219v8m19-8v8m19-8v8M75 165h-10m10 17h-10m10 17h-10M150 165h10m-10 17h10m-10 17h10"/></g><path d="m98 181 10-13 13 13-13 14z" fill="#F5BD13"/></g>
+<path d="M171 182h46q16 0 16-16V98q0-16 16-16h90" fill="none" stroke="#A29F96" stroke-width="5"/>
+<path class="jsn-pause-safe" d="M171 182h46q16 0 16-16V98q0-16 16-16h90" pathLength="100" fill="none" stroke="#22221F" stroke-width="6" stroke-linecap="round"/>
+<g fill="#F5BD13" stroke="#22221F" stroke-width="4"><path d="M384 50 418 65v27q0 26-34 40-34-14-34-40V65z"/><path d="m369 91 11 11 21-26" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M418 91h130" stroke="#22221F" stroke-width="4" stroke-linecap="round"/><path d="m537 81 13 10-13 10" fill="none" stroke="#22221F" stroke-width="4" stroke-linejoin="round"/>
+<path class="jsn-pause-route" d="M171 182h46q16 0 16 16v57q0 16 16 16h110" pathLength="100" stroke="#AE373A" stroke-width="6" fill="none" stroke-linecap="round"/>
+<g class="jsn-pause-gate"><circle cx="384" cy="271" r="29" fill="#AE373A"/><path d="M375 258v26m18-26v26" stroke="#F1EFE8" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M415 271h118" stroke="#A29F96" stroke-width="4" stroke-dasharray="6 7"/>
+<rect x="480" y="194" width="94" height="52" rx="10" fill="#F5BD13"/><text x="527" y="228" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#22221F" text-anchor="middle">14 d</text>
+<g fill="none" stroke="#A29F96" stroke-width="3"><rect x="540" y="254" width="31" height="31" rx="6"/><path d="M547 262h17m-17 8h17m-17 8h10"/></g>
+</svg>
