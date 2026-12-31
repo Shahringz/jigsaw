@@ -547,3 +547,13 @@
 @keyframes jsn-pause-awake { from { opacity:.3;scale:.85 } to { opacity:1;scale:1 } }
 @keyframes jsn-pause-flow { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
 @keyframes jsn-pause-stop { from { translate:0 -16px;opacity:0 } to { translate:0 0;opacity:1 } }
+
+/* A scheduled screen lights up, a passer-by looks, and a distinct route to the store appears. */
+.jsn-mid31-screen { --jsn-animation:jsn-mid31-display .5s .08s both }
+.jsn-mid31-walker { --jsn-animation:jsn-mid31-walk .65s .22s both }
+.jsn-mid31-sight { --jsn-animation:jsn-mid31-sight .5s .85s both }
+.jsn-mid31-path { --jsn-animation:jsn-mid31-path .55s 1.15s both }
+@keyframes jsn-mid31-display { from { opacity:.15 } to { opacity:1 } }
+@keyframes jsn-mid31-walk { from { translate:35px 0;opacity:.3 } to { translate:0 0;opacity:1 } }
+@keyframes jsn-mid31-sight { from { stroke-dasharray:100;stroke-dashoffset:100;opacity:0 } to { stroke-dasharray:6 6;stroke-dashoffset:0;opacity:1 } }
+@keyframes jsn-mid31-path { from { opacity:0;translate:-8px 0 } to { opacity:1;translate:0 0 } }
