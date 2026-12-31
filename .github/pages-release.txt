@@ -1,2 +1,2 @@
-d56425a1a31620af7fbb12a4ebc25a8488d46ffe
-2026-12-31 UTC: explicit selection 1 and 8, Jabama and Anthropic FA/EN/AR
+be77fe6c960d9d6839aa103ee5464e34e7b69dc0
+2026-12-31 UTC: independent midday DOOH measurement FA/EN/AR
