@@ -1,2 +1,2 @@
-be77fe6c960d9d6839aa103ee5464e34e7b69dc0
-2026-12-31 UTC: independent midday DOOH measurement FA/EN/AR
+003644d4714fc60b74692fd9b20075309867c228
+2027-01-01 UTC: independent midday customer-reply source verification FA/EN/AR
