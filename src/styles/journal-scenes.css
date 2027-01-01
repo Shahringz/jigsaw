@@ -557,3 +557,13 @@
 @keyframes jsn-mid31-walk { from { translate:35px 0;opacity:.3 } to { translate:0 0;opacity:1 } }
 @keyframes jsn-mid31-sight { from { stroke-dasharray:100;stroke-dashoffset:100;opacity:0 } to { stroke-dasharray:6 6;stroke-dashoffset:0;opacity:1 } }
 @keyframes jsn-mid31-path { from { opacity:0;translate:-8px 0 } to { opacity:1;translate:0 0 } }
+
+/* Resolve the request, reject the wrong location, follow the verified destination. */
+.jsn-mid01-question { --jsn-animation:jsn-mid01-ask .45s .08s both }
+.jsn-mid01-wrong { --jsn-animation:jsn-mid01-reject .6s .35s both }
+.jsn-mid01-right { --jsn-animation:jsn-mid01-route .6s .72s both }
+.jsn-mid01-check { --jsn-animation:jsn-mid01-confirm .38s 1.28s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-mid01-ask { from { opacity:.15;translate:0 12px } to { opacity:1;translate:0 0 } }
+@keyframes jsn-mid01-reject { from { opacity:.1;stroke-dashoffset:30 } to { opacity:1;stroke-dashoffset:0 } }
+@keyframes jsn-mid01-route { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
+@keyframes jsn-mid01-confirm { from { opacity:0;scale:.5 } to { opacity:1;scale:1 } }
