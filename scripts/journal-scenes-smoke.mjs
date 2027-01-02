@@ -13,6 +13,7 @@ const scenes = {
  'journal-roundup-2026-12-28': ['.jsn-mid28-page','.jsn-mid28-scroll','.jsn-mid28-trace','.jsn-mid28-outfit'],
  'journal-roundup-2026-12-29': ['.jsn-mid29-photo','.jsn-mid29-switch','.jsn-mid29-line','.jsn-mid29-shield'],
  'journal-roundup-2026-12-31': ['.jsn-mid31-screen','.jsn-mid31-walker','.jsn-mid31-sight','.jsn-mid31-path'],
+ 'journal-roundup-2027-01-02': ['.jsn-mid02-signal','.jsn-mid02-block','.jsn-mid02-dash','.jsn-mid02-book'],
  'journal-roundup-2027-01-01': ['.jsn-mid01-question','.jsn-mid01-wrong','.jsn-mid01-right','.jsn-mid01-check'],
  'journal-roundup-2026-12-30': ['.jsn-mid30-phone','.jsn-mid30-route','.jsn-mid30-ad','.jsn-mid30-stamp'],
  'journal-roundup-2026-12-24': ['.jsn-mid24-choices','.jsn-mid24-trace','.jsn-mid24-outfit','.jsn-mid24-check'],
