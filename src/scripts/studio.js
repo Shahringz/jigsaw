@@ -1,3 +1,4 @@
+import { sendIntake, makeRequestId } from "./intake.js";
 import {initJournalArtwork} from "./journal-artwork.js";
 import {initLivingCovers} from "./living-covers.js";
 import { initBoxTextReveal, initSectionHeadingReveal } from "./section-heading-reveal.js";
@@ -218,7 +219,11 @@ function initContactQuiz(signal) {
   const success=dialog.querySelector(".quiz-success");
   const counter=dialog.querySelector(".quiz-counter");
   const bars=[...dialog.querySelectorAll(".quiz-progress i")];
-  let step=1, opener=null;
+  let step=1, opener=null, active=false, lastPayload="", requestId="";
+  const endpoint=dialog.dataset.intake;
+  const submit=form.querySelector("[data-intake-submit]");
+  const result=success.querySelector("[data-intake-result]");
+  const preview=result.textContent;
   const isOpen=()=>dialog.hasAttribute("open");
   const refreshTopics=()=>topics.forEach(t=>t.closest("label").classList.toggle("is-selected",t.checked));
   const closeQuiz=()=>{if(nativeDialog){if(isOpen())dialog.close();}else{dialog.removeAttribute("open");document.documentElement.classList.remove("connection-quiz-open");opener?.focus?.({preventScroll:true});}};
@@ -260,7 +265,10 @@ function initContactQuiz(signal) {
       }
       return true;
     }
-    return get("reference").reportValidity();
+    const reference=get("reference");
+    if(!reference.reportValidity())return false;
+    if(reference.value&&!/^https?:\/\//i.test(reference.value.trim())){reference.setCustomValidity(dialog.dataset.referenceRequired);reference.reportValidity();reference.setCustomValidity("");return false;}
+    return true;
   }
   function open(topic,source){
     if(topic){const option=topics.find(t=>t.value===topic);if(option)option.checked=true;}
@@ -283,6 +291,7 @@ function initContactQuiz(signal) {
     else if(button.hasAttribute("data-quiz-next")&&validStep(step))showStep(Math.min(3,step+1));
     else if(button.hasAttribute("data-quiz-back"))showStep(Math.max(1,step-1));
     else if(button.hasAttribute("data-quiz-edit"))showStep(3);
+    else if(button.hasAttribute("data-intake-download") && !active && validStep(step)) finishBrief(true);
   },{signal});
   dialog.addEventListener("close",()=>{
     document.documentElement.classList.remove("connection-quiz-open");
@@ -296,24 +305,42 @@ function initContactQuiz(signal) {
   if(!nativeDialog)document.addEventListener("keydown",event=>{if(event.key==="Escape"&&isOpen())closeQuiz();},{signal});
   form.addEventListener("submit",event=>{
     event.preventDefault();
-    if(!validStep(step))return;
+    if(active||!validStep(step))return;
     if(step<3){showStep(step+1);return;}
+    finishBrief(!endpoint);
+  },{signal});
+  async function finishBrief(download){
+    if(active)return;
+    for(const n of [1,2,3]){if(n!==step){const previous=step;showStep(n,false);if(!validStep(n))return;showStep(previous,false);}else if(!validStep(n))return;}
     const topicList=topics.filter(t=>t.checked).map(t=>t.closest("label").innerText.trim());
     const label=field=>field.closest("label").firstChild.textContent.trim();
     const lines=[ "JIGSAW — Project brief",topicList.join(" / ") ];
+    const fields={};
     for(const name of ["firstName","lastName","business","email","phone","brief","reference"]){
       const field=get(name), value=name==="phone"?phoneValue():field.value.trim();
-      if(value)lines.push(label(field)+" — "+value);
+      if(value){lines.push(label(field)+" — "+value);fields[name]=value;}
     }
+    if(!download){
+      const payload={kind:"inquiry",locale:document.documentElement.lang,topics:topics.filter(t=>t.checked).map(t=>t.value),fields};
+      const fingerprint=JSON.stringify(payload);
+      if(lastPayload!==fingerprint){requestId=makeRequestId();lastPayload=fingerprint;}
+      active=true;const controls=[...form.elements].filter(el=>!el.disabled);controls.forEach(el=>el.disabled=true);
+      try{await sendIntake(endpoint,{...payload,requestId},signal);if(signal.aborted)return;result.textContent=dialog.dataset.intakeSuccess+" / "+requestId;form.reset();lastPayload="";requestId="";refreshTopics();}
+      catch{if(!signal.aborted)showError(dialog.dataset.intakeError);return;}
+      finally{active=false;controls.forEach(el=>el.disabled=false);}
+    }else{
+    result.textContent=preview;
     const blob=new Blob(["\uFEFF"+lines.join("\n\n")],{type:"text/plain;charset=utf-8"});
     const href=URL.createObjectURL(blob),link=document.createElement("a");
     link.href=href;link.download="JIGSAW-brief.txt";document.body.append(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(href),1000);
+    }
+    success.querySelector("[data-quiz-edit]").hidden=!download;
     form.hidden=true;success.hidden=false;counter.textContent=displayNumber("03 / 03",document.documentElement.lang);
     dialog.setAttribute("aria-labelledby","quiz-success-heading");
     const heading=success.querySelector("h2");heading.id="quiz-success-heading";heading.focus({preventScroll:true});
     dialog.scrollTop=0;
-  },{signal});
+  }
   const params=new URLSearchParams(location.search);
   const interest=params.get("interest"), legacy=params.get("service");
   const preselected=interest?topics.find(t=>t.value===interest):legacy!==null?topics.find(t=>t.dataset.legacyService===legacy&&legacy!==""):null;
@@ -344,6 +371,7 @@ function startPage() {
   initContactQuiz(pageListeners.signal);
   initJournal(pageListeners.signal);
   initArticle(pageListeners.signal);
+  initFeedback(pageListeners.signal);
   initLivingCovers(pageListeners.signal);
   initJournalArtwork(pageListeners.signal);
   initSectionHeadingReveal(main, pageListeners.signal);
@@ -355,3 +383,23 @@ if (document.readyState === "loading") document.addEventListener("DOMContentLoad
 else startPage();
 window.addEventListener("pageshow", startPage);
 window.addEventListener("hashchange", () => expandSection(document, location.hash));
+
+function initFeedback(signal){
+  const form=document.querySelector("[data-intake-feedback]");
+  if(!form)return;
+  const button=form.querySelector("button"), status=form.querySelector("[data-feedback-result]");
+  let id="", before="", busy=false;
+  button.disabled=false;
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(busy||!form.reportValidity())return;
+    const data=new FormData(form);
+    const payload={kind:"feedback",locale:document.documentElement.lang,slug:form.dataset.slug,rating:Number(data.get("rating")),comment:String(data.get("comment")||"").trim()};
+    const fingerprint=JSON.stringify(payload);
+    if(fingerprint!==before){before=fingerprint;id=makeRequestId();}
+    busy=true;button.disabled=true;status.textContent="";
+    try{await sendIntake(form.dataset.intake,{...payload,requestId:id},signal);if(signal.aborted)return;status.textContent=form.dataset.success;form.reset();id="";before="";}
+    catch{if(!signal.aborted)status.textContent=form.dataset.error;}
+    finally{busy=false;button.disabled=false;}
+  },{signal});
+}

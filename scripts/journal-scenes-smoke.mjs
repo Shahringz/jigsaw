@@ -4,6 +4,13 @@ import {navigate} from './live-navigation.mjs';
 
 const base = (process.env.SITE_URL || 'http://127.0.0.1:4173').replace(/\/$/,'');
 const scenes = {
+ 'gpt-ada-voyager-access': [".jsn-recov1-1", ".jsn-recov1-2", ".jsn-recov1-3", ".jsn-recov1-4"],
+ 'claude-subscription-cancellation-debate': [".jsn-recov2-1", ".jsn-recov2-2", ".jsn-recov2-3", ".jsn-recov2-4"],
+ 'journal-roundup-2026-12-22': [".jsn-recov3-1", ".jsn-recov3-2", ".jsn-recov3-3", ".jsn-recov3-4"],
+ 'chatgpt-shopping-product-visibility': [".jsn-recov4-1", ".jsn-recov4-2", ".jsn-recov4-3", ".jsn-recov4-4"],
+ 'google-business-discovery-to-visits': [".jsn-recov5-1", ".jsn-recov5-2", ".jsn-recov5-3", ".jsn-recov5-4"],
+ 'meta-muse-network-team-collaboration': [".jsn-recov6-1", ".jsn-recov6-2", ".jsn-recov6-3", ".jsn-recov6-4"],
+ 'journal-roundup-2026-12-23': [".jsn-recov7-1", ".jsn-recov7-2", ".jsn-recov7-3", ".jsn-recov7-4"],
  "jabama-local-hosts-campaign": [".jsn-host-sun",".jsn-host-person",".jsn-host-route",".jsn-host-invite"],
  "anthropic-ai-self-improvement-pause": [".jsn-pause-model",".jsn-pause-safe",".jsn-pause-route",".jsn-pause-gate"],
  'mcdonalds-uae-milk-teaser': ['.jsn-milk-glass','.jsn-milk-question','.jsn-milk-trace','.jsn-milk-reveal'],

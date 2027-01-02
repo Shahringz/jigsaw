@@ -59,3 +59,13 @@ html[dir=rtl] .ja .ja-diagram summary{padding:15px 14px 15px 31px}
 }
 
 @media (min-width:1000px){.ja[data-url*="instagram-account-suspensions-11-checks"] .ja-report-visual { position:sticky;top:24px }}
+
+.ja-feedback{padding:clamp(1rem,3vw,2rem);border:1px solid #22221f22;border-radius:12px;margin-block:2rem;background:#f1efe8;color:#22221f}
+.ja-feedback h2{margin-block:0 .5rem;font-size:clamp(1.25rem,3vw,1.75rem)}
+.ja-feedback form{display:grid;gap:1rem;margin-top:1rem}
+.ja-feedback fieldset{display:flex;flex-wrap:wrap;gap:.5rem;border:0;padding:0;margin:0;min-width:0}
+.ja-feedback fieldset label{display:flex;align-items:center;gap:.35rem;min-width:44px;min-height:44px;justify-content:center;border:1px solid #22221f44;border-radius:8px;background:#fff}
+.ja-feedback textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:.5rem;background:#fff;border:1px solid #22221f44;border-radius:8px;padding:.75rem;font:inherit;color:inherit}
+.ja-feedback button{justify-self:start;background:#22221f;color:white;border:0;border-radius:8px;padding:.75rem 1.25rem;font:inherit}
+.ja-feedback button:disabled{opacity:.5}
+.ja-feedback :focus-visible{outline:3px solid #ae373a;outline-offset:3px}

@@ -2,6 +2,7 @@ import { Cover, Trace, ProjectEntry } from "./Artwork";
 import { EditorialText } from "./EditorialText";
 import type { CSSProperties } from "react";
 import data from "../data/copy.json";
+import { intakeEndpoint } from "../scripts/intake.js";
 import {
   languages,
   displayNumber,
@@ -19,6 +20,7 @@ export function StudioContent({
   language: Locale;
   page: Exclude<PageKey, "work">;
 }) {
+  const intake = intakeEndpoint(import.meta.env.PUBLIC_JIGSAW_INTAKE_URL);
   const i = languages[language].index;
   const tr = translator(language);
   const num = (value: string | number) => displayNumber(value, language);
@@ -341,11 +343,11 @@ export function StudioContent({
               <h3 data-box-line="title"><span>{tr("سه قدم تا آشنایی.","Three steps to break the ice.","ثلاث خطوات ونتعارف.")}</span></h3>
               <p data-box-line="lead"><span><EditorialText language={language} text={tr("اول ببینیم چه کمکی ازمون برمیاد، بعد بیشتر با هم آشنا بشیم.","Tell us what you need, a bit about yourself and what you have in mind.","قولوا لنا كيف نقدر نساعدكم، وعرّفونا عليكم وعلى فكرتكم.")}/></span></p>
               <a className="connection-primary" href="#contact-form" data-open-quiz="">{tr("بزن بریم!","Let’s get started!","يلا نبدأ!")} <span aria-hidden="true">↗</span></a>
-              <p className="connection-brief-note"><EditorialText language={language} text={tr("نسخه آزمایشی: پاسخ‌ها فقط به‌صورت فایل دانلود می‌شن و هنوز برای جیگزا ارسال نمی‌شن.","Preview: responses can be downloaded, but are not yet sent to JIGSAW.","نسخة تجريبية: يمكن تنزيل الإجابات، ولا تُرسل إلى جيغسو بعد.")}/></p>
+              <p className="connection-brief-note"><EditorialText language={language} text={intake?tr("با تکمیل فرم و انتخاب ارسال، اطلاعات برای بررسی به جیگزا فرستاده می‌شود.","Submit the form to send your details to JIGSAW for review.","عند إرسال النموذج تصل بياناتكم إلى جيغسو للمراجعة."):tr("ثبت آنلاین هنوز فعال نیست. می‌توانید شرح پروژه را روی دستگاه خود ذخیره کنید؛ چیزی برای جیگزا ارسال نمی‌شود.","Online submission is not available yet. Save a brief on your device; nothing is sent to JIGSAW.","الإرسال الإلكتروني غير متاح بعد. احفظوا الملخص على جهازكم؛ لا يُرسل شيء إلى جيغسو.")}/></p>
               <noscript>{tr("برای باز کردن پرسش‌نامه، جاوااسکریپت را فعال کنید.","Enable JavaScript to open the questionnaire.","فعّلوا جافاسكريبت لفتح الاستبيان.")}</noscript>
             </div>
           </section>
-          <dialog className="connection-quiz" id="connection-quiz" aria-labelledby="quiz-heading-1" data-preview-note={tr("شرح پروژه آماده دانلود شد؛ هیچ اطلاعاتی ارسال نشده.","Your brief is ready to download. Nothing has been sent.","الملخص جاهز للتنزيل. لم تُرسل أي بيانات.")} data-contact-required={tr("حداقل یک ایمیل یا شماره تماس معتبر وارد کنید.","Enter at least one valid email or phone number.","أدخلوا بريداً إلكترونياً أو رقم هاتف صالحاً.")} data-topic-required={tr("حداقل یک گزینه انتخاب کنید.","Choose at least one option.","اختاروا خياراً واحداً على الأقل.")}>
+          <dialog className="connection-quiz" id="connection-quiz" data-intake={intake||undefined} data-intake-error={tr("دریافت درخواست تأیید نشد. دوباره تلاش کنید یا فایل را دانلود کنید؛ ارسال مجدد همان شناسه را نگه می‌دارد.","Receipt not confirmed. Try again or download your brief; retries keep the same request ID.","لم يتأكد استلام الطلب. حاولوا مجدداً أو نزّلوا الملخص؛ تحتفظ المحاولات بنفس معرّف الطلب.")} data-intake-success={tr("درخواست شما برای بررسی دریافت شد.","Your request was received for review.","تم استلام طلبكم للمراجعة.")} aria-labelledby="quiz-heading-1" data-preview-note={tr("شرح پروژه آماده دانلود شد؛ هیچ اطلاعاتی ارسال نشده.","Your brief is ready to download. Nothing has been sent.","الملخص جاهز للتنزيل. لم تُرسل أي بيانات.")} data-reference-required={tr("لینک باید با http یا https شروع شود.","Enter a link starting with http or https.","أدخلوا رابطاً يبدأ بـ http أو https.")} data-contact-required={tr("حداقل یک ایمیل یا شماره تماس معتبر وارد کنید.","Enter at least one valid email or phone number.","أدخلوا بريداً إلكترونياً أو رقم هاتف صالحاً.")} data-topic-required={tr("حداقل یک گزینه انتخاب کنید.","Choose at least one option.","اختاروا خياراً واحداً على الأقل.")}>
             <div className="quiz-scenery" aria-hidden="true">
               <svg viewBox="0 0 160 160" className="quiz-piece quiz-piece-a"><path fill="#F5BD13" d="M0 0H58C48 35 95 35 85 0H160V65C125 55 125 105 160 95V160H0Z"/></svg>
               <svg viewBox="0 0 160 160" className="quiz-piece quiz-piece-b"><path fill="#22221F" d="M0 0H160V160H95C105 125 55 125 65 160H0V95C35 105 35 55 0 65Z"/></svg>
@@ -359,7 +361,7 @@ export function StudioContent({
                 <span className="quiz-counter locale-number" dir="ltr" aria-live="polite">{num("01 / 03")}</span>
               </div>
               <div className="quiz-progress" aria-hidden="true"><i/><i/><i/></div>
-              <form id="connection-quiz-form" noValidate>
+              <form id="connection-quiz-form" method="post" noValidate>
                 <section className="quiz-step" data-quiz-step="1">
                   <p className="quiz-step-number locale-number" dir="ltr">{num("01.")}</p>
                   <h2 id="quiz-heading-1" tabIndex={-1}>{tr("چطور می‌تونیم کمکتون کنیم؟","What can we help you with?","كيف نقدر نساعدكم؟")}</h2>
@@ -390,15 +392,15 @@ export function StudioContent({
                     <label className="quiz-wide">{tr("پیام شما (اختیاری)","Your message (optional)","رسالتكم (اختياري)")}<textarea name="brief" rows={4} maxLength={5000} placeholder={tr("خب، از کجا شروع کنیم؟","So, where do we start?","من وين نبدأ؟")}/></label>
                     <label className="quiz-wide">{tr("لینک نمونه‌کار یا رفرنس (اختیاری)","Portfolio or reference link (optional)","رابط الأعمال أو المرجع (اختياري)")}<input name="reference" type="url" dir="ltr" placeholder="https://" maxLength={2048}/></label>
                   </div>
-                  <p className="quiz-preview-note"><EditorialText language={language} text={tr("نسخه آزمایشی: این اطلاعات فقط روی دستگاه شما به فایل تبدیل می‌شن؛ به جیگزا ارسال نمی‌شن.","Preview mode: your answers are converted into a file on your device and are not sent to JIGSAW.","نسخة تجريبية: تتحول الإجابات إلى ملف على جهازكم ولا تُرسل إلى جيغسو.")}/></p>
-                  <div className="quiz-actions"><button type="button" className="quiz-back" data-quiz-back>{tr("مرحله قبل","Previous","السابق")}</button><button type="submit" className="quiz-next">{tr("دانلود شرح پروژه","Download my brief","تنزيل ملخّص المشروع")} <span aria-hidden="true">↓</span></button></div>
+                  <p className="quiz-preview-note"><EditorialText language={language} text={intake?tr("با انتخاب ارسال، اطلاعات تماس و شرح پروژه برای بررسی به جیگزا فرستاده می‌شود. اطلاعات حساس، پزشکی یا رمز عبور وارد نکنید.","By submitting, you send these contact details and your brief to JIGSAW for review. Do not include sensitive, medical or password information.","عند الإرسال تُرسل بيانات التواصل والملخص إلى جيغسو للمراجعة. لا تدرجوا بيانات حساسة أو طبية أو كلمات مرور."):tr("نسخه آزمایشی: این اطلاعات فقط روی دستگاه شما به فایل تبدیل می‌شن؛ به جیگزا ارسال نمی‌شن.","Preview mode: your answers are converted into a file on your device and are not sent to JIGSAW.","نسخة تجريبية: تتحول الإجابات إلى ملف على جهازكم ولا تُرسل إلى جيغسو.")}/></p>
+                  <div className="quiz-actions"><button type="button" className="quiz-back" data-quiz-back>{tr("مرحله قبل","Previous","السابق")}</button><button type="submit" className="quiz-next" data-intake-submit>{intake?tr("ارسال برای بررسی","Send for review","إرسال للمراجعة"):tr("دانلود شرح پروژه","Download my brief","تنزيل ملخّص المشروع")} <span aria-hidden="true">{intake?"↗":"↓"}</span></button>{intake&&<button type="button" className="quiz-back" data-intake-download>{tr("فقط دانلود فایل","Download only","تنزيل فقط")}</button>}</div>
                 </section>
                 <p className="quiz-error" role="alert" hidden/>
               </form>
               <section className="quiz-success" hidden>
                 <svg viewBox="0 0 160 100" aria-hidden="true" className="quiz-connected"><path fill="#F5BD13" d="M0 10H80V33C108 24 108 66 80 57V90H0Z"/><path fill="#22221F" d="M80 10H160V90H80V57C108 66 108 24 80 33Z"/></svg>
                 <h2 tabIndex={-1}>{tr("یه قطعه دیگه آماده شد!","One more piece in place!","قطعة جديدة في مكانها!")}</h2>
-                <p><EditorialText language={language} text={tr("شرح پروژه آماده دانلود شده. هنوز پیامی ارسال نشده.","Your brief is ready to download. Nothing has been sent.","ملخصكم جاهز للتنزيل. لم تُرسل أي رسالة.")}/></p>
+                <p data-intake-result><EditorialText language={language} text={tr("شرح پروژه آماده دانلود شده. هنوز پیامی ارسال نشده.","Your brief is ready to download. Nothing has been sent.","ملخصكم جاهز للتنزيل. لم تُرسل أي رسالة.")}/></p>
                 <div className="quiz-actions"><button type="button" className="quiz-back" data-quiz-edit>{tr("ویرایش پاسخ‌ها","Edit answers","تعديل الإجابات")}</button><button type="button" className="quiz-next" data-quiz-close>{tr("بازگشت به صفحه تماس","Back to contact","العودة إلى التواصل")}</button></div>
               </section>
             </div>
