@@ -4,6 +4,7 @@ import { assetHref, pageHref, translator, displayDate, displayNumber, blogCatego
 import Layout from '../../../layouts/Layout.astro';
 import JournalArt from '../../../components/JournalArt.astro';
 import ArticleInsight from '../../../components/ArticleInsight.astro';
+import { intakeEndpoint } from '../../../scripts/intake.js';
 import '../../../styles/article.css';
 import '../../../styles/article-rhythm.css';
 
@@ -32,6 +33,7 @@ const readTime=(n:number)=>tr(num(n)+' دقیقه مطالعه',num(n)+' min rea
 const reportLayout=slug==='instagram-account-suspensions-11-checks';
 const sections=headings.filter(h=>h.depth===2||(!reportLayout&&h.depth===3));
 const articleUrl=new URL(pageHref(lang,'blog')+slug+'/',Astro.site??Astro.url).href;
+const intake=intakeEndpoint(import.meta.env.PUBLIC_JIGSAW_INTAKE_URL);
 const shareLabel=tr('کپی لینک مقاله','Copy article link','نسخ رابط المقال');
 ---
 <Layout lang={lang} page="blog" metadata={[title + ' | JIGSAW', description]} alternates={alternates} article={{title,description,date,modified:post.data.modified,author,image,imageAlt,category}}>
@@ -62,6 +64,18 @@ const shareLabel=tr('کپی لینک مقاله','Copy article link','نسخ ر�
         <div class="ja-prose article-text" data-article-body data-article-rhythm={slug!=='instagram-account-suspensions-11-checks' ? '' : undefined}><Content /></div>
         <ArticleInsight slug={slug} lang={lang}/>
         {relatedWork&&<a class="ja-gallery-link" href={pageHref(lang,'work')+'#'+relatedWork}>{tr('دیدن اثر توی گالری','See the work in the gallery','شاهدوا العمل في المعرض')} <span aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M7 5h12v12"/></svg></span></a>}
+        {intake&&<section class="ja-feedback" aria-labelledby="ja-feedback-heading">
+          <h2 id="ja-feedback-heading">{tr('این مطلب چقدر کاربردی بود؟','How useful was this article?','ما مدى فائدة هذا المقال؟')}</h2>
+          <p>{tr('نظر شما برای بازبینی تحریریه ارسال می‌شود، نه انتشار عمومی. اطلاعات شخصی وارد نکنید.','Feedback is sent for editorial review, not public posting. Please omit personal information.','تُرسل ملاحظاتكم للمراجعة التحريرية، لا للنشر العام. لا تدرجوا معلومات شخصية.')}</p>
+          <form data-intake-feedback data-intake={intake} data-slug={slug} method="post" data-error={tr('دریافت نظر تأیید نشد؛ دوباره تلاش کنید.','Receipt not confirmed; please try again.','لم يتأكد استلام الملاحظات؛ حاولوا مجدداً.')} data-success={tr('نظر شما برای بررسی دریافت شد.','Feedback received for review.','تم استلام ملاحظاتكم للمراجعة.')}>
+            <fieldset><legend>{tr('امتیاز کاربردی بودن از ۱ تا ۵','Usefulness rating from 1 to 5','تقييم الفائدة من ١ إلى ٥')}</legend>
+              {[1,2,3,4,5].map(score=><label><input type="radio" name="rating" value={score} required/>{num(score)}</label>)}
+            </fieldset>
+            <label>{tr('نظر شما (اختیاری)','Your comment (optional)','ملاحظاتكم (اختياري)')}<textarea name="comment" rows="3" maxlength="1000"></textarea></label>
+            <button type="submit" disabled>{tr('ارسال نظر','Send feedback','إرسال الملاحظات')}</button><p role="status" aria-live="polite" data-feedback-result></p>
+          </form>
+          <noscript>{tr('برای ارسال نظر، جاوااسکریپت را فعال کنید.','Enable JavaScript to send feedback.','فعّلوا جافاسكريبت لإرسال الملاحظات.')}</noscript>
+        </section>}
         <div class="ja-end"><span aria-hidden="true">✳</span><strong>{tr('پایان مقاله','End of article','نهاية المقال')}</strong></div>
       </div>
     </div>

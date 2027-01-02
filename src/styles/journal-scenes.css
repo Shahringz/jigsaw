@@ -577,3 +577,61 @@
 @keyframes jsn-mid02-hold { from { opacity:.15 } to { opacity:1 } }
 @keyframes jsn-mid02-break { from { stroke-dashoffset:30;opacity:.2 } to { stroke-dashoffset:0;opacity:1 } }
 @keyframes jsn-mid02-book { from { translate:0 12px;opacity:.3 } to { translate:0 0;opacity:1 } }
+
+/* Recovered editorial backlog: independently animated concept objects. */
+.jsn-recov1-1 { --jsn-animation:jsn-recov1-1-enter .5s 0.08s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov1-1-enter { from { translate:0 16px;opacity:.2 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov1-2 { --jsn-animation:jsn-recov1-2-enter .5s 0.37s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov1-2-enter { from { translate:-18px 0;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov1-3 { --jsn-animation:jsn-recov1-3-enter .5s 0.66s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov1-3-enter { from { scale:.83;opacity:.25 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov1-4 { --jsn-animation:jsn-recov1-4-enter .5s 0.95s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov1-4-enter { from { scale:.55;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov2-1 { --jsn-animation:jsn-recov2-1-enter .5s 0.08s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov2-1-enter { from { translate:0 16px;opacity:.2 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov2-2 { --jsn-animation:jsn-recov2-2-enter .5s 0.37s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov2-2-enter { from { translate:-18px 0;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov2-3 { --jsn-animation:jsn-recov2-3-enter .5s 0.66s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov2-3-enter { from { scale:.83;opacity:.25 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov2-4 { --jsn-animation:jsn-recov2-4-enter .5s 0.95s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov2-4-enter { from { scale:.55;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov3-1 { --jsn-animation:jsn-recov3-1-enter .5s 0.08s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov3-1-enter { from { translate:0 16px;opacity:.2 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov3-2 { --jsn-animation:jsn-recov3-2-enter .5s 0.37s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov3-2-enter { from { translate:-18px 0;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov3-3 { --jsn-animation:jsn-recov3-3-enter .5s 0.66s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov3-3-enter { from { scale:.83;opacity:.25 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov3-4 { --jsn-animation:jsn-recov3-4-enter .5s 0.95s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov3-4-enter { from { scale:.55;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov4-1 { --jsn-animation:jsn-recov4-1-enter .5s 0.08s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov4-1-enter { from { translate:0 16px;opacity:.2 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov4-2 { --jsn-animation:jsn-recov4-2-enter .5s 0.37s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov4-2-enter { from { translate:-18px 0;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov4-3 { --jsn-animation:jsn-recov4-3-enter .5s 0.66s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov4-3-enter { from { scale:.83;opacity:.25 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov4-4 { --jsn-animation:jsn-recov4-4-enter .5s 0.95s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov4-4-enter { from { scale:.55;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov5-1 { --jsn-animation:jsn-recov5-1-enter .5s 0.08s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov5-1-enter { from { translate:0 16px;opacity:.2 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov5-2 { --jsn-animation:jsn-recov5-2-enter .5s 0.37s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov5-2-enter { from { translate:-18px 0;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov5-3 { --jsn-animation:jsn-recov5-3-enter .5s 0.66s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov5-3-enter { from { scale:.83;opacity:.25 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov5-4 { --jsn-animation:jsn-recov5-4-enter .5s 0.95s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov5-4-enter { from { scale:.55;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov6-1 { --jsn-animation:jsn-recov6-1-enter .5s 0.08s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov6-1-enter { from { translate:0 16px;opacity:.2 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov6-2 { --jsn-animation:jsn-recov6-2-enter .5s 0.37s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov6-2-enter { from { translate:-18px 0;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov6-3 { --jsn-animation:jsn-recov6-3-enter .5s 0.66s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov6-3-enter { from { scale:.83;opacity:.25 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov6-4 { --jsn-animation:jsn-recov6-4-enter .5s 0.95s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov6-4-enter { from { scale:.55;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov7-1 { --jsn-animation:jsn-recov7-1-enter .5s 0.08s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov7-1-enter { from { translate:0 16px;opacity:.2 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov7-2 { --jsn-animation:jsn-recov7-2-enter .5s 0.37s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov7-2-enter { from { translate:-18px 0;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov7-3 { --jsn-animation:jsn-recov7-3-enter .5s 0.66s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov7-3-enter { from { scale:.83;opacity:.25 } to { translate:0 0;scale:1;opacity:1 } }
+.jsn-recov7-4 { --jsn-animation:jsn-recov7-4-enter .5s 0.95s both;transform-box:fill-box;transform-origin:center }
+@keyframes jsn-recov7-4-enter { from { scale:.55;opacity:0 } to { translate:0 0;scale:1;opacity:1 } }
