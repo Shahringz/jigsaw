@@ -567,3 +567,13 @@
 @keyframes jsn-mid01-reject { from { opacity:.1;stroke-dashoffset:30 } to { opacity:1;stroke-dashoffset:0 } }
 @keyframes jsn-mid01-route { from { stroke-dasharray:100;stroke-dashoffset:100 } to { stroke-dasharray:100;stroke-dashoffset:0 } }
 @keyframes jsn-mid01-confirm { from { opacity:0;scale:.5 } to { opacity:1;scale:1 } }
+
+/* An interrupted connection halts the chart signal; the verified order ledger remains readable. */
+.jsn-mid02-signal { --jsn-animation:jsn-mid02-send .52s .08s both;transform-box:fill-box;transform-origin:left }
+.jsn-mid02-block { --jsn-animation:jsn-mid02-hold .45s .58s both }
+.jsn-mid02-dash { --jsn-animation:jsn-mid02-break .6s .68s both }
+.jsn-mid02-book { --jsn-animation:jsn-mid02-book .58s 1.15s both }
+@keyframes jsn-mid02-send { from { scale:.1 1;opacity:.25 } to { scale:1;opacity:1 } }
+@keyframes jsn-mid02-hold { from { opacity:.15 } to { opacity:1 } }
+@keyframes jsn-mid02-break { from { stroke-dashoffset:30;opacity:.2 } to { stroke-dashoffset:0;opacity:1 } }
+@keyframes jsn-mid02-book { from { translate:0 12px;opacity:.3 } to { translate:0 0;opacity:1 } }
