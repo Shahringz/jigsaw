@@ -1,2 +1,2 @@
-003644d4714fc60b74692fd9b20075309867c228
-2027-01-01 UTC: independent midday customer-reply source verification FA/EN/AR
+ab82a38f0d7fcbd2002690a634f3573e00c5ae0d
+2027-01-02 UTC: independent midday campaign measurement during connectivity disruption FA/EN/AR
